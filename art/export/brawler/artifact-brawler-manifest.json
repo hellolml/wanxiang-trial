@@ -1,0 +1,102 @@
+{
+  "generator": "tools/blender/build_brawler_artifacts.py",
+  "blender_version": "5.2.1 LTS",
+  "assets": [
+    {
+      "id": "artifact_charge_pin",
+      "design": "Gold-orange forked capacitor with blue charge window",
+      "source": "art/source/brawler/artifact_charge_pin.blend",
+      "export": "art/export/brawler/artifact_charge_pin.glb",
+      "game": "game/assets/models/brawler/artifact_charge_pin.glb",
+      "triangles": 2048,
+      "materials": 3,
+      "material_names": [
+        "Artifact metal",
+        "Artifact enamel",
+        "Artifact core"
+      ],
+      "dimensions_blender_xyz": [
+        0.6360000371932983,
+        0.3895000219345093,
+        0.9589999914169312
+      ],
+      "dimensions_godot_xyz": [
+        0.6360000371932983,
+        0.9589999914169312,
+        0.3895000219345093
+      ],
+      "origin": "bottom centre",
+      "source_forward": "+Y",
+      "godot_forward": "-Z",
+      "texture_strategy": "embedded sRGB palette; UV Palette; no COLOR_0 or post-import dependency",
+      "previews": [
+        "work/art/brawler/artifact_charge_pin_preview.png",
+        "work/art/brawler/artifact_charge_pin_transparent.png"
+      ]
+    },
+    {
+      "id": "artifact_conduction_ring",
+      "design": "Open mint hexagon router, four gold ports and floating diamond core",
+      "source": "art/source/brawler/artifact_conduction_ring.blend",
+      "export": "art/export/brawler/artifact_conduction_ring.glb",
+      "game": "game/assets/models/brawler/artifact_conduction_ring.glb",
+      "triangles": 2304,
+      "materials": 3,
+      "material_names": [
+        "Artifact enamel",
+        "Artifact core",
+        "Artifact metal"
+      ],
+      "dimensions_blender_xyz": [
+        1.024999976158142,
+        0.29350000619888306,
+        0.968999981880188
+      ],
+      "dimensions_godot_xyz": [
+        1.024999976158142,
+        0.968999981880188,
+        0.29350000619888306
+      ],
+      "origin": "bottom centre",
+      "source_forward": "+Y",
+      "godot_forward": "-Z",
+      "texture_strategy": "embedded sRGB palette; UV Palette; no COLOR_0 or post-import dependency",
+      "previews": [
+        "work/art/brawler/artifact_conduction_ring_preview.png",
+        "work/art/brawler/artifact_conduction_ring_transparent.png"
+      ]
+    },
+    {
+      "id": "artifact_echo_coil",
+      "design": "Coral tuning-fork resonator with violet horns and twin gold helices",
+      "source": "art/source/brawler/artifact_echo_coil.blend",
+      "export": "art/export/brawler/artifact_echo_coil.glb",
+      "game": "game/assets/models/brawler/artifact_echo_coil.glb",
+      "triangles": 2144,
+      "materials": 3,
+      "material_names": [
+        "Artifact enamel",
+        "Artifact metal",
+        "Artifact core"
+      ],
+      "dimensions_blender_xyz": [
+        0.8721793293952942,
+        0.38749998807907104,
+        0.9869463443756104
+      ],
+      "dimensions_godot_xyz": [
+        0.8721793293952942,
+        0.9869463443756104,
+        0.38749998807907104
+      ],
+      "origin": "bottom centre",
+      "source_forward": "+Y",
+      "godot_forward": "-Z",
+      "texture_strategy": "embedded sRGB palette; UV Palette; no COLOR_0 or post-import dependency",
+      "previews": [
+        "work/art/brawler/artifact_echo_coil_preview.png",
+        "work/art/brawler/artifact_echo_coil_transparent.png"
+      ]
+    }
+  ]
+}

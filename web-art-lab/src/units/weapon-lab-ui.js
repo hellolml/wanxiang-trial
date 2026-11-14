@@ -1,0 +1,19 @@
+import {WeaponLabBattle} from './weapon-lab.js';
+import {BattleView} from './battle-view.js';
+import {BY_ID,DOMAIN_NAMES} from './catalog.js';
+import {statsFor} from '../rts/definitions.js';
+import {BattleAudio} from '../rts/battle-audio.js';
+import {audioEventContext} from '../rts/audio-profiles.js';
+const $=s=>document.querySelector(s);
+export function createWeaponLab({scene,camera,onLevel,toast}){
+ let sim=null,view=null,running=false,accumulator=0,refresh=0,active=false;const audio=new BattleAudio();
+ $('.inspector').insertAdjacentHTML('beforeend',`<div id="lab-tools" hidden><div class="section-label"><span>实际武器测试</span><small>共用战斗规则</small></div><label class="opening-label">装备等级<select id="lab-level" aria-label="实验装备等级"><option value="1">Mk I</option><option value="2">Mk II</option><option value="3">Mk III</option></select></label><label class="opening-label">测试目标<select id="lab-target" aria-label="测试目标"><option value="fixed">固定靶</option><option value="moving">移动靶</option><option value="shield">护盾靶</option></select></label><label class="opening-label">目标类型<select id="lab-domain" aria-label="实验目标类型"><option value="ground">地面</option><option value="air">空中</option><option value="sea">水面</option><option value="submerged">水下</option></select></label><p id="lab-tip" class="model-note"></p><div id="lab-report" class="lab-readout"></div><div class="actions"><button id="lab-start" class="primary">开始测试</button><button id="lab-reset" class="secondary">重置测试</button></div><button id="lab-audio" class="upgrade-button">测试音效：关</button><p class="model-note">弹丸飞行、命中、护盾消耗与维修均实际计算。靶子摧毁后自动重建；辅助单位使用对应的受损友军、工地或物资。</p></div>`);
+ function reset(kind=sim?.config.kind??'tank',level=Number($('#lab-level').value)){
+  sim=new WeaponLabBattle({kind,level,targetMode:$('#lab-target').value,domain:$('#lab-domain').value});view??=new BattleView(scene);view.reset(sim);view.group.visible=active;running=false;accumulator=0;$('#lab-level').value=level;
+  const d=statsFor(sim.subject),canHit=d.targets.includes($('#lab-domain').value);$('#lab-tip').textContent=d.damage?(canHit?`${d.name} → ${DOMAIN_NAMES[$('#lab-domain').value]}；靶子不反击。`:`此武器不能攻击${DOMAIN_NAMES[$('#lab-domain').value]}目标，请更换目标类型。`):`${d.name}：测试其运输、侦察、拦截或工程能力。`;
+  render();
+ }
+ function render(){if(!sim)return;const r=sim.report;$('#lab-start').textContent=running?'暂停测试':'开始测试';$('#lab-report').innerHTML=`<div>测试时间 <b>${r.elapsed.toFixed(1)} 秒</b></div><div>造成伤害 <b>${Math.round(r.damage)}</b> · DPS <b>${r.dps.toFixed(1)}</b></div><div>削减护盾 <b>${Math.round(r.shieldDamage)}</b></div><div>发射 ${r.shots} · 命中 ${r.hits} · 摧毁 ${r.kills}</div><div>拦截 ${r.interceptions} · 维修 ${Math.round(r.repaired)}</div><div>卸矿 ${Math.floor(r.resources)} · 施工 ${r.construction.toFixed(1)}</div>`;}
+ $('#lab-start').onclick=()=>{running=!running;render();};$('#lab-reset').onclick=()=>reset();$('#lab-target').onchange=$('#lab-domain').onchange=()=>reset();$('#lab-level').onchange=e=>onLevel(Number(e.target.value));$('#lab-audio').onclick=async()=>{try{$('#lab-audio').textContent=`测试音效：${await audio.toggle()?'开':'关'}`;}catch{toast('音频设备暂不可用');}};
+ return{get audioInfo(){return audio.info;},suspendAudio:()=>audio.suspend(),configureAudio:options=>audio.configure(options),async dispose(){running=false;active=false;view?.dispose();view=null;sim=null;await audio.dispose();},select(kind,level){reset(kind,level);},activate(value,kind,level){active=value;$('#lab-tools').hidden=!value;if(value)reset(kind,level);if(view)view.group.visible=value;},update(dt){if(!sim)return;if(running){accumulator+=dt;while(accumulator>=1/30){sim.tick(1/30);for(const e of sim.events){view.event(e);audio.play(audioEventContext(e,sim.units),camera.position);}accumulator-=1/30;}}view.update(sim,dt,new Set([sim.subjectId]),camera);refresh+=dt;if(refresh>.3){render();refresh=0;}}};
+}

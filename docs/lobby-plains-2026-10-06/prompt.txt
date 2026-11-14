@@ -1,0 +1,10 @@
+Mode: built-in image_gen
+
+Use case: stylized-concept
+Asset type: wide landscape 16:9 background illustration for the Wanxiang Legion RTS game's lobby.
+Input image 1 is a STYLE reference only: preserve its polished stylized 3D military base architecture, jade accents, olive military-green vehicles and warm brass details. Replace the entire mountainous setting and composition.
+Primary request: an impressive, expansive military command base on OPEN FLAT PLAINS. A broad flat horizon, open countryside, modest distant low hills, scattered small tree clusters. No mountains, cliffs, canyon or deep valley, no alpine forest.
+Subject: detailed headquarters with satellite dish, arms factory with orange crane, repair and resource facilities, parked olive green tanks and military transports, a few tiny soldiers, concrete roads, neat logistics yards and fences. Buildings have ivory concrete and jade teal architectural trim, vehicles mostly olive military green. Peaceful preparation before battle.
+Composition: elevated three-quarter view, polished high-end game key art, wide horizontal 16:9. Headquarters and attractive readable army vehicles mainly in left 60 percent, foreground detailed pavement and grass. RIGHT 35 percent is quieter open plains and a gently curving road with low visual contrast, leaving space for the existing menu overlay; still finished scenery, no fake blank panel. Keep primary landmarks in central vertical 65 percent for ultrawide phone cropping.
+Lighting: clear warm morning sunlight, natural detailed shadows, bright but restrained, premium B-style stylized miniature realism, smooth detailed materials and beveled edges.
+Constraints: artwork only. NO text, NO UI, NO buttons, NO labels, NO watermark. No large mountainous landscape. No explosions or firing.

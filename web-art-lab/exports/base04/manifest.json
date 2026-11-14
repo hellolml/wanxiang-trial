@@ -1,0 +1,227 @@
+[
+  {
+    "id": "hq",
+    "name": "指挥总部",
+    "file": "hq.glb",
+    "triangles": 12136,
+    "bytes": 887216,
+    "bounds": {
+      "min": [
+        -2.6600000858306885,
+        -5.364418242947977e-9,
+        -2.6600000858306885
+      ],
+      "max": [
+        2.6600000858306885,
+        4.150000095367432,
+        2.684999942779541
+      ]
+    },
+    "size": [
+      5.320000171661377,
+      4.15000010073185,
+      5.3450000286102295
+    ],
+    "note": "PBR model with separate moving parts; pump, radar and turret animations run in JavaScript."
+  },
+  {
+    "id": "extractor",
+    "name": "石油抽取仪",
+    "file": "extractor.glb",
+    "triangles": 6656,
+    "bytes": 516320,
+    "bounds": {
+      "min": [
+        -1.6150000095367432,
+        -5.364418242947977e-9,
+        -1.6150000095367432
+      ],
+      "max": [
+        1.6150000095367432,
+        2.480000005960464,
+        1.6150000095367432
+      ]
+    },
+    "size": [
+      3.2300000190734863,
+      2.4800000113248823,
+      3.2300000190734863
+    ],
+    "note": "PBR model with separate moving parts; pump, radar and turret animations run in JavaScript."
+  },
+  {
+    "id": "factory",
+    "name": "陆军工厂",
+    "file": "factory.glb",
+    "triangles": 12124,
+    "bytes": 878532,
+    "bounds": {
+      "min": [
+        -2.375,
+        -5.364418242947977e-9,
+        -2.375
+      ],
+      "max": [
+        2.375,
+        3.5799999237060547,
+        2.9000000953674316
+      ]
+    },
+    "size": [
+      4.75,
+      3.579999929070473,
+      5.275000095367432
+    ],
+    "note": "PBR model with separate moving parts; pump, radar and turret animations run in JavaScript."
+  },
+  {
+    "id": "airfield",
+    "name": "航空基地",
+    "file": "airfield.glb",
+    "triangles": 5020,
+    "bytes": 368168,
+    "bounds": {
+      "min": [
+        -2.565000057220459,
+        -5.364418242947977e-9,
+        -2.565000057220459
+      ],
+      "max": [
+        2.565000057220459,
+        2.1500000953674316,
+        2.565000057220459
+      ]
+    },
+    "size": [
+      5.130000114440918,
+      2.15000010073185,
+      5.130000114440918
+    ],
+    "note": "PBR model with separate moving parts; pump, radar and turret animations run in JavaScript."
+  },
+  {
+    "id": "mechworks",
+    "name": "机甲工坊",
+    "file": "mechworks.glb",
+    "triangles": 12424,
+    "bytes": 901096,
+    "bounds": {
+      "min": [
+        -2.375,
+        -5.364418242947977e-9,
+        -2.375
+      ],
+      "max": [
+        2.375,
+        3.299999952316284,
+        2.9000000953674316
+      ]
+    },
+    "size": [
+      4.75,
+      3.2999999576807024,
+      5.275000095367432
+    ],
+    "note": "PBR model with separate moving parts; pump, radar and turret animations run in JavaScript."
+  },
+  {
+    "id": "shipyard",
+    "name": "海军船坞",
+    "file": "shipyard.glb",
+    "triangles": 12340,
+    "bytes": 900452,
+    "bounds": {
+      "min": [
+        -2.4700000286102295,
+        -5.364418242947977e-9,
+        -3.25
+      ],
+      "max": [
+        2.4700000286102295,
+        3.634999990463257,
+        2.4700000286102295
+      ]
+    },
+    "size": [
+      4.940000057220459,
+      3.634999995827675,
+      5.7200000286102295
+    ],
+    "note": "PBR model with separate moving parts; pump, radar and turret animations run in JavaScript."
+  },
+  {
+    "id": "turret",
+    "name": "地面炮塔",
+    "file": "turret.glb",
+    "triangles": 3784,
+    "bytes": 279212,
+    "bounds": {
+      "min": [
+        -1.2350000143051147,
+        -5.364418242947977e-9,
+        -1.2350000143051147
+      ],
+      "max": [
+        1.2350000143051147,
+        1.880000009536743,
+        1.7350000143051147
+      ]
+    },
+    "size": [
+      2.4700000286102295,
+      1.8800000149011613,
+      2.9700000286102295
+    ],
+    "note": "PBR model with separate moving parts; pump, radar and turret animations run in JavaScript."
+  },
+  {
+    "id": "aa_tower",
+    "name": "防空炮塔",
+    "file": "aa_tower.glb",
+    "triangles": 4576,
+    "bytes": 337760,
+    "bounds": {
+      "min": [
+        -1.2350000143051147,
+        -5.364418242947977e-9,
+        -1.2350000143051147
+      ],
+      "max": [
+        1.2350000143051147,
+        2.7849999958276745,
+        1.2350000143051147
+      ]
+    },
+    "size": [
+      2.4700000286102295,
+      2.785000001192093,
+      2.4700000286102295
+    ],
+    "note": "PBR model with separate moving parts; pump, radar and turret animations run in JavaScript."
+  },
+  {
+    "id": "artillery_tower",
+    "name": "重炮阵地",
+    "file": "artillery_tower.glb",
+    "triangles": 5128,
+    "bytes": 377092,
+    "bounds": {
+      "min": [
+        -1.5199999809265137,
+        -5.364418242947977e-9,
+        -1.5199999809265137
+      ],
+      "max": [
+        1.5199999809265137,
+        1.880000009536743,
+        2.259999990463257
+      ]
+    },
+    "size": [
+      3.0399999618530273,
+      1.8800000149011613,
+      3.7799999713897705
+    ],
+    "note": "PBR model with separate moving parts; pump, radar and turret animations run in JavaScript."
+  }
+]

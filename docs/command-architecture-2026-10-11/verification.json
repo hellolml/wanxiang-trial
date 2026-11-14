@@ -1,0 +1,22 @@
+{
+  "revision": 85,
+  "changes": [
+    "总部侧翼屋顶斜肩轮廓",
+    "入口结构灯具、顶棚接缝",
+    "天线曲面细分、金属边缘、径向支撑",
+    "工厂远景标线倒角精简"
+  ],
+  "testsPassed": 16,
+  "testsFailed": 0,
+  "testLog": "work/command85-tests.log",
+  "buildLog": "work/command85-build.log",
+  "runtimeConsoleErrors": [],
+  "screenshots": [
+    "battle.png",
+    "near.png"
+  ],
+  "referenceFidelityComplete": false,
+  "includedInAndroidV063": false,
+  "authoring": "local Blender",
+  "source": "art/source/tactical-b/hq.blend"
+}

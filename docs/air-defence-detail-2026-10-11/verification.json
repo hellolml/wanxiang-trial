@@ -1,0 +1,43 @@
+{
+  "revision": 94,
+  "unit": "antiair",
+  "changes": [
+    "Curved all-terrain tyre and recessed rim common to updated utility vehicles",
+    "Reinforced cab door panels, steps and bonnet grille",
+    "Sealed metal launch tube caps with small warning discs",
+    "Cradle side plates and visible pivot fasteners",
+    "Radar back housing and drive pivots",
+    "Folded thin straps use lean flat geometry instead of rounded cube tessellation"
+  ],
+  "validation": {
+    "testsPassed": 13,
+    "testsFailed": 0,
+    "testLog": "work/air-defence94-tests.log",
+    "buildPassed": true,
+    "buildLog": "work/air-defence94-build.log",
+    "browserErrors": [],
+    "inspectionTriangles": [
+      15936,
+      17768,
+      19640
+    ],
+    "tacticalTriangles": [
+      6420,
+      7692,
+      8876
+    ],
+    "previousTacticalTriangles": [
+      7568,
+      9416,
+      11176
+    ],
+    "packedDrawCalls": 1,
+    "muzzlesPerUpgrade": [
+      4,
+      6,
+      8
+    ],
+    "animatedWheelsAndRadarVerified": true
+  },
+  "remaining": "The complete map and roster still do not reach the B reference. This revision improves the anti-air vehicle. APK v0.65 does not include revisions 93 or 94."
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "env_gate",
+    "source": "art/source/masterwork/env_gate.blend",
+    "export": "art/export/masterwork/env_gate.glb",
+    "game": "game/assets/models/masterwork/env_gate.glb",
+    "triangles": 150760,
+    "materials": 7,
+    "texture_strategy": "unique UV with embedded painted palette and baked contact shading",
+    "dimensions_source_xyz": [
+      10.857624053955078,
+      3.537806987762451,
+      6.424999713897705
+    ],
+    "bones": 0,
+    "source_forward": "+Y",
+    "godot_forward": "-Z",
+    "origin": "grip",
+    "animations": [],
+    "exported_animation_names": []
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "asset": "repair_bay",
+  "artRevision": 48,
+  "source": "existing Blender wall and gantry meshes plus authored runtime service equipment; open canopy replaces closed roof",
+  "tests": {
+    "passed": 11,
+    "log": "work/repair-workshop-tests.log",
+    "coverage": "three upgrade footprints, finite tactical geometry, vertex colors, single draw packing, related architecture and purchase portrait regressions"
+  },
+  "build": "passed; existing large chunk warning remains",
+  "browser": {
+    "renderedLevels": [
+      1,
+      3
+    ],
+    "consoleErrors": [],
+    "evidence": [
+      "t1.png",
+      "t3.png"
+    ]
+  },
+  "packaging": "changes made after Android v0.55; not yet included in that APK",
+  "completion": "partial art progress; full map and unit roster still below reference standard"
+}

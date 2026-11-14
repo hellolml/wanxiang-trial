@@ -1,0 +1,27 @@
+{
+  "revision": 70,
+  "costs": [
+    {
+      "level": 1,
+      "triangles": 8783,
+      "draws": 1
+    },
+    {
+      "level": 2,
+      "triangles": 10079,
+      "draws": 1
+    },
+    {
+      "level": 3,
+      "triangles": 10795,
+      "draws": 1
+    }
+  ],
+  "testsPassed": 13,
+  "tacticalSystemsTests": "prior 37 checks passed before final paint/front fascia addition",
+  "build": "pass",
+  "runtime": "Mk I/III gallery close views, no console errors",
+  "unload": "model state opens rear ramp; real battle unload not visually verified",
+  "apk": "not in v0.59",
+  "fullReferenceFidelity": "incomplete"
+}

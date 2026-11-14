@@ -1,0 +1,394 @@
+TAP version 13
+# Subtest: every one of the 50 units and three marks has neutral army steel and isolated identification paint
+ok 1 - every one of the 50 units and three marks has neutral army steel and isolated identification paint
+  ---
+  duration_ms: 11641.170083
+  type: 'test'
+  ...
+# Subtest: new identification paint lies against exposed physical armour and follows its original assembly
+ok 2 - new identification paint lies against exposed physical armour and follows its original assembly
+  ---
+  duration_ms: 1762.412375
+  type: 'test'
+  ...
+# Subtest: all generic procedural branches have real manufacturing equipment within the original movement envelope at all marks
+ok 3 - all generic procedural branches have real manufacturing equipment within the original movement envelope at all marks
+  ---
+  duration_ms: 1466.365958
+  type: 'test'
+  ...
+# Subtest: every tactical and overview profile keeps a green hull with sparse independent team marks
+ok 4 - every tactical and overview profile keeps a green hull with sparse independent team marks
+  ---
+  duration_ms: 4899.255917
+  type: 'test'
+  ...
+# Subtest: weapon optics keep distinct technology colours while installed armour and radars use army steel
+ok 5 - weapon optics keep distinct technology colours while installed armour and radars use army steel
+  ---
+  duration_ms: 177.775167
+  type: 'test'
+  ...
+# Subtest: rigid battle batching preserves all triangles, animations and world-space muzzle positions
+ok 6 - rigid battle batching preserves all triangles, animations and world-space muzzle positions
+  ---
+  duration_ms: 12824.228708
+  type: 'test'
+  ...
+# Subtest: packed palette retains colors, emissive metal/rubber differences and live pooled-team tint
+ok 7 - packed palette retains colors, emissive metal/rubber differences and live pooled-team tint
+  ---
+  duration_ms: 34.322042
+  type: 'test'
+  ...
+# Subtest: mirrored source meshes retain outward winding and unsupported transparent surfaces remain separate
+ok 8 - mirrored source meshes retain outward winding and unsupported transparent surfaces remain separate
+  ---
+  duration_ms: 0.472
+  type: 'test'
+  ...
+# Subtest: inspection models and newly made detailed instances remain unmodified
+ok 9 - inspection models and newly made detailed instances remain unmodified
+  ---
+  duration_ms: 8.739041
+  type: 'test'
+  ...
+# Subtest: air defence retains four articulated wheels and independent search radar through all refits and battle packing
+ok 10 - air defence retains four articulated wheels and independent search radar through all refits and battle packing
+  ---
+  duration_ms: 320.806458
+  type: 'test'
+  ...
+# Subtest: bomber, survey drone and cargo plane keep distinct functional equipment and stable flight at every mark
+ok 11 - bomber, survey drone and cargo plane keep distinct functional equipment and stable flight at every mark
+  ---
+  duration_ms: 632.74375
+  type: 'test'
+  ...
+# Subtest: airframe control surfaces stay supported by real wing geometry through all marks and detail levels
+ok 12 - airframe control surfaces stay supported by real wing geometry through all marks and detail levels
+  ---
+  duration_ms: 1108.748708
+  type: 'test'
+  ...
+# Subtest: howitzer retains six rolling wheels, independent yaw and a sliding bore through all upgrades
+ok 13 - howitzer retains six rolling wheels, independent yaw and a sliding bore through all upgrades
+  ---
+  duration_ms: 291.138666
+  type: 'test'
+  ...
+# Subtest: heavy battleship retains stepped deck guns and independently articulated barrels matching each upgrade salvo
+ok 14 - heavy battleship retains stepped deck guns and independently articulated barrels matching each upgrade salvo
+  ---
+  duration_ms: 309.838541
+  type: 'test'
+  ...
+# Subtest: battle weapon slots bind distinct heavy turrets and aim each complete housing rather than rotating its barrel alone
+ok 15 - battle weapon slots bind distinct heavy turrets and aim each complete housing rather than rotating its barrel alone
+  ---
+  duration_ms: 251.605875
+  type: 'test'
+  ...
+# Subtest: aviation carrier retains real elevator openings and service stations matching paid aircraft capacity
+ok 16 - aviation carrier retains real elevator openings and service stations matching paid aircraft capacity
+  ---
+  duration_ms: 285.335042
+  type: 'test'
+  ...
+# Subtest: casemate destroyer has one aligned long bore and upgrades keep its fixed low gun compartment
+ok 17 - casemate destroyer has one aligned long bore and upgrades keep its fixed low gun compartment
+  ---
+  duration_ms: 274.147541
+  type: 'test'
+  ...
+# Subtest: energy tanks retain army paint and distinct physical equipment at all upgrade levels
+ok 18 - energy tanks retain army paint and distinct physical equipment at all upgrade levels
+  ---
+  duration_ms: 178.674958
+  type: 'test'
+  ...
+# Subtest: seven fleet derivatives retain six grounded articulated wheels and attached cab identification through every refit
+ok 19 - seven fleet derivatives retain six grounded articulated wheels and attached cab identification through every refit
+  ---
+  duration_ms: 2163.272791
+  type: 'test'
+  ...
+# Subtest: six-leg bastion and mobile workshop retain grounded animation, unique machinery and recoil at every mark
+ok 20 - six-leg bastion and mobile workshop retain grounded animation, unique machinery and recoil at every mark
+  ---
+  duration_ms: 747.586291
+  type: 'test'
+  ...
+# Subtest: escort retains independent air and underwater mounts, outward flared hull and moving radar at every refit
+ok 21 - escort retains independent air and underwater mounts, outward flared hull and moving radar at every refit
+  ---
+  duration_ms: 202.781334
+  type: 'test'
+  ...
+# Subtest: heavy shield fighter and pulse bomber retain distinct airframes, finite geometry and stable flight through every refit
+ok 22 - heavy shield fighter and pulse bomber retain distinct airframes, finite geometry and stable flight through every refit
+  ---
+  duration_ms: 407.607875
+  type: 'test'
+  ...
+# Subtest: heavy tank keeps two physical bore sockets and sliding barrels at every upgrade
+ok 23 - heavy tank keeps two physical bore sockets and sliding barrels at every upgrade
+  ---
+  duration_ms: 212.968333
+  type: 'test'
+  ...
+# Subtest: authored helicopter retains both rotors, finite source normals and material separation
+ok 24 - authored helicopter retains both rotors, finite source normals and material separation
+  ---
+  duration_ms: 32.188875
+  type: 'test'
+  ...
+# Subtest: main and tail rotors turn around independent authored pivots while guns recoil without moving the airframe
+ok 25 - main and tail rotors turn around independent authored pivots while guns recoil without moving the airframe
+  ---
+  duration_ms: 9.122667
+  type: 'test'
+  ...
+# Subtest: three helicopter refits preserve phone packing, weapon sockets and bounded airborne geometry
+ok 26 - three helicopter refits preserve phone packing, weapon sockets and bounded airborne geometry
+  ---
+  duration_ms: 95.730583
+  type: 'test'
+  ...
+# Subtest: air-cushion tank retains propeller motion, pulse recoil, grounded bounds and one packed draw at all upgrades
+ok 27 - air-cushion tank retains propeller motion, pulse recoil, grounded bounds and one packed draw at all upgrades
+  ---
+  duration_ms: 176.728292
+  type: 'test'
+  ...
+# Subtest: landing craft exposes an actual open vehicle well and operational ramp assemblies at each upgrade
+ok 28 - landing craft exposes an actual open vehicle well and operational ramp assemblies at each upgrade
+  ---
+  duration_ms: 291.749958
+  type: 'test'
+  ...
+# Subtest: eight military mech frames retain grounded feet, walking clearance and equipment through all upgrades
+ok 29 - eight military mech frames retain grounded feet, walking clearance and equipment through all upgrades
+  ---
+  duration_ms: 2024.670167
+  type: 'test'
+  ...
+# Subtest: tactical mech frames keep animated one-draw models with bounded geometry and real cannon recoil
+ok 30 - tactical mech frames keep animated one-draw models with bounded geometry and real cannon recoil
+  ---
+  duration_ms: 2106.1795
+  type: 'test'
+  ...
+# Subtest: missile escort upgrades replace launch cells and retain independent hatches matching every salvo
+ok 31 - missile escort upgrades replace launch cells and retain independent hatches matching every salvo
+  ---
+  duration_ms: 170.380167
+  type: 'test'
+  ...
+# Subtest: naval specialists keep attached sonar rigging and functional shore engineering at every mark
+ok 32 - naval specialists keep attached sonar rigging and functional shore engineering at every mark
+  ---
+  duration_ms: 461.50975
+  type: 'test'
+  ...
+# Subtest: patrol boat has an outward planing hull, independent waterjets and refit-specific cannon/radar equipment
+ok 33 - patrol boat has an outward planing hull, independent waterjets and refit-specific cannon/radar equipment
+  ---
+  duration_ms: 368.119
+  type: 'test'
+  ...
+# Subtest: marine support equipment matches refit roles and survives battle packing within the vessel envelope
+ok 34 - marine support equipment matches refit roles and survives battle packing within the vessel envelope
+  ---
+  duration_ms: 400.865458
+  type: 'test'
+  ...
+# Subtest: six-wheel launcher has independent axles, source cab and actual launch sockets matching each salvo
+ok 35 - six-wheel launcher has independent axles, source cab and actual launch sockets matching each salvo
+  ---
+  duration_ms: 546.38775
+  type: 'test'
+  ...
+# Subtest: cryo equipment and command vehicle deployment retain distinct physical rigs at all marks
+ok 36 - cryo equipment and command vehicle deployment retain distinct physical rigs at all marks
+  ---
+  duration_ms: 961.052125
+  type: 'test'
+  ...
+# Subtest: teardrop submarine preserves torpedo exits, independently rotating screw and stable root transforms at all refits
+ok 37 - teardrop submarine preserves torpedo exits, independently rotating screw and stable root transforms at all refits
+  ---
+  duration_ms: 388.13225
+  type: 'test'
+  ...
+# Subtest: licensed tank is grounded, articulated and has an actual barrel-mouth socket
+ok 38 - licensed tank is grounded, articulated and has an actual barrel-mouth socket
+  ---
+  duration_ms: 156.444958
+  type: 'test'
+  ...
+# Subtest: camouflage survives both mobile batches and battle rigid skinning
+ok 39 - camouflage survives both mobile batches and battle rigid skinning
+  ---
+  duration_ms: 129.820041
+  type: 'test'
+  ...
+# Subtest: four-foot induction platform preserves moving leg articulation, real discharge tips and upgrade budget
+ok 40 - four-foot induction platform preserves moving leg articulation, real discharge tips and upgrade budget
+  ---
+  duration_ms: 390.41075
+  type: 'test'
+  ...
+# Subtest: armoured transport keeps six articulated wheels and a usable rear ramp through all refits
+ok 41 - armoured transport keeps six articulated wheels and a usable rear ramp through all refits
+  ---
+  duration_ms: 516.429666
+  type: 'test'
+  ...
+# Subtest: both sides of each recessed wheel rim face outward and curved tyres retain their shading
+ok 42 - both sides of each recessed wheel rim face outward and curved tyres retain their shading
+  ---
+  duration_ms: 292.918875
+  type: 'test'
+  ...
+# Subtest: utility vehicles retain four actual wheel pivots, grounded tyres and readable role silhouettes
+ok 43 - utility vehicles retain four actual wheel pivots, grounded tyres and readable role silhouettes
+  ---
+  duration_ms: 571.253708
+  type: 'test'
+  ...
+# Subtest: service bed is truly open while recon roof stays closed, and muzzle follows gun recoil
+ok 44 - service bed is truly open while recon roof stays closed, and muzzle follows gun recoil
+  ---
+  duration_ms: 123.831792
+  type: 'test'
+  ...
+# Subtest: vehicle atlas shading survives one-draw battle packing and bounded tactical geometry
+ok 45 - vehicle atlas shading survives one-draw battle packing and bounded tactical geometry
+  ---
+  duration_ms: 1122.587875
+  type: 'test'
+  ...
+# Subtest: shared vertex-shaded palettes give every plain attachment a white tint instead of rendering black
+ok 46 - shared vertex-shaded palettes give every plain attachment a white tint instead of rendering black
+  ---
+  duration_ms: 1034.105291
+  type: 'test'
+  ...
+# Subtest: near and tactical vehicles keep the same visible footprint through a detail transition
+ok 47 - near and tactical vehicles keep the same visible footprint through a detail transition
+  ---
+  duration_ms: 922.786875
+  type: 'test'
+  ...
+# Subtest: authored grey-green utility hulls retain their paint at every upgrade and tint only small team identification panels
+ok 48 - authored grey-green utility hulls retain their paint at every upgrade and tint only small team identification panels
+  ---
+  duration_ms: 1108.348584
+  type: 'test'
+  ...
+# Subtest: pooled teams and overview LOD preserve neutral utility bodies while carrying independent identification colours
+ok 49 - pooled teams and overview LOD preserve neutral utility bodies while carrying independent identification colours
+  ---
+  duration_ms: 66.722209
+  type: 'test'
+  ...
+# Subtest: tank hull and wheel paint remain neutral when team changes at all three marks
+ok 50 - tank hull and wheel paint remain neutral when team changes at all three marks
+  ---
+  duration_ms: 266.422208
+  type: 'test'
+  ...
+# Subtest: identification paint follows the actual cast turret surfaces and moves with the turret
+ok 51 - identification paint follows the actual cast turret surfaces and moves with the turret
+  ---
+  duration_ms: 101.060375
+  type: 'test'
+  ...
+# Subtest: original camouflage shading and broad manufactured panel shade survive mobile packing
+ok 52 - original camouflage shading and broad manufactured panel shade survive mobile packing
+  ---
+  duration_ms: 78.432709
+  type: 'test'
+  ...
+# Subtest: powered tank optics retain restrained emission through the packed mobile material
+ok 53 - powered tank optics retain restrained emission through the packed mobile material
+  ---
+  duration_ms: 15.263959
+  type: 'test'
+  ...
+# Subtest: tank overview preserves army-green body for opposing teams while identification stays independent
+ok 54 - tank overview preserves army-green body for opposing teams while identification stays independent
+  ---
+  duration_ms: 28.914584
+  type: 'test'
+  ...
+# Subtest: dual ducted gunships keep moving fans inside stationary ducts and distinct weapons at every mark
+ok 55 - dual ducted gunships keep moving fans inside stationary ducts and distinct weapons at every mark
+  ---
+  duration_ms: 833.934167
+  type: 'test'
+  ...
+# Subtest: 50 independent model silhouettes have finite geometry and valid export bounds
+ok 56 - 50 independent model silhouettes have finite geometry and valid export bounds
+  ---
+  duration_ms: 2982.902792
+  type: 'test'
+  ...
+# Subtest: all 2500 targeting combinations enforce team and air/ground rules; presets respect budget
+ok 57 - all 2500 targeting combinations enforce team and air/ground rules; presets respect budget
+  ---
+  duration_ms: 11.392417
+  type: 'test'
+  ...
+# Subtest: ground guns cannot hit aircraft and anti-air cannot hit ground vehicles
+ok 58 - ground guns cannot hit aircraft and anti-air cannot hit ground vehicles
+  ---
+  duration_ms: 3.273541
+  type: 'test'
+  ...
+# Subtest: artillery has a real dead zone and splash excludes allies
+ok 59 - artillery has a real dead zone and splash excludes allies
+  ---
+  duration_ms: 0.3445
+  type: 'test'
+  ...
+# Subtest: lightning jumps to two distinct enemy ground units without recursive chains
+ok 60 - lightning jumps to two distinct enemy ground units without recursive chains
+  ---
+  duration_ms: 0.330125
+  type: 'test'
+  ...
+# Subtest: scout marks amplify allied follow-up and expire; shield auras never stack
+ok 61 - scout marks amplify allied follow-up and expire; shield auras never stack
+  ---
+  duration_ms: 0.578042
+  type: 'test'
+  ...
+# Subtest: engineers repair without overhealing; miners actually return and deposit cargo
+ok 62 - engineers repair without overhealing; miners actually return and deposit cargo
+  ---
+  duration_ms: 33.122291
+  type: 'test'
+  ...
+# Subtest: move/stop/resume orders control player units only
+ok 63 - move/stop/resume orders control player units only
+  ---
+  duration_ms: 2.102625
+  type: 'test'
+  ...
+# Subtest: all eight battle scenarios terminate deterministically
+ok 64 - all eight battle scenarios terminate deterministically
+  ---
+  duration_ms: 991.093875
+  type: 'test'
+  ...
+1..64
+# tests 64
+# suites 0
+# pass 64
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35455.853

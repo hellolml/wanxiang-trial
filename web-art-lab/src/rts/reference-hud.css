@@ -1,0 +1,242 @@
+/* B reference HUD: one shared battlefield layout for desktop and Android. */
+body.legion-shell.rts-active.rts-side-controls{--ref-edge:14px;--ref-left:calc(var(--screen-safe-left,0px) + var(--ref-edge));--ref-right:calc(var(--screen-safe-right,0px) + var(--ref-edge));--ref-upper:calc(var(--screen-safe-top,0px) + var(--ref-edge));--ref-bottom:calc(var(--screen-safe-bottom,0px) + var(--ref-edge));--ref-top:calc(var(--screen-safe-top,0px) + 62px);--ref-dock:clamp(250px,20vw,340px);--ref-map:clamp(176px,15vw,248px);--ref-icon:50px;--ref-panel:linear-gradient(135deg,#132e3af5,#091a25f5);--ref-line:#6c9aab77;--ref-text:#f1eddb}
+body.legion-shell.rts-active.rts-side-controls .hud-icon{width:23px;height:23px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body.legion-shell.rts-active.rts-side-controls .hud-coin{color:#edc46c}
+body.legion-shell.rts-active.rts-side-controls .hud-income{color:#8ac756}
+body.legion-shell.rts-active.rts-side-controls .hud-army{color:#f0f2e8}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-hud{position:fixed;left:var(--ref-left);top:var(--ref-upper);right:auto;width:auto;min-width:0;height:36px;padding:0;margin:0;gap:10px;background:none;border:0;box-shadow:none;z-index:14}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-hud>.resource-pill{display:flex;align-items:center;gap:9px;height:36px;padding:0 11px;background:#0c2330e8;border:1px solid #789eac65;border-radius:5px;box-shadow:0 2px 8px #05182033}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-hud small{margin:0;font-size:14px;letter-spacing:0;color:#f0e6cc}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-hud strong{font:700 17px 'PingFang SC',sans-serif;color:var(--ref-text);letter-spacing:.3px}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-income{color:#99d559}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-hud>.base-time{display:none}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-toolbar{position:fixed;top:var(--ref-upper);right:var(--ref-right);gap:8px;z-index:22}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-start,body.legion-shell.rts-active.rts-side-controls .rts-layout #battle-options>summary{display:grid;place-items:center;width:38px;height:38px;min-height:38px;padding:0;border-radius:6px;border:1px solid #81a1b077;background:#0d2431ee;box-shadow:0 2px 7px #05182433;font-size:0;color:#fff}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-start::before{content:'';width:15px;height:19px;border-left:5px solid currentColor;border-right:5px solid currentColor;box-sizing:border-box;border-radius:2px}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-start[data-state=play]::before{width:0;height:0;border-left:16px solid currentColor;border-right:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-radius:0}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #battle-options>summary::before{content:'';width:19px;height:3px;border-radius:3px;background:currentColor;box-shadow:0 -7px currentColor,0 7px currentColor}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .battle-options-popover{background:var(--ref-panel);border:1px solid var(--ref-line);border-radius:8px;max-height:calc(100svh - var(--screen-safe-top,0px) - var(--screen-safe-bottom,0px) - 76px);overflow:auto;box-sizing:border-box}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-objective{display:none!important;left:calc(var(--ref-left) + var(--ref-icon) + 12px);top:var(--ref-top);width:255px;background:var(--ref-panel);border:1px solid var(--ref-line);border-radius:8px;padding:12px}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-objective[data-expanded=true]:not([hidden]){display:block!important;z-index:20}
+body.legion-shell.rts-active.rts-side-controls #campaign-objectives{top:var(--ref-top);left:calc(var(--ref-left) + var(--ref-icon) + 12px);max-width:240px;background:#112c36e8;border-radius:5px}
+body.legion-shell.rts-active.rts-side-controls .mobile-navigation-tools{top:calc(var(--ref-top) + 12px);left:var(--ref-left);right:auto;transform:none;width:var(--ref-icon);padding:0;display:flex;flex-direction:column;gap:14px;border:0;background:none;box-shadow:none}
+body.legion-shell.rts-active.rts-side-controls #mobile-battle-bar .mobile-navigation-tools>button{width:var(--ref-icon);height:var(--ref-icon);min-height:var(--ref-icon);min-width:var(--ref-icon);border-radius:50%;padding:0;font-size:0;background:#132f3ceb!important;border:1px solid #90b2bd99!important;box-shadow:0 3px 8px #05192244}
+body.legion-shell.rts-active.rts-side-controls #mobile-battle-bar .mobile-navigation-tools svg{display:block!important;width:24px;height:24px;stroke:#f1e3c5;stroke-width:1.7}
+body.legion-shell.rts-active.rts-side-controls .mobile-navigation-tools #mobile-all{display:none!important}
+body.legion-shell.rts-active.rts-side-controls #mobile-battle-bar .mobile-selection-summary{display:none!important}
+body.legion-shell.rts-active.rts-side-controls #mobile-controls-toggle{left:calc(var(--ref-left) + var(--ref-icon) + 10px);top:calc(var(--ref-top) + 13px);bottom:auto;width:28px;min-width:28px;height:28px;min-height:28px;border-radius:50%;padding:0;background:#102c39ba;border:1px solid #87adbb55;box-shadow:none;font-size:0}
+body.legion-shell.rts-active.rts-side-controls #mobile-controls-label{display:none}
+body.legion-shell.rts-active.rts-side-controls .mobile-selection-readout{left:50%;bottom:var(--ref-bottom);width:auto;min-width:72px;max-width:150px;display:flex;align-items:center;justify-content:center;gap:10px;padding:5px 12px;border:1px solid #76c4bbbd;border-radius:7px;background:#103333e8;color:#fff;text-shadow:none}
+body.legion-shell.rts-active.rts-side-controls .mobile-selection-readout .hud-icon{color:#4ee0c1;width:26px}
+body.legion-shell.rts-active.rts-side-controls #mobile-selection-count{color:#fff;font:700 18px 'PingFang SC',sans-serif}
+body.legion-shell.rts-active.rts-side-controls #mobile-selection-hint{display:none}
+body.legion-shell.rts-active.rts-side-controls[data-selection-kind=none] .mobile-selection-readout,body.legion-shell.rts-active.rts-side-controls[data-selection-kind=structure] .mobile-selection-readout{display:none}
+/* Always-on tactical map, exact same transform for touch and mouse. */
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-map-panel{display:block!important;position:fixed;left:var(--ref-left);right:auto;bottom:calc(var(--ref-bottom) + 38px);top:auto;width:var(--ref-map);height:calc(var(--ref-map) * .72);padding:2px;box-sizing:border-box;border:1px solid #83b4b699;border-radius:5px;background:#0b2833dc;box-shadow:0 2px 10px #082b3940;overflow:hidden;z-index:12}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-minimap{display:block;width:100%;height:100%;border:0;margin:0;object-fit:contain;touch-action:none}
+body.legion-shell.rts-active.rts-side-controls .minimap-heading,body.legion-shell.rts-active.rts-side-controls .map-actions{display:none!important}
+body.legion-shell.rts-active.rts-side-controls .battle-zoom{position:fixed;left:var(--ref-left);bottom:var(--ref-bottom);right:auto;top:auto;transform:none;width:var(--ref-map);height:32px;min-width:0;padding:0 18px;box-sizing:border-box;display:flex;align-items:center;background:#0b2833e6;border:1px solid #83b4b699;border-radius:5px;box-shadow:none;z-index:14}
+body.legion-shell.rts-active.rts-side-controls .battle-zoom::before,body.legion-shell.rts-active.rts-side-controls .battle-zoom::after{position:absolute;top:2px;color:#ecf3ef;font:22px Arial;line-height:28px;pointer-events:none}
+body.legion-shell.rts-active.rts-side-controls .battle-zoom::before{content:'−';left:5px}
+body.legion-shell.rts-active.rts-side-controls .battle-zoom::after{content:'+';right:5px}
+body.legion-shell.rts-active.rts-side-controls .battle-zoom>label,body.legion-shell.rts-active.rts-side-controls .battle-zoom>div{display:none}
+body.legion-shell.rts-active.rts-side-controls .battle-zoom input{appearance:none;display:block;width:100%;height:30px;min-height:30px;margin:0;padding:0;background:transparent;border:0;touch-action:none;cursor:ew-resize;box-shadow:none}
+body.legion-shell.rts-active.rts-side-controls .battle-zoom input::-webkit-slider-runnable-track{height:3px;border-radius:8px;background:linear-gradient(90deg,#43d3c0,#7c9c99)}
+body.legion-shell.rts-active.rts-side-controls .battle-zoom input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;margin-top:-5px;border:2px solid #effaf2;background:#8bd8ce;box-shadow:0 0 0 2px #79c3bd44}
+body.legion-shell.rts-active.rts-side-controls .battle-zoom input::-moz-range-track{height:3px;background:#56bfb0}
+body.legion-shell.rts-active.rts-side-controls .battle-zoom input::-moz-range-thumb{width:11px;height:11px;border:2px solid #effaf2;background:#8bd8ce;border-radius:50%}
+/* Inspector is a single right dock; the battlefield stays visible beside it. */
+body.legion-shell.rts-active.rts-side-controls[data-mobile-drawer=command] .rts-layout .inspector,body.legion-shell.rts-active.rts-side-controls[data-mobile-drawer=build] .rts-layout .roster{top:var(--ref-top);bottom:var(--ref-bottom);right:var(--ref-right);left:auto;width:var(--ref-dock);height:auto;padding:10px;box-sizing:border-box;border:1px solid var(--ref-line);border-radius:6px;background:var(--ref-panel);box-shadow:0 4px 22px #05182733;z-index:15;overflow:hidden}
+body.legion-shell.rts-active.rts-side-controls[data-mobile-drawer=command] .rts-layout .inspector{padding:0}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-inspector{display:flex;flex-direction:column;height:100%;background:none}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-selection{position:relative;display:grid;grid-template-columns:40% 1fr;grid-template-rows:auto auto;align-content:center;column-gap:8px;flex:none;min-height:90px;padding:10px;background:none;border:0;box-sizing:border-box}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-selection>.unit-portrait{grid-row:1/3;float:none;width:100%;height:88px;margin:0;object-fit:contain;align-self:center;filter:drop-shadow(0 4px 3px #05162155)}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-selection h1{align-self:end;font:700 20px 'PingFang SC',sans-serif;margin:0;color:#efe7ca;letter-spacing:0}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-selection h1 span{display:block;font:10px 'PingFang SC',sans-serif;color:#95acb7;margin:3px 0 0}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-selection .rts-description{display:none}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-selection .selection-health{display:flex;align-items:center;justify-content:flex-start;gap:5px;clear:none;font-size:11px;padding:5px 0;min-width:0}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #selected-hp{font:11px 'PingFang SC',sans-serif;color:#f2f1e8;white-space:nowrap}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #selected-health-bar{width:34px;height:8px;border:0;border-radius:1px;appearance:none;mask-image:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 9px)}
+body.legion-shell.rts-active.rts-side-controls progress::-webkit-progress-bar{background:#233944;border-radius:2px}
+body.legion-shell.rts-active.rts-side-controls progress::-webkit-progress-value{background:linear-gradient(90deg,#2dce94,#89e881);border-radius:2px}
+body.legion-shell.rts-active.rts-side-controls progress::-moz-progress-bar{background:#4bddad}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #selected-resources{grid-column:1/-1;text-align:center;margin:0;font-size:10px}
+body.legion-shell.rts-active.rts-side-controls .inspector-tabs{display:flex;gap:4px;padding:0 10px 8px;flex:none}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .inspector-tabs>button{flex:1;height:34px;padding:4px;border:1px solid #688a9b77;border-radius:3px;background:#152d38;color:#8ca1ad;font:12px 'PingFang SC',sans-serif;min-height:0}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .inspector-tabs>button[aria-pressed=true]{background:linear-gradient(135deg,#1c5b63,#183c4b);border-color:#63b9b7;color:#e3f6ed;box-shadow:inset 0 -2px #44bcb9}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-command-scroll{padding:0 10px 10px;overflow:auto;flex:1;min-height:0;scrollbar-width:thin;scrollbar-color:#558d95 transparent}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-inspector[data-factory=true][data-tab=production] #rts-command-scroll{overflow:hidden;display:flex;flex-direction:column}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-inspector[data-tab=production] #rts-progress,body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-inspector[data-factory=true][data-tab=production] :is(#rts-orders,#rts-tactics),body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-inspector[data-tab=upgrade] #rts-production{display:none}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-inspector[data-factory=true][data-tab=production] #rts-production{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #factory-catalog{flex:1;overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#558d95 transparent}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:1px 1px 5px;max-height:none;overflow:visible}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid>button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:0;height:112px;padding:5px;background:linear-gradient(135deg,#1e3946,#152c38);border:1px solid #648b9b88;border-radius:3px;box-shadow:inset 0 1px #bedcda08;cursor:pointer}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid>button:hover:not(:disabled){background:#27505a;border-color:#87d2c6}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid>button:disabled{opacity:.5}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid .unit-portrait{height:70px;width:100%;max-width:132px;object-fit:contain;display:block;filter:drop-shadow(0 3px 2px #08172166)}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid>button>span{display:block;width:100%;color:#f0f0e5;font:12px 'PingFang SC',sans-serif}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .production-grid .produce-subtitle,body.legion-shell.rts-active.rts-side-controls .rts-layout .production-grid .produce-time{display:none}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .production-grid .produce-reason:empty{display:none}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .production-grid .produce-reason{position:absolute;inset:auto 2px 1px;color:#f1cea2;font-size:9px;line-height:12px;background:#112733ed;max-height:24px;overflow:hidden}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid em{display:flex;gap:4px;align-items:center;margin:0;color:#f5d783;font:700 12px 'PingFang SC',sans-serif}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid em svg{height:13px;width:13px}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .factory-footer{flex:none;border-top:1px solid #7898a355;margin-top:6px;padding-top:6px}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .factory-footer .section-label{margin:0 0 5px;font-size:11px;letter-spacing:0;display:flex;justify-content:space-between}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #production-queue{display:flex;gap:6px;min-height:50px;overflow-x:auto;overflow-y:hidden;padding-bottom:5px;scrollbar-width:thin;scrollbar-color:#558d95 transparent}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #production-queue>button{position:relative;flex:0 0 calc((100% - 12px)/3);height:57px;min-height:0;padding:1px 3px 9px;margin:0;background:#173240;border:1px solid #7196a680;border-radius:3px;box-sizing:border-box}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #production-queue .unit-portrait{width:100%;height:39px;object-fit:contain}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #production-queue .queue-cancel{position:absolute;top:1px;right:2px;width:14px;height:14px;border:1px solid #aac1cb99;background:#102936;border-radius:50%;color:#e3eced;font:12px Arial;line-height:12px}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #production-queue small{position:absolute;left:3px;top:2px;font-size:9px;color:#dce9e5}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #production-queue progress{position:absolute;bottom:3px;left:5px;width:calc(100% - 10px);height:4px;margin:0;border:0;appearance:none}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .queue-empty{display:grid;place-items:center;width:100%;color:#829eab;font-size:10px;margin:0;border:1px dashed #53798b55;border-radius:3px}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #factory-rally{display:flex;width:100%;height:42px;min-height:0;gap:9px;align-items:center;margin:4px 0 0;padding:5px 8px;border:1px solid #779cad77;border-radius:3px;background:linear-gradient(120deg,#1b3844,#112936);font:12px 'PingFang SC',sans-serif;color:#ececd9;text-align:left}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #factory-rally>.hud-icon{color:#f48677}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #factory-rally small{display:block;color:#87a3ad;font-size:9px;margin-top:1px}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #factory-rally .rally-target{margin-left:auto;padding-left:10px;border-left:1px solid #64829277;color:#dbece7}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-orders{font-size:11px;border:0;background:none;padding:4px 0}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-progress button,body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-tactics button{border-radius:3px;background:#193b49;border:1px solid #7095a477}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-progress p:empty{display:none}
+body.legion-shell.rts-active.rts-side-controls #mobile-touch-help{display:none!important}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #build-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .build-card{border-radius:3px}
+@media (max-height:560px), (max-width:1000px){
+ body.legion-shell.rts-active.rts-side-controls{--ref-edge:7px;--ref-top:calc(var(--screen-safe-top,0px) + 49px);--ref-dock:clamp(190px,21vw,224px);--ref-map:148px;--ref-icon:38px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #base-hud{gap:5px;height:30px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #base-hud>.resource-pill{height:30px;padding:0 7px;gap:5px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #base-hud .hud-icon{width:17px;height:17px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #base-hud small{font-size:11px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #base-hud strong{font-size:13px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #base-start,body.legion-shell.rts-active.rts-side-controls .rts-layout #battle-options>summary{height:32px;width:32px;min-height:32px}
+ body.legion-shell.rts-active.rts-side-controls .mobile-navigation-tools{gap:9px;top:calc(var(--ref-top) + 4px)}
+ body.legion-shell.rts-active.rts-side-controls #mobile-battle-bar .mobile-navigation-tools svg{height:21px;width:21px}
+ body.legion-shell.rts-active.rts-side-controls #mobile-controls-toggle{top:calc(var(--ref-top) + 8px);left:calc(var(--ref-left) + var(--ref-icon) + 7px);width:24px;min-width:24px;height:24px;min-height:24px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-selection{min-height:48px;grid-template-columns:38% 1fr;padding:4px 8px;gap:4px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-selection>.unit-portrait{height:46px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-selection h1{font-size:15px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-selection h1 span{font-size:8px;margin-top:1px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-selection .selection-health{padding:2px 0}
+ body.legion-shell.rts-active.rts-side-controls .inspector-tabs{padding:0 7px 3px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout .inspector-tabs>button{height:26px;font-size:11px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-command-scroll{padding:0 7px 7px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid{gap:5px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid>button{height:60px;padding:2px;gap:0}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid .unit-portrait{height:32px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid>button>span,body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid em{font-size:11px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout .factory-footer{margin-top:4px;padding-top:4px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #production-queue{min-height:36px;padding-bottom:2px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #production-queue>button{height:36px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #production-queue .unit-portrait{height:25px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #factory-rally{height:32px;margin-top:2px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #factory-rally small{display:none}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #base-map-panel{height:104px;bottom:calc(var(--ref-bottom) + 34px)}
+ body.legion-shell.rts-active.rts-side-controls .battle-zoom{height:29px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #base-toolbar{right:var(--ref-right)}
+ body.legion-shell.rts-active.rts-side-controls .mobile-selection-readout{padding:3px 9px;min-width:60px;height:30px;box-sizing:border-box}
+ body.legion-shell.rts-active.rts-side-controls #mobile-selection-count{font-size:15px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout .battle-options-popover{padding:12px;width:230px}
+}
+/* Supersede legacy canvas sizing and toolbar id selectors. */
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-map-panel #base-minimap{height:100%!important;width:100%;max-height:none}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-toolbar #base-start{background:#0d2431ee;border:1px solid #81a1b077;box-shadow:0 2px 7px #05182433}
+body.legion-shell.rts-active.rts-side-controls .battle-zoom{background:#0b2833e6!important;border:1px solid #83b4b699!important;text-shadow:none}
+body.legion-shell.rts-active.rts-side-controls .mobile-selection-readout{right:auto;transform:translateX(-50%)}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-orders .rts-bottom{display:block;border:0;padding:5px 0;background:none}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #factory-rally-preview{width:57px;height:24px;border:1px solid #769f9d55;border-radius:2px;margin-left:auto;object-fit:cover}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #factory-rally .rally-target{margin-left:0}
+body.legion-shell.rts-active.rts-side-controls #mobile-battle-bar .mobile-selection-readout>button{display:flex;flex-direction:row;align-items:center;gap:9px;min-width:0;min-height:0;height:auto;padding:0;border:0;background:none;pointer-events:auto}
+body.legion-shell.rts-active.rts-side-controls .mobile-selection-readout{pointer-events:auto}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-attack{display:none}
+body.legion-shell.rts-active.rts-side-controls .battle-zoom::before,body.legion-shell.rts-active.rts-side-controls .battle-zoom::after{display:none}
+body.legion-shell.rts-active.rts-side-controls #mobile-battle-bar .battle-zoom>button{position:absolute;top:0;display:grid;place-items:center;flex:none;width:19px;min-width:19px;height:30px;min-height:30px;padding:0;border:0;border-radius:0;background:none;font:21px Arial;color:#ecf3ef}
+body.legion-shell.rts-active.rts-side-controls .battle-zoom>#battle-zoom-out{left:0}
+body.legion-shell.rts-active.rts-side-controls .battle-zoom>#battle-zoom-in{right:0}
+body.legion-shell.rts-active.rts-side-controls .mobile-selection-readout #mobile-selection-count{pointer-events:none}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-toolbar #base-start{font-size:0;padding:0;display:grid;place-items:center}
+/* Text remains accessible, but must not create a second implicit grid row.
+   Anchor drawn icons to the actual button box on both WebKit and WebView. */
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-toolbar #base-start,
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-toolbar #battle-options>summary{
+ position:relative;border-radius:6px;color:#fff;text-shadow:none;line-height:0;
+}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-toolbar #base-start::before,
+body.legion-shell.rts-active.rts-side-controls .rts-layout #base-toolbar #battle-options>summary::before{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+}
+
+/* Match the reference silhouette icons without inherited button strokes. */
+body.legion-shell.rts-active.rts-side-controls #mobile-battle-bar .mobile-navigation-tools .hud-icon{color:#f1e3c5;stroke:none}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .production-grid>button:focus-visible,body.legion-shell.rts-active.rts-side-controls #mobile-battle-bar button:focus-visible{outline:2px solid #83e0ce;outline-offset:2px}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid>button>span{line-height:15px}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid em{line-height:15px}
+/* Old command docks wrapped queue buttons; the reference keeps three in a row. */
+body.legion-shell.rts-active.rts-side-controls .rts-layout #production-queue{flex-wrap:nowrap;align-items:stretch}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #production-queue>button{display:block;min-width:0;flex-shrink:0}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #factory-rally>span:not(.rally-target){white-space:nowrap;flex-shrink:0}
+@media (max-height:560px), (max-width:1000px){
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-selection{row-gap:0}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-selection h1{line-height:18px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-selection h1 span{line-height:10px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-selection .selection-health{line-height:12px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #production-queue>button{min-width:0}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #factory-rally{gap:5px;padding:3px 5px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #factory-rally>.hud-icon{width:18px;height:18px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #factory-rally .rally-target{padding-left:4px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #factory-rally .rally-target .hud-icon{width:18px;height:18px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #factory-rally-preview{width:48px;height:22px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout .factory-footer .section-label{line-height:15px;height:15px;white-space:nowrap}
+}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production #production-queue>button{flex:0 0 calc((100% - 12px)/3);display:block;padding:1px 3px 9px;border-radius:3px}
+@media (max-height:450px){
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production #production-queue>button{padding:1px 2px 6px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid>button{height:48px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid .unit-portrait{height:23px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid>button>span,body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid em{line-height:11px;font-size:10px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout .production-grid .produce-reason{font-size:8px;line-height:9px;max-height:18px}
+}
+@media (max-height:450px){
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid{gap:3px;padding:0 1px 1px}
+}
+
+body.legion-shell.rts-active.rts-side-controls .rts-layout .production-grid .produce-reason{inset:3px 3px auto auto;max-height:14px;padding:1px 4px;border-radius:2px;line-height:12px;font-size:9px;background:#102734ee;white-space:nowrap}
+@media(max-height:450px){
+ body.legion-shell.rts-active.rts-side-controls .rts-layout .production-grid .produce-reason{font-size:8px;line-height:10px;inset:1px 2px auto auto;padding:0 2px}
+}
+
+/* Purchase information is visible on touch devices, independently of tooltips. */
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid>button{height:132px;justify-content:flex-start}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid .unit-portrait{height:62px;flex-shrink:0}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .production-grid .produce-function{display:block;margin:3px 0 1px;color:#bdd0cb;font-size:10px;font-weight:400;line-height:13px;white-space:normal;overflow-wrap:anywhere;min-height:26px}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid em{margin-top:auto}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .build-card{height:120px;padding:6px;gap:2px;align-items:center;text-align:center}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .build-card>.unit-portrait{display:block;object-fit:contain;width:100%;height:42px;flex:none;filter:drop-shadow(0 2px 2px #08172166)}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .build-card>span{width:100%;min-width:0}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .build-card b{font-size:11px;white-space:normal}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .build-card small{display:block;max-width:none;margin:1px 0;font-size:9px;line-height:12px}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .build-card .build-function{white-space:normal;color:#bfd3c9;min-height:24px}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .build-card em{position:static;margin-top:auto;font-size:11px}
+body.legion-shell.rts-active.rts-side-controls .mobile-navigation-tools{gap:20px}
+body.legion-shell.rts-active.rts-side-controls #mobile-battle-bar .mobile-navigation-tools>button{position:relative}
+body.legion-shell.rts-active.rts-side-controls .navigation-caption{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);font:10px/14px 'PingFang SC',sans-serif;white-space:nowrap;color:#f1e3c5;text-shadow:0 1px 3px #081721}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #construction-status{flex:none;margin:0 10px 8px;padding:8px;border:1px solid #7095a477;border-left:3px solid #72b99b;border-radius:3px;background:#163440}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #construction-status[hidden]{display:none}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #construction-status[data-state=paused]{border-left-color:#d4ac70}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .construction-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;line-height:15px;color:#e4eddb}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #construction-percent{color:#a5d6bf;font-variant-numeric:tabular-nums}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #construction-bar{display:block;width:100%;height:5px;border:0;margin:5px 0;appearance:none}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #construction-progress{font-size:10px;line-height:14px;color:#bcd0c8;margin:3px 0 6px;overflow-wrap:anywhere}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #construction-assign{display:block;width:100%;min-height:32px;padding:4px 8px;border:1px solid #7aa59688;border-radius:3px;background:#214a4c;color:#e5ede0;font-size:11px}
+body.mobile-client.legion-shell.rts-active.rts-side-controls .rts-layout #construction-assign{min-height:44px}
+body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-inspector[data-constructing=true] :is(#factory-catalog,.factory-footer){display:none}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .factory-construction-note{padding:10px;margin:3px 0;border:1px dashed #7095a466;border-radius:3px;font-size:11px;line-height:1.6;color:#bcd0c8}
+body.legion-shell.rts-active.rts-side-controls .rts-layout .factory-construction-note[hidden]{display:none}
+@media(max-height:380px){
+ body.legion-shell.rts-active.rts-side-controls .mobile-navigation-tools{gap:14px}
+ body.legion-shell.rts-active.rts-side-controls .navigation-caption{font-size:9px;line-height:12px}
+}
+@media(max-height:550px){
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid>button{height:86px;padding:3px;gap:0}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout #rts-production .production-grid .unit-portrait{height:29px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout .production-grid .produce-function{font-size:9px;line-height:11px;min-height:22px;margin:2px 0 1px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout .build-card{height:110px;padding:4px}
+ body.legion-shell.rts-active.rts-side-controls .rts-layout .build-card>.unit-portrait{height:34px}
+}

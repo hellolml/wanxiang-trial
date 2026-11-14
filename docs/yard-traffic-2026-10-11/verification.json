@@ -1,0 +1,16 @@
+{
+  "revision": 84,
+  "changes": [
+    "工厂碎石道路改用随机位置、尺度、方向和色调的矿物颗粒",
+    "车辙沿车道方向压实、增加胎纹和尘土覆盖",
+    "排水格栅移至工厂混凝土基础边缘"
+  ],
+  "testsPassed": 26,
+  "testsFailed": 0,
+  "testLog": "work/yard-traffic84-tests.log",
+  "buildLog": "work/yard-traffic84-build.log",
+  "runtimeConsoleErrors": [],
+  "browserScreenshot": "base.png",
+  "referenceFidelityComplete": false,
+  "includedInAndroidV063": false
+}

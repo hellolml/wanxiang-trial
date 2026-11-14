@@ -1,0 +1,3 @@
+[submodule "tools/codex-image-blaster"]
+	path = tools/codex-image-blaster
+	url = https://github.com/exqqstar/codex-image-blaster.git

@@ -1,0 +1,104 @@
+[
+  {
+    "id": "char_pan",
+    "source": "art/source/masterwork/char_pan.blend",
+    "export": "art/export/masterwork/char_pan.glb",
+    "game": "game/assets/models/masterwork/char_pan.glb",
+    "triangles": 149024,
+    "materials": 7,
+    "texture_strategy": "unique UV with embedded painted palette and baked contact shading",
+    "dimensions_source_xyz": [
+      1.5906938314437866,
+      0.8634999990463257,
+      2.2918648719787598
+    ],
+    "bones": 20,
+    "source_forward": "+Y",
+    "godot_forward": "-Z",
+    "origin": "feet center",
+    "animations": [
+      {
+        "name": "idle",
+        "seconds": 2.0,
+        "loop": true
+      },
+      {
+        "name": "run",
+        "seconds": 0.8,
+        "loop": true
+      },
+      {
+        "name": "attack",
+        "seconds": 0.6,
+        "loop": false
+      },
+      {
+        "name": "block_enter",
+        "seconds": 0.26666666666666666,
+        "loop": false
+      },
+      {
+        "name": "block_loop",
+        "seconds": 1.3333333333333333,
+        "loop": true
+      },
+      {
+        "name": "block_hit",
+        "seconds": 0.26666666666666666,
+        "loop": false
+      },
+      {
+        "name": "block_exit",
+        "seconds": 0.26666666666666666,
+        "loop": false
+      },
+      {
+        "name": "dash",
+        "seconds": 0.5,
+        "loop": false
+      },
+      {
+        "name": "hurt",
+        "seconds": 0.4,
+        "loop": false
+      },
+      {
+        "name": "death",
+        "seconds": 1.2,
+        "loop": false
+      }
+    ],
+    "exported_animation_names": [
+      "attack",
+      "block_enter",
+      "block_exit",
+      "block_hit",
+      "block_loop",
+      "dash",
+      "death",
+      "hurt",
+      "idle",
+      "run"
+    ]
+  },
+  {
+    "id": "shield_pan",
+    "source": "art/source/masterwork/shield_pan.blend",
+    "export": "art/export/masterwork/shield_pan.glb",
+    "game": "game/assets/models/masterwork/shield_pan.glb",
+    "triangles": 6780,
+    "materials": 3,
+    "texture_strategy": "unique UV with embedded painted palette and baked contact shading",
+    "dimensions_source_xyz": [
+      0.6973530054092407,
+      0.3992936313152313,
+      1.4634276628494263
+    ],
+    "bones": 0,
+    "source_forward": "+Y",
+    "godot_forward": "-Z",
+    "origin": "grip",
+    "animations": [],
+    "exported_animation_names": []
+  }
+]

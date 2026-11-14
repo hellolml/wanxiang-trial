@@ -1,0 +1,122 @@
+[
+  {
+    "id": "env_gate",
+    "source": "art/source/refined/env_gate.blend",
+    "export": "art/export/refined/env_gate.glb",
+    "game": "game/assets/models/refined/env_gate.glb",
+    "triangles": 73308,
+    "materials": 3,
+    "texture_strategy": "unique UV with embedded sRGB painted palette × baked contact occlusion; PBR metallic/roughness materials; no COLOR_0 dependency",
+    "dimensions_source_xyz": [
+      10.027908325195312,
+      3.3580000400543213,
+      6.480000019073486
+    ],
+    "bones": 0,
+    "source_forward": "+Y",
+    "godot_forward": "-Z",
+    "origin": "grip",
+    "animations": [],
+    "exported_animation_names": []
+  },
+  {
+    "id": "env_pavilion",
+    "source": "art/source/refined/env_pavilion.blend",
+    "export": "art/export/refined/env_pavilion.glb",
+    "game": "game/assets/models/refined/env_pavilion.glb",
+    "triangles": 56344,
+    "materials": 2,
+    "texture_strategy": "unique UV with embedded sRGB painted palette × baked contact occlusion; PBR metallic/roughness materials; no COLOR_0 dependency",
+    "dimensions_source_xyz": [
+      7.723130702972412,
+      5.1660003662109375,
+      5.0
+    ],
+    "bones": 0,
+    "source_forward": "+Y",
+    "godot_forward": "-Z",
+    "origin": "grip",
+    "animations": [],
+    "exported_animation_names": []
+  },
+  {
+    "id": "env_wall",
+    "source": "art/source/refined/env_wall.blend",
+    "export": "art/export/refined/env_wall.glb",
+    "game": "game/assets/models/refined/env_wall.glb",
+    "triangles": 7604,
+    "materials": 2,
+    "texture_strategy": "unique UV with embedded sRGB painted palette × baked contact occlusion; PBR metallic/roughness materials; no COLOR_0 dependency",
+    "dimensions_source_xyz": [
+      4.960000038146973,
+      1.0,
+      1.5700000524520874
+    ],
+    "bones": 0,
+    "source_forward": "+Y",
+    "godot_forward": "-Z",
+    "origin": "grip",
+    "animations": [],
+    "exported_animation_names": []
+  },
+  {
+    "id": "env_foliage",
+    "source": "art/source/refined/env_foliage.blend",
+    "export": "art/export/refined/env_foliage.glb",
+    "game": "game/assets/models/refined/env_foliage.glb",
+    "triangles": 7740,
+    "materials": 1,
+    "texture_strategy": "embedded sRGB palette PNG; no COLOR_0 dependency",
+    "dimensions_source_xyz": [
+      1.677253246307373,
+      1.4432568550109863,
+      1.6279102563858032
+    ],
+    "bones": 0,
+    "source_forward": "+Y",
+    "godot_forward": "-Z",
+    "origin": "grip",
+    "animations": [],
+    "exported_animation_names": []
+  },
+  {
+    "id": "env_tree",
+    "source": "art/source/refined/env_tree.blend",
+    "export": "art/export/refined/env_tree.glb",
+    "game": "game/assets/models/refined/env_tree.glb",
+    "triangles": 31744,
+    "materials": 1,
+    "texture_strategy": "embedded sRGB palette PNG; no COLOR_0 dependency",
+    "dimensions_source_xyz": [
+      3.546376943588257,
+      2.716500997543335,
+      3.7891976833343506
+    ],
+    "bones": 0,
+    "source_forward": "+Y",
+    "godot_forward": "-Z",
+    "origin": "grip",
+    "animations": [],
+    "exported_animation_names": []
+  },
+  {
+    "id": "env_workshop",
+    "source": "art/source/refined/env_workshop.blend",
+    "export": "art/export/refined/env_workshop.glb",
+    "game": "game/assets/models/refined/env_workshop.glb",
+    "triangles": 12568,
+    "materials": 3,
+    "texture_strategy": "unique UV with embedded sRGB painted palette × baked contact occlusion; PBR metallic/roughness materials; no COLOR_0 dependency",
+    "dimensions_source_xyz": [
+      5.135000228881836,
+      3.302513360977173,
+      3.347747564315796
+    ],
+    "bones": 0,
+    "source_forward": "+Y",
+    "godot_forward": "-Z",
+    "origin": "grip",
+    "animations": [],
+    "exported_animation_names": []
+  }
+]

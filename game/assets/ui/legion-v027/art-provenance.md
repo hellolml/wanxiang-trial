@@ -1,0 +1,11 @@
+# 军团大厅主题背景
+
+- 工具：内置 image_gen / imagegen。
+- 项目资产：`game/assets/ui/legion-v027/command-base.png`。
+- 原始生成文件：`/Users/mingliaoli/.codex/generated_images/01a093bd-1a76-7102-999a-4914eba85eaa/exec-d84b37e1-9c3d-48af-9ba4-9a89ae4f762a.png`，原文件保留。
+- 用途：大厅与启动背景，不是游戏内实时战场截图，不作为现有模型质量的证据。
+- 处理：直接复制生成的 PNG；文字、按钮、渐变遮罩与图标由 Godot 控件绘制，无图内假按钮。
+
+## 生成提示词
+
+Create one wide 16:9 premium game main-menu background illustration, 2304x1296 if supported. Original stylized 3D RTS world, beautifully crafted angular cartoon military vehicles and a grand technologically advanced island base. NOT a UI mockup: absolutely NO TEXT, NO letters, NO logos, NO interface, NO borders. Art direction: warm ivory armored panels, dark petrol navy mechanical joints, restrained jade green energy cores, brass trims, chunky precise hard-surface modeling and believable construction detail, painterly cinematic stylized rendering. Three-quarter elevated isometric camera close to a heroic six-wheeled armored command tank in the center-right foreground, recognizable faceted turret and long cannon. Behind it to the right: imposing command headquarters with glowing teal reactor crown, layered ramps and antenna arrays, neat tank assembly hangars, oil extractor machinery, AA defense towers. Far right edge water inlet with futuristic patrol ships. A pair of sleek gunships flying small in the upper-right. Trees and natural grass patches between concreted lanes. Vast orderly military base extending into warm hazy distant cliffs, rich golden afternoon directional sunlight, precise attractive material separation, balanced cinematic depth, impressive high detail suitable for a polished PC strategy game. Maintain a readable silhouette, no humans or character portraits, no fantasy temples or medieval architecture. Composition: main interesting tank and base concentrated in the RIGHT TWO THIRDS; LEFT THIRD is restrained dark navy atmospheric foreground base wall with very little detail, so real game buttons and title can overlay it later. BOTTOM 18 percent darker and quiet for real menu tiles. Image should feel tactile, crafted, inviting, optimistic, serious strategy play, not photorealistic warfare, not neon cyberpunk, not toy plastic. Fill whole frame with art.

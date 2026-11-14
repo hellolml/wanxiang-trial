@@ -1,0 +1,48 @@
+# OS and editor files
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Local assistant sessions and browser captures
+/.playwright-cli/
+/.workbuddy/
+
+# Godot generated files
+.godot/
+
+# Local builds and scratch data
+/builds/
+/work/
+
+# Blender automatic backups
+*.blend1
+*.blend2
+
+# Local credentials
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+
+# Reinstallable dependencies and Python caches
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local frontend caches
+.vite/
+
+# Three.js art lab generated files
+/web-art-lab/node_modules/
+/web-art-lab/dist/
+/web-art-lab/work/
+
+# Native Three.js runtime generated bundles
+/desktop/build/

@@ -1,0 +1,83 @@
+{
+  "id": "char_pan",
+  "source": "art/source/tailored-v016/char_pan.blend",
+  "export": "art/export/tailored-v016/char_pan.glb",
+  "game": "game/assets/models/tailored-v016/char_pan.glb",
+  "triangles": 259484,
+  "materials": 7,
+  "texture_strategy": "unique UV with embedded painted palette and baked contact shading",
+  "dimensions_source_xyz": [
+    1.6846946477890015,
+    0.8734999895095825,
+    2.3378682136535645
+  ],
+  "bones": 20,
+  "source_forward": "+Y",
+  "godot_forward": "-Z",
+  "origin": "feet center",
+  "animations": [
+    {
+      "name": "idle",
+      "seconds": 2.0,
+      "loop": true
+    },
+    {
+      "name": "run",
+      "seconds": 0.8,
+      "loop": true
+    },
+    {
+      "name": "attack",
+      "seconds": 0.6,
+      "loop": false
+    },
+    {
+      "name": "block_enter",
+      "seconds": 0.26666666666666666,
+      "loop": false
+    },
+    {
+      "name": "block_loop",
+      "seconds": 1.3333333333333333,
+      "loop": true
+    },
+    {
+      "name": "block_hit",
+      "seconds": 0.26666666666666666,
+      "loop": false
+    },
+    {
+      "name": "block_exit",
+      "seconds": 0.26666666666666666,
+      "loop": false
+    },
+    {
+      "name": "dash",
+      "seconds": 0.5,
+      "loop": false
+    },
+    {
+      "name": "hurt",
+      "seconds": 0.4,
+      "loop": false
+    },
+    {
+      "name": "death",
+      "seconds": 1.2,
+      "loop": false
+    }
+  ],
+  "exported_animation_names": [
+    "attack",
+    "block_enter",
+    "block_exit",
+    "block_hit",
+    "block_loop",
+    "dash",
+    "death",
+    "hurt",
+    "idle",
+    "run"
+  ],
+  "body_revision": "tailored-v016"
+}

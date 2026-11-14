@@ -1,0 +1,2274 @@
+[
+  {
+    "id": "tank",
+    "name": "苍雷",
+    "type": "unit",
+    "category": "ground",
+    "level": 1,
+    "mark": "I",
+    "file": "tank_mk1.glb",
+    "bytes": 2569824,
+    "triangles": 35204,
+    "vertices": 105612,
+    "meshCount": 55,
+    "materialCount": 10,
+    "muzzleCount": 1,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.14000000059604645,
+        -1.6380000114440918
+      ],
+      "max": [
+        1.5499999523162842,
+        1.8099999928474426,
+        2.3400000381469725
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      1.6699999922513962,
+      3.9780000495910643
+    ],
+    "equipment": [],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "tank",
+    "name": "苍雷",
+    "type": "unit",
+    "category": "ground",
+    "level": 2,
+    "mark": "II",
+    "file": "tank_mk2.glb",
+    "bytes": 2908788,
+    "triangles": 39772,
+    "vertices": 119316,
+    "meshCount": 70,
+    "materialCount": 10,
+    "muzzleCount": 1,
+    "bounds": {
+      "min": [
+        -1.5979999974370003,
+        0.14000000059604645,
+        -1.6380000114440918
+      ],
+      "max": [
+        1.5979999974370003,
+        2.220000002384186,
+        2.3400000381469725
+      ]
+    },
+    "size": [
+      3.1959999948740005,
+      2.0800000017881395,
+      3.9780000495910643
+    ],
+    "equipment": [
+      "CommanderOptics",
+      "SegmentedReactiveArmour"
+    ],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "tank",
+    "name": "苍雷",
+    "type": "unit",
+    "category": "ground",
+    "level": 3,
+    "mark": "III",
+    "file": "tank_mk3.glb",
+    "bytes": 3150980,
+    "triangles": 43068,
+    "vertices": 129204,
+    "meshCount": 78,
+    "materialCount": 10,
+    "muzzleCount": 2,
+    "bounds": {
+      "min": [
+        -1.5979999974370003,
+        0.14000000059604645,
+        -1.6380000114440918
+      ],
+      "max": [
+        1.5979999974370003,
+        2.4949999982118607,
+        2.413000059127808
+      ]
+    },
+    "size": [
+      3.1959999948740005,
+      2.3549999976158142,
+      4.0510000705719
+    ],
+    "equipment": [
+      "CommanderOptics",
+      "UpgradeRecoilCannon",
+      "UpgradeTrackingArray",
+      "SegmentedReactiveArmour"
+    ],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "destroyer",
+    "name": "穿云",
+    "type": "unit",
+    "category": "ground",
+    "level": 1,
+    "mark": "I",
+    "file": "destroyer_mk1.glb",
+    "bytes": 2682132,
+    "triangles": 36740,
+    "vertices": 110220,
+    "meshCount": 58,
+    "materialCount": 10,
+    "muzzleCount": 1,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.14000000059604645,
+        -1.6380000114440918
+      ],
+      "max": [
+        1.5499999523162842,
+        2.068440010547638,
+        3.459999942779541
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      1.9284400099515917,
+      5.097999954223633
+    ],
+    "equipment": [],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "destroyer",
+    "name": "穿云",
+    "type": "unit",
+    "category": "ground",
+    "level": 2,
+    "mark": "II",
+    "file": "destroyer_mk2.glb",
+    "bytes": 3170892,
+    "triangles": 43468,
+    "vertices": 130404,
+    "meshCount": 65,
+    "materialCount": 10,
+    "muzzleCount": 1,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.14000000059604645,
+        -2.000562906265259
+      ],
+      "max": [
+        1.5499999523162842,
+        2.3849999982118604,
+        3.459999942779541
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      2.244999997615814,
+      5.4605628490448
+    ],
+    "equipment": [
+      "RailCoolingJacket",
+      "UpgradeTrackingArray"
+    ],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "destroyer",
+    "name": "穿云",
+    "type": "unit",
+    "category": "ground",
+    "level": 3,
+    "mark": "III",
+    "file": "destroyer_mk3.glb",
+    "bytes": 3757792,
+    "triangles": 51420,
+    "vertices": 154260,
+    "meshCount": 87,
+    "materialCount": 10,
+    "muzzleCount": 2,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.14000000059604645,
+        -2.000562906265259
+      ],
+      "max": [
+        1.5499999523162842,
+        2.3849999982118604,
+        3.459999942779541
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      2.244999997615814,
+      5.4605628490448
+    ],
+    "equipment": [
+      "RailCoolingJacket",
+      "UpgradeTrackingArray",
+      "UpgradeRecoilCannon",
+      "SegmentedReactiveArmour",
+      "CapacitorStack"
+    ],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "flamer",
+    "name": "焚棘",
+    "type": "unit",
+    "category": "ground",
+    "level": 1,
+    "mark": "I",
+    "file": "flamer_mk1.glb",
+    "bytes": 2741856,
+    "triangles": 37592,
+    "vertices": 112776,
+    "meshCount": 55,
+    "materialCount": 10,
+    "muzzleCount": 1,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.14000000059604645,
+        -1.6380000114440918
+      ],
+      "max": [
+        1.5499999523162842,
+        1.8799999952316284,
+        1.8023759126663208
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      1.739999994635582,
+      3.4403759241104126
+    ],
+    "equipment": [],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "flamer",
+    "name": "焚棘",
+    "type": "unit",
+    "category": "ground",
+    "level": 2,
+    "mark": "II",
+    "file": "flamer_mk2.glb",
+    "bytes": 2930236,
+    "triangles": 40136,
+    "vertices": 120408,
+    "meshCount": 63,
+    "materialCount": 10,
+    "muzzleCount": 2,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.14000000059604645,
+        -1.6380000114440918
+      ],
+      "max": [
+        1.5499999523162842,
+        1.8999999916553498,
+        1.8023759126663208
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      1.7599999910593034,
+      3.4403759241104126
+    ],
+    "equipment": [
+      "UpgradeRecoilCannon",
+      "FuelTankSafetyCage"
+    ],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "flamer",
+    "name": "焚棘",
+    "type": "unit",
+    "category": "ground",
+    "level": 3,
+    "mark": "III",
+    "file": "flamer_mk3.glb",
+    "bytes": 3296572,
+    "triangles": 45060,
+    "vertices": 135180,
+    "meshCount": 81,
+    "materialCount": 10,
+    "muzzleCount": 3,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.14000000059604645,
+        -1.6380000114440918
+      ],
+      "max": [
+        1.5499999523162842,
+        2.115000009536743,
+        1.9417163133621216
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      1.9750000089406967,
+      3.5797163248062134
+    ],
+    "equipment": [
+      "UpgradeRecoilCannon",
+      "FuelTankSafetyCage",
+      "SegmentedReactiveArmour"
+    ],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "tesla",
+    "name": "惊蛰",
+    "type": "unit",
+    "category": "mech",
+    "level": 1,
+    "mark": "I",
+    "file": "tesla_mk1.glb",
+    "bytes": 946236,
+    "triangles": 12896,
+    "vertices": 38688,
+    "meshCount": 25,
+    "materialCount": 7,
+    "muzzleCount": 2,
+    "bounds": {
+      "min": [
+        -1.4153227262339594,
+        0.125,
+        -1.4153227262339594
+      ],
+      "max": [
+        1.4153227262339594,
+        2.8299999237060547,
+        1.4153227262339592
+      ]
+    },
+    "size": [
+      2.8306454524679188,
+      2.7049999237060547,
+      2.8306454524679188
+    ],
+    "equipment": [],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "tesla",
+    "name": "惊蛰",
+    "type": "unit",
+    "category": "mech",
+    "level": 2,
+    "mark": "II",
+    "file": "tesla_mk2.glb",
+    "bytes": 1252744,
+    "triangles": 17440,
+    "vertices": 50934,
+    "meshCount": 34,
+    "materialCount": 7,
+    "muzzleCount": 2,
+    "bounds": {
+      "min": [
+        -1.4153227262339594,
+        0.125,
+        -1.4153227262339594
+      ],
+      "max": [
+        1.4153227262339594,
+        2.8299999237060547,
+        1.4153227262339592
+      ]
+    },
+    "size": [
+      2.8306454524679188,
+      2.7049999237060547,
+      2.8306454524679188
+    ],
+    "equipment": [
+      "InductionCrown",
+      "CapacitorStack"
+    ],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "tesla",
+    "name": "惊蛰",
+    "type": "unit",
+    "category": "mech",
+    "level": 3,
+    "mark": "III",
+    "file": "tesla_mk3.glb",
+    "bytes": 1632196,
+    "triangles": 22624,
+    "vertices": 66486,
+    "meshCount": 44,
+    "materialCount": 7,
+    "muzzleCount": 4,
+    "bounds": {
+      "min": [
+        -1.4153227262339594,
+        0.125,
+        -1.4153227262339594
+      ],
+      "max": [
+        1.4153227262339594,
+        3.1599999809265134,
+        1.4153227262339592
+      ]
+    },
+    "size": [
+      2.8306454524679188,
+      3.0349999809265134,
+      2.8306454524679188
+    ],
+    "equipment": [
+      "InductionCrown",
+      "CapacitorStack",
+      "StabilizerHalo"
+    ],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "antiair",
+    "name": "拦星",
+    "type": "unit",
+    "category": "ground",
+    "level": 1,
+    "mark": "I",
+    "file": "antiair_mk1.glb",
+    "bytes": 1058724,
+    "triangles": 14356,
+    "vertices": 43068,
+    "meshCount": 38,
+    "materialCount": 9,
+    "muzzleCount": 4,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.11000001072883603,
+        -1.645499989271164
+      ],
+      "max": [
+        1.5499999523162842,
+        2.425000002384186,
+        1.778969407081604
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      2.31499999165535,
+      3.4244693963527677
+    ],
+    "equipment": [],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "antiair",
+    "name": "拦星",
+    "type": "unit",
+    "category": "ground",
+    "level": 2,
+    "mark": "II",
+    "file": "antiair_mk2.glb",
+    "bytes": 1199696,
+    "triangles": 16252,
+    "vertices": 48756,
+    "meshCount": 45,
+    "materialCount": 9,
+    "muzzleCount": 6,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.11000001072883603,
+        -1.645499989271164
+      ],
+      "max": [
+        1.5499999523162842,
+        2.425000002384186,
+        1.778969407081604
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      2.31499999165535,
+      3.4244693963527677
+    ],
+    "equipment": [
+      "AdditionalMissileRack"
+    ],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "antiair",
+    "name": "拦星",
+    "type": "unit",
+    "category": "ground",
+    "level": 3,
+    "mark": "III",
+    "file": "antiair_mk3.glb",
+    "bytes": 1714724,
+    "triangles": 23204,
+    "vertices": 69612,
+    "meshCount": 67,
+    "materialCount": 9,
+    "muzzleCount": 8,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.11000001072883603,
+        -1.645499989271164
+      ],
+      "max": [
+        1.5499999523162842,
+        3.0849999982118606,
+        1.778969407081604
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      2.9749999874830246,
+      3.4244693963527677
+    ],
+    "equipment": [
+      "AdditionalMissileRack",
+      "UpgradeTrackingArray",
+      "SegmentedReactiveArmour"
+    ],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "rocket",
+    "name": "骤雨",
+    "type": "unit",
+    "category": "ground",
+    "level": 1,
+    "mark": "I",
+    "file": "rocket_mk1.glb",
+    "bytes": 2732536,
+    "triangles": 37444,
+    "vertices": 112332,
+    "meshCount": 56,
+    "materialCount": 9,
+    "muzzleCount": 12,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.14000000059604645,
+        -1.6380000114440918
+      ],
+      "max": [
+        1.5499999523162842,
+        2.267297669396052,
+        1.778969407081604
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      2.1272976688000056,
+      3.416969418525696
+    ],
+    "equipment": [],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "rocket",
+    "name": "骤雨",
+    "type": "unit",
+    "category": "ground",
+    "level": 2,
+    "mark": "II",
+    "file": "rocket_mk2.glb",
+    "bytes": 2924464,
+    "triangles": 40036,
+    "vertices": 120108,
+    "meshCount": 64,
+    "materialCount": 9,
+    "muzzleCount": 16,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.14000000059604645,
+        -1.9760268926620483
+      ],
+      "max": [
+        1.5499999523162842,
+        2.267297669396052,
+        1.778969407081604
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      2.1272976688000056,
+      3.7549962997436523
+    ],
+    "equipment": [
+      "AdditionalMissileRack"
+    ],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "rocket",
+    "name": "骤雨",
+    "type": "unit",
+    "category": "ground",
+    "level": 3,
+    "mark": "III",
+    "file": "rocket_mk3.glb",
+    "bytes": 3190956,
+    "triangles": 43656,
+    "vertices": 130968,
+    "meshCount": 73,
+    "materialCount": 9,
+    "muzzleCount": 20,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.14000000059604645,
+        -1.9760268926620483
+      ],
+      "max": [
+        1.5499999523162842,
+        2.849999992847443,
+        1.778969407081604
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      2.7099999922513964,
+      3.7549962997436523
+    ],
+    "equipment": [
+      "AdditionalMissileRack",
+      "UpgradeTrackingArray"
+    ],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "engineer",
+    "name": "巡修",
+    "type": "unit",
+    "category": "support",
+    "level": 1,
+    "mark": "I",
+    "file": "engineer_mk1.glb",
+    "bytes": 971884,
+    "triangles": 13152,
+    "vertices": 39456,
+    "meshCount": 38,
+    "materialCount": 10,
+    "muzzleCount": 1,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.11000001072883603,
+        -1.645499989271164
+      ],
+      "max": [
+        1.5499999523162842,
+        2.6399999976158144,
+        1.778969407081604
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      2.5299999868869785,
+      3.4244693963527677
+    ],
+    "equipment": [],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "engineer",
+    "name": "巡修",
+    "type": "unit",
+    "category": "support",
+    "level": 2,
+    "mark": "II",
+    "file": "engineer_mk2.glb",
+    "bytes": 1079844,
+    "triangles": 14608,
+    "vertices": 43824,
+    "meshCount": 43,
+    "materialCount": 10,
+    "muzzleCount": 2,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.11000001072883603,
+        -1.645499989271164
+      ],
+      "max": [
+        1.5499999523162842,
+        2.6399999976158144,
+        1.778969407081604
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      2.5299999868869785,
+      3.4244693963527677
+    ],
+    "equipment": [
+      "AuxiliaryServiceArm"
+    ],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "engineer",
+    "name": "巡修",
+    "type": "unit",
+    "category": "support",
+    "level": 3,
+    "mark": "III",
+    "file": "engineer_mk3.glb",
+    "bytes": 1274916,
+    "triangles": 17256,
+    "vertices": 51768,
+    "meshCount": 50,
+    "materialCount": 10,
+    "muzzleCount": 3,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.11000001072883603,
+        -1.645499989271164
+      ],
+      "max": [
+        1.5499999523162842,
+        2.6600000333786014,
+        1.778969407081604
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      2.5500000226497654,
+      3.4244693963527677
+    ],
+    "equipment": [
+      "AuxiliaryServiceArm",
+      "ServiceGantry",
+      "SuspendedRepairHead",
+      "CapacitorStack"
+    ],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "miner",
+    "name": "拾晶",
+    "type": "unit",
+    "category": "support",
+    "level": 1,
+    "mark": "I",
+    "file": "miner_mk1.glb",
+    "bytes": 1056948,
+    "triangles": 14356,
+    "vertices": 43068,
+    "meshCount": 35,
+    "materialCount": 10,
+    "muzzleCount": 1,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.11000001072883603,
+        -1.645499989271164
+      ],
+      "max": [
+        1.5499999523162842,
+        1.9900000095367432,
+        2.2600000035762786
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      1.8799999988079072,
+      3.9054999928474423
+    ],
+    "equipment": [],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "miner",
+    "name": "拾晶",
+    "type": "unit",
+    "category": "support",
+    "level": 2,
+    "mark": "II",
+    "file": "miner_mk2.glb",
+    "bytes": 1229432,
+    "triangles": 16716,
+    "vertices": 50148,
+    "meshCount": 39,
+    "materialCount": 10,
+    "muzzleCount": 2,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.11000001072883603,
+        -1.645499989271164
+      ],
+      "max": [
+        1.5499999523162842,
+        2.0984623432159424,
+        2.2600000035762786
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      1.9884623324871065,
+      3.9054999928474423
+    ],
+    "equipment": [
+      "AuxiliaryMiningDrill"
+    ],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "miner",
+    "name": "拾晶",
+    "type": "unit",
+    "category": "support",
+    "level": 3,
+    "mark": "III",
+    "file": "miner_mk3.glb",
+    "bytes": 1377336,
+    "triangles": 18724,
+    "vertices": 56172,
+    "meshCount": 44,
+    "materialCount": 10,
+    "muzzleCount": 3,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.11000001072883603,
+        -1.645499989271164
+      ],
+      "max": [
+        1.5499999523162842,
+        2.4399999916553496,
+        2.2600000035762786
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      2.3299999809265137,
+      3.9054999928474423
+    ],
+    "equipment": [
+      "AuxiliaryMiningDrill",
+      "OreSeparator"
+    ],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "builder",
+    "name": "筑巢",
+    "type": "unit",
+    "category": "support",
+    "level": 1,
+    "mark": "I",
+    "file": "builder_mk1.glb",
+    "bytes": 1190544,
+    "triangles": 16164,
+    "vertices": 48492,
+    "meshCount": 41,
+    "materialCount": 10,
+    "muzzleCount": 1,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.11000001072883603,
+        -1.645499989271164
+      ],
+      "max": [
+        1.5499999523162842,
+        3.0311185646057126,
+        1.778969407081604
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      2.9211185538768767,
+      3.4244693963527677
+    ],
+    "equipment": [],
+    "source": "src/units/models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "hq",
+    "name": "指挥总部",
+    "type": "building",
+    "category": "building",
+    "level": 1,
+    "mark": "I",
+    "file": "hq_lv1.glb",
+    "bytes": 933792,
+    "triangles": 12756,
+    "vertices": 38128,
+    "meshCount": 12,
+    "materialCount": 7,
+    "muzzleCount": 2,
+    "bounds": {
+      "min": [
+        -2.6600000858306885,
+        -5.364418242947977e-9,
+        -2.6600000858306885
+      ],
+      "max": [
+        2.6600000858306885,
+        4.150000095367432,
+        2.684999942779541
+      ]
+    },
+    "size": [
+      5.320000171661377,
+      4.15000010073185,
+      5.3450000286102295
+    ],
+    "equipment": [],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "hq",
+    "name": "指挥总部",
+    "type": "building",
+    "category": "building",
+    "level": 2,
+    "mark": "II",
+    "file": "hq_lv2.glb",
+    "bytes": 1205904,
+    "triangles": 16484,
+    "vertices": 49312,
+    "meshCount": 18,
+    "materialCount": 7,
+    "muzzleCount": 2,
+    "bounds": {
+      "min": [
+        -2.6600000858306885,
+        -5.364418242947977e-9,
+        -2.6600000858306885
+      ],
+      "max": [
+        2.6600000858306885,
+        4.550000003576279,
+        2.684999942779541
+      ]
+    },
+    "size": [
+      5.320000171661377,
+      4.550000008940697,
+      5.3450000286102295
+    ],
+    "equipment": [
+      "CommandObservationTower",
+      "TrackingArray"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "hq",
+    "name": "指挥总部",
+    "type": "building",
+    "category": "building",
+    "level": 3,
+    "mark": "III",
+    "file": "hq_lv3.glb",
+    "bytes": 1351056,
+    "triangles": 18432,
+    "vertices": 55156,
+    "meshCount": 26,
+    "materialCount": 7,
+    "muzzleCount": 2,
+    "bounds": {
+      "min": [
+        -2.6600000858306885,
+        -5.364418242947977e-9,
+        -2.6600000858306885
+      ],
+      "max": [
+        2.6600000858306885,
+        4.550000003576279,
+        2.684999942779541
+      ]
+    },
+    "size": [
+      5.320000171661377,
+      4.550000008940697,
+      5.3450000286102295
+    ],
+    "equipment": [
+      "CommandObservationTower",
+      "TrackingArray",
+      "CommunicationsMast"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "extractor",
+    "name": "石油抽取仪",
+    "type": "building",
+    "category": "building",
+    "level": 1,
+    "mark": "I",
+    "file": "extractor_lv1.glb",
+    "bytes": 516340,
+    "triangles": 6656,
+    "vertices": 19968,
+    "meshCount": 10,
+    "materialCount": 6,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -1.6150000095367432,
+        -5.364418242947977e-9,
+        -1.6150000095367432
+      ],
+      "max": [
+        1.6150000095367432,
+        2.480000005960464,
+        1.6150000095367432
+      ]
+    },
+    "size": [
+      3.2300000190734863,
+      2.4800000113248823,
+      3.2300000190734863
+    ],
+    "equipment": [],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "extractor",
+    "name": "石油抽取仪",
+    "type": "building",
+    "category": "building",
+    "level": 2,
+    "mark": "II",
+    "file": "extractor_lv2.glb",
+    "bytes": 645028,
+    "triangles": 8384,
+    "vertices": 25152,
+    "meshCount": 17,
+    "materialCount": 6,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -1.6150000095367432,
+        -5.364418242947977e-9,
+        -1.6150000095367432
+      ],
+      "max": [
+        1.6150000095367432,
+        2.480000005960464,
+        1.6150000095367432
+      ]
+    },
+    "size": [
+      3.2300000190734863,
+      2.4800000113248823,
+      3.2300000190734863
+    ],
+    "equipment": [
+      "AuxiliaryStorageTank"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "extractor",
+    "name": "石油抽取仪",
+    "type": "building",
+    "category": "building",
+    "level": 3,
+    "mark": "III",
+    "file": "extractor_lv3.glb",
+    "bytes": 805896,
+    "triangles": 10556,
+    "vertices": 31668,
+    "meshCount": 24,
+    "materialCount": 7,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -1.6150000095367432,
+        -5.364418242947977e-9,
+        -1.6150000095367432
+      ],
+      "max": [
+        1.6150000095367432,
+        2.480000005960464,
+        1.6150000095367432
+      ]
+    },
+    "size": [
+      3.2300000190734863,
+      2.4800000113248823,
+      3.2300000190734863
+    ],
+    "equipment": [
+      "AuxiliaryStorageTank",
+      "SecondaryPump"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "factory",
+    "name": "陆军工厂",
+    "type": "building",
+    "category": "building",
+    "level": 1,
+    "mark": "I",
+    "file": "factory_lv1.glb",
+    "bytes": 878552,
+    "triangles": 12124,
+    "vertices": 36372,
+    "meshCount": 7,
+    "materialCount": 7,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -2.375,
+        -5.364418242947977e-9,
+        -2.375
+      ],
+      "max": [
+        2.375,
+        3.5799999237060547,
+        2.9000000953674316
+      ]
+    },
+    "size": [
+      4.75,
+      3.579999929070473,
+      5.275000095367432
+    ],
+    "equipment": [],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "factory",
+    "name": "陆军工厂",
+    "type": "building",
+    "category": "building",
+    "level": 2,
+    "mark": "II",
+    "file": "factory_lv2.glb",
+    "bytes": 1217380,
+    "triangles": 16752,
+    "vertices": 50256,
+    "meshCount": 16,
+    "materialCount": 7,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -2.375,
+        -5.364418242947977e-9,
+        -2.375
+      ],
+      "max": [
+        2.375,
+        3.774999985694885,
+        2.9000000953674316
+      ]
+    },
+    "size": [
+      4.75,
+      3.7749999910593033,
+      5.275000095367432
+    ],
+    "equipment": [
+      "AssemblyGantry",
+      "GantryTrolley",
+      "RoofCoolingBank"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "factory",
+    "name": "陆军工厂",
+    "type": "building",
+    "category": "building",
+    "level": 3,
+    "mark": "III",
+    "file": "factory_lv3.glb",
+    "bytes": 1460216,
+    "triangles": 20044,
+    "vertices": 60132,
+    "meshCount": 25,
+    "materialCount": 8,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -2.375,
+        -5.364418242947977e-9,
+        -2.375
+      ],
+      "max": [
+        2.375,
+        4.230000004768371,
+        2.9000000953674316
+      ]
+    },
+    "size": [
+      4.75,
+      4.230000010132789,
+      5.275000095367432
+    ],
+    "equipment": [
+      "AssemblyGantry",
+      "GantryTrolley",
+      "RoofCoolingBank",
+      "AdvancedFabricator",
+      "PowerInductionStack"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "airfield",
+    "name": "航空基地",
+    "type": "building",
+    "category": "building",
+    "level": 1,
+    "mark": "I",
+    "file": "airfield_lv1.glb",
+    "bytes": 368192,
+    "triangles": 5020,
+    "vertices": 15060,
+    "meshCount": 8,
+    "materialCount": 8,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -2.565000057220459,
+        -5.364418242947977e-9,
+        -2.565000057220459
+      ],
+      "max": [
+        2.565000057220459,
+        2.1500000953674316,
+        2.565000057220459
+      ]
+    },
+    "size": [
+      5.130000114440918,
+      2.15000010073185,
+      5.130000114440918
+    ],
+    "equipment": [],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "airfield",
+    "name": "航空基地",
+    "type": "building",
+    "category": "building",
+    "level": 2,
+    "mark": "II",
+    "file": "airfield_lv2.glb",
+    "bytes": 652416,
+    "triangles": 8892,
+    "vertices": 26676,
+    "meshCount": 17,
+    "materialCount": 8,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -2.565000057220459,
+        -5.364418242947977e-9,
+        -2.565000057220459
+      ],
+      "max": [
+        2.565000057220459,
+        2.9400000035762788,
+        2.565000057220459
+      ]
+    },
+    "size": [
+      5.130000114440918,
+      2.940000008940697,
+      5.130000114440918
+    ],
+    "equipment": [
+      "AuxiliaryStorageTank",
+      "TrackingArray"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "airfield",
+    "name": "航空基地",
+    "type": "building",
+    "category": "building",
+    "level": 3,
+    "mark": "III",
+    "file": "airfield_lv3.glb",
+    "bytes": 882348,
+    "triangles": 12020,
+    "vertices": 36060,
+    "meshCount": 25,
+    "materialCount": 8,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -2.565000057220459,
+        -5.364418242947977e-9,
+        -2.565000057220459
+      ],
+      "max": [
+        2.565000057220459,
+        2.9400000035762788,
+        2.565000057220459
+      ]
+    },
+    "size": [
+      5.130000114440918,
+      2.940000008940697,
+      5.130000114440918
+    ],
+    "equipment": [
+      "AuxiliaryStorageTank",
+      "TrackingArray",
+      "AssemblyGantry",
+      "GantryTrolley"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "mechworks",
+    "name": "机甲工坊",
+    "type": "building",
+    "category": "building",
+    "level": 1,
+    "mark": "I",
+    "file": "mechworks_lv1.glb",
+    "bytes": 901116,
+    "triangles": 12424,
+    "vertices": 37272,
+    "meshCount": 8,
+    "materialCount": 8,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -2.375,
+        -5.364418242947977e-9,
+        -2.375
+      ],
+      "max": [
+        2.375,
+        3.299999952316284,
+        2.9000000953674316
+      ]
+    },
+    "size": [
+      4.75,
+      3.2999999576807024,
+      5.275000095367432
+    ],
+    "equipment": [],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "mechworks",
+    "name": "机甲工坊",
+    "type": "building",
+    "category": "building",
+    "level": 2,
+    "mark": "II",
+    "file": "mechworks_lv2.glb",
+    "bytes": 1110492,
+    "triangles": 15252,
+    "vertices": 45756,
+    "meshCount": 17,
+    "materialCount": 8,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -2.375,
+        -5.364418242947977e-9,
+        -2.375
+      ],
+      "max": [
+        2.375,
+        3.7349999856948854,
+        2.9000000953674316
+      ]
+    },
+    "size": [
+      4.75,
+      3.7349999910593037,
+      5.275000095367432
+    ],
+    "equipment": [
+      "AssemblyGantry",
+      "GantryTrolley",
+      "AssemblyManipulator"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "mechworks",
+    "name": "机甲工坊",
+    "type": "building",
+    "category": "building",
+    "level": 3,
+    "mark": "III",
+    "file": "mechworks_lv3.glb",
+    "bytes": 1265280,
+    "triangles": 17344,
+    "vertices": 52032,
+    "meshCount": 24,
+    "materialCount": 8,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -2.375,
+        -5.364418242947977e-9,
+        -2.375
+      ],
+      "max": [
+        2.375,
+        4.460000057220459,
+        2.9000000953674316
+      ]
+    },
+    "size": [
+      4.75,
+      4.460000062584877,
+      5.275000095367432
+    ],
+    "equipment": [
+      "AssemblyGantry",
+      "GantryTrolley",
+      "AssemblyManipulator",
+      "PowerInductionStack"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "shipyard",
+    "name": "海军船坞",
+    "type": "building",
+    "category": "building",
+    "level": 1,
+    "mark": "I",
+    "file": "shipyard_lv1.glb",
+    "bytes": 900472,
+    "triangles": 12340,
+    "vertices": 36832,
+    "meshCount": 8,
+    "materialCount": 6,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -2.4700000286102295,
+        -5.364418242947977e-9,
+        -3.25
+      ],
+      "max": [
+        2.4700000286102295,
+        3.634999990463257,
+        2.4700000286102295
+      ]
+    },
+    "size": [
+      4.940000057220459,
+      3.634999995827675,
+      5.7200000286102295
+    ],
+    "equipment": [],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "shipyard",
+    "name": "海军船坞",
+    "type": "building",
+    "category": "building",
+    "level": 2,
+    "mark": "II",
+    "file": "shipyard_lv2.glb",
+    "bytes": 1121344,
+    "triangles": 15312,
+    "vertices": 45748,
+    "meshCount": 19,
+    "materialCount": 7,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -2.4700000286102295,
+        -5.364418242947977e-9,
+        -3.25
+      ],
+      "max": [
+        2.4700000286102295,
+        3.634999990463257,
+        2.4700000286102295
+      ]
+    },
+    "size": [
+      4.940000057220459,
+      3.634999995827675,
+      5.7200000286102295
+    ],
+    "equipment": [
+      "AssemblyGantry",
+      "GantryTrolley",
+      "AuxiliaryStorageTank"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "shipyard",
+    "name": "海军船坞",
+    "type": "building",
+    "category": "building",
+    "level": 3,
+    "mark": "III",
+    "file": "shipyard_lv3.glb",
+    "bytes": 1393940,
+    "triangles": 19040,
+    "vertices": 56932,
+    "meshCount": 26,
+    "materialCount": 7,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -2.4700000286102295,
+        -5.364418242947977e-9,
+        -3.25
+      ],
+      "max": [
+        2.4700000286102295,
+        3.9649999141693115,
+        2.4700000286102295
+      ]
+    },
+    "size": [
+      4.940000057220459,
+      3.9649999195337298,
+      5.7200000286102295
+    ],
+    "equipment": [
+      "AssemblyGantry",
+      "GantryTrolley",
+      "AuxiliaryStorageTank",
+      "DockControlTower",
+      "TrackingArray"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "lab",
+    "name": "万象研究院",
+    "type": "building",
+    "category": "building",
+    "level": 1,
+    "mark": "I",
+    "file": "lab_lv1.glb",
+    "bytes": 922172,
+    "triangles": 12320,
+    "vertices": 36020,
+    "meshCount": 17,
+    "materialCount": 8,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -2.0899999141693115,
+        -5.364418242947977e-9,
+        -2.0899999141693115
+      ],
+      "max": [
+        2.0899999141693115,
+        3.9199999952316285,
+        2.0899999141693115
+      ]
+    },
+    "size": [
+      4.179999828338623,
+      3.9200000005960467,
+      4.179999828338623
+    ],
+    "equipment": [],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "lab",
+    "name": "万象研究院",
+    "type": "building",
+    "category": "building",
+    "level": 2,
+    "mark": "II",
+    "file": "lab_lv2.glb",
+    "bytes": 1054884,
+    "triangles": 14112,
+    "vertices": 41396,
+    "meshCount": 23,
+    "materialCount": 8,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -2.0899999141693115,
+        -5.364418242947977e-9,
+        -2.0899999141693115
+      ],
+      "max": [
+        2.0899999141693115,
+        3.9199999952316285,
+        2.0899999141693115
+      ]
+    },
+    "size": [
+      4.179999828338623,
+      3.9200000005960467,
+      4.179999828338623
+    ],
+    "equipment": [
+      "PowerInductionStack"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "lab",
+    "name": "万象研究院",
+    "type": "building",
+    "category": "building",
+    "level": 3,
+    "mark": "III",
+    "file": "lab_lv3.glb",
+    "bytes": 1338508,
+    "triangles": 18008,
+    "vertices": 53084,
+    "meshCount": 28,
+    "materialCount": 8,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -2.0899999141693115,
+        -5.364418242947977e-9,
+        -2.0899999141693115
+      ],
+      "max": [
+        2.0899999141693115,
+        3.9199999952316285,
+        2.0899999141693115
+      ]
+    },
+    "size": [
+      4.179999828338623,
+      3.9200000005960467,
+      4.179999828338623
+    ],
+    "equipment": [
+      "PowerInductionStack",
+      "TrackingArray",
+      "ResearchAccelerator"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "repair_bay",
+    "name": "维修整备站",
+    "type": "building",
+    "category": "building",
+    "level": 1,
+    "mark": "I",
+    "file": "repair_bay_lv1.glb",
+    "bytes": 923684,
+    "triangles": 12296,
+    "vertices": 36700,
+    "meshCount": 14,
+    "materialCount": 9,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -2.2200000286102295,
+        -5.364418242947977e-9,
+        -2.184999942779541
+      ],
+      "max": [
+        2.2200000286102295,
+        3.005000114440918,
+        2.184999942779541
+      ]
+    },
+    "size": [
+      4.440000057220459,
+      3.005000119805336,
+      4.369999885559082
+    ],
+    "equipment": [],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "repair_bay",
+    "name": "维修整备站",
+    "type": "building",
+    "category": "building",
+    "level": 2,
+    "mark": "II",
+    "file": "repair_bay_lv2.glb",
+    "bytes": 1032196,
+    "triangles": 13752,
+    "vertices": 41068,
+    "meshCount": 20,
+    "materialCount": 9,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -2.2200000286102295,
+        -5.364418242947977e-9,
+        -2.184999942779541
+      ],
+      "max": [
+        2.2200000286102295,
+        3.005000114440918,
+        2.184999942779541
+      ]
+    },
+    "size": [
+      4.440000057220459,
+      3.005000119805336,
+      4.369999885559082
+    ],
+    "equipment": [
+      "ServiceManipulator"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "repair_bay",
+    "name": "维修整备站",
+    "type": "building",
+    "category": "building",
+    "level": 3,
+    "mark": "III",
+    "file": "repair_bay_lv3.glb",
+    "bytes": 1285140,
+    "triangles": 17172,
+    "vertices": 51328,
+    "meshCount": 31,
+    "materialCount": 9,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -2.2200000286102295,
+        -5.364418242947977e-9,
+        -2.184999942779541
+      ],
+      "max": [
+        2.2200000286102295,
+        3.005000114440918,
+        2.184999942779541
+      ]
+    },
+    "size": [
+      4.440000057220459,
+      3.005000119805336,
+      4.369999885559082
+    ],
+    "equipment": [
+      "ServiceManipulator",
+      "AssemblyGantry",
+      "GantryTrolley",
+      "PowerInductionStack"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "experimental",
+    "name": "实验工程中心",
+    "type": "building",
+    "category": "building",
+    "level": 1,
+    "mark": "I",
+    "file": "experimental_lv1.glb",
+    "bytes": 1138052,
+    "triangles": 15724,
+    "vertices": 47172,
+    "meshCount": 7,
+    "materialCount": 7,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -3.049999952316284,
+        -5.364418242947977e-9,
+        -2.8499999046325684
+      ],
+      "max": [
+        3.049999952316284,
+        4.204999923706055,
+        3.319999933242798
+      ]
+    },
+    "size": [
+      6.099999904632568,
+      4.204999929070473,
+      6.169999837875366
+    ],
+    "equipment": [],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "experimental",
+    "name": "实验工程中心",
+    "type": "building",
+    "category": "building",
+    "level": 2,
+    "mark": "II",
+    "file": "experimental_lv2.glb",
+    "bytes": 1390956,
+    "triangles": 19144,
+    "vertices": 57432,
+    "meshCount": 18,
+    "materialCount": 7,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -3.049999952316284,
+        -5.364418242947977e-9,
+        -2.8499999046325684
+      ],
+      "max": [
+        3.049999952316284,
+        4.674999985694885,
+        3.319999933242798
+      ]
+    },
+    "size": [
+      6.099999904632568,
+      4.674999991059304,
+      6.169999837875366
+    ],
+    "equipment": [
+      "AssemblyGantry",
+      "GantryTrolley",
+      "PowerInductionStack"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "experimental",
+    "name": "实验工程中心",
+    "type": "building",
+    "category": "building",
+    "level": 3,
+    "mark": "III",
+    "file": "experimental_lv3.glb",
+    "bytes": 1846008,
+    "triangles": 25388,
+    "vertices": 76164,
+    "meshCount": 27,
+    "materialCount": 7,
+    "muzzleCount": 0,
+    "bounds": {
+      "min": [
+        -3.049999952316284,
+        -5.364418242947977e-9,
+        -2.8499999046325684
+      ],
+      "max": [
+        3.049999952316284,
+        4.674999985694885,
+        3.319999933242798
+      ]
+    },
+    "size": [
+      6.099999904632568,
+      4.674999991059304,
+      6.169999837875366
+    ],
+    "equipment": [
+      "AssemblyGantry",
+      "GantryTrolley",
+      "PowerInductionStack",
+      "ExperimentalCommandCore",
+      "TrackingArray"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "turret",
+    "name": "地面炮塔",
+    "type": "building",
+    "category": "building",
+    "level": 1,
+    "mark": "I",
+    "file": "turret_lv1.glb",
+    "bytes": 279840,
+    "triangles": 3784,
+    "vertices": 11352,
+    "meshCount": 10,
+    "materialCount": 6,
+    "muzzleCount": 1,
+    "bounds": {
+      "min": [
+        -1.2350000143051147,
+        -5.364418242947977e-9,
+        -1.2350000143051147
+      ],
+      "max": [
+        1.2350000143051147,
+        1.880000009536743,
+        1.7350000143051147
+      ]
+    },
+    "size": [
+      2.4700000286102295,
+      1.8800000149011613,
+      2.9700000286102295
+    ],
+    "equipment": [],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "turret",
+    "name": "地面炮塔",
+    "type": "building",
+    "category": "building",
+    "level": 2,
+    "mark": "II",
+    "file": "turret_lv2.glb",
+    "bytes": 333628,
+    "triangles": 4512,
+    "vertices": 13536,
+    "meshCount": 12,
+    "materialCount": 6,
+    "muzzleCount": 2,
+    "bounds": {
+      "min": [
+        -1.2350000143051147,
+        -5.364418242947977e-9,
+        -1.2350000143051147
+      ],
+      "max": [
+        1.2350000143051147,
+        1.880000009536743,
+        1.7350000143051147
+      ]
+    },
+    "size": [
+      2.4700000286102295,
+      1.8800000149011613,
+      2.9700000286102295
+    ],
+    "equipment": [],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "turret",
+    "name": "地面炮塔",
+    "type": "building",
+    "category": "building",
+    "level": 3,
+    "mark": "III",
+    "file": "turret_lv3.glb",
+    "bytes": 581324,
+    "triangles": 7880,
+    "vertices": 23640,
+    "meshCount": 20,
+    "materialCount": 6,
+    "muzzleCount": 6,
+    "bounds": {
+      "min": [
+        -1.2350000143051147,
+        -5.364418242947977e-9,
+        -1.2350000143051147
+      ],
+      "max": [
+        1.2350000143051147,
+        2.7700000035762784,
+        1.7350000143051147
+      ]
+    },
+    "size": [
+      2.4700000286102295,
+      2.7700000089406966,
+      2.9700000286102295
+    ],
+    "equipment": [
+      "AdditionalDefencePod",
+      "TrackingArray"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "aa_tower",
+    "name": "防空炮塔",
+    "type": "building",
+    "category": "building",
+    "level": 1,
+    "mark": "I",
+    "file": "aa_tower_lv1.glb",
+    "bytes": 337848,
+    "triangles": 4576,
+    "vertices": 13728,
+    "meshCount": 11,
+    "materialCount": 6,
+    "muzzleCount": 4,
+    "bounds": {
+      "min": [
+        -1.2350000143051147,
+        -5.364418242947977e-9,
+        -1.2350000143051147
+      ],
+      "max": [
+        1.2350000143051147,
+        2.7849999958276745,
+        1.2350000143051147
+      ]
+    },
+    "size": [
+      2.4700000286102295,
+      2.785000001192093,
+      2.4700000286102295
+    ],
+    "equipment": [],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "aa_tower",
+    "name": "防空炮塔",
+    "type": "building",
+    "category": "building",
+    "level": 2,
+    "mark": "II",
+    "file": "aa_tower_lv2.glb",
+    "bytes": 397712,
+    "triangles": 5368,
+    "vertices": 16104,
+    "meshCount": 15,
+    "materialCount": 6,
+    "muzzleCount": 8,
+    "bounds": {
+      "min": [
+        -1.2350000143051147,
+        -5.364418242947977e-9,
+        -1.2350000143051147
+      ],
+      "max": [
+        1.2350000143051147,
+        2.7849999958276745,
+        1.2350000143051147
+      ]
+    },
+    "size": [
+      2.4700000286102295,
+      2.785000001192093,
+      2.4700000286102295
+    ],
+    "equipment": [
+      "AdditionalDefencePod"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "aa_tower",
+    "name": "防空炮塔",
+    "type": "building",
+    "category": "building",
+    "level": 3,
+    "mark": "III",
+    "file": "aa_tower_lv3.glb",
+    "bytes": 774308,
+    "triangles": 10480,
+    "vertices": 31440,
+    "meshCount": 28,
+    "materialCount": 7,
+    "muzzleCount": 12,
+    "bounds": {
+      "min": [
+        -1.3249999970197677,
+        -5.364418242947977e-9,
+        -1.2350000143051147
+      ],
+      "max": [
+        1.3249999970197677,
+        3.5100000035762786,
+        1.2350000143051147
+      ]
+    },
+    "size": [
+      2.6499999940395353,
+      3.510000008940697,
+      2.4700000286102295
+    ],
+    "equipment": [
+      "PowerInductionStack",
+      "AdditionalDefencePod",
+      "TrackingArray"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "artillery_tower",
+    "name": "重炮阵地",
+    "type": "building",
+    "category": "building",
+    "level": 1,
+    "mark": "I",
+    "file": "artillery_tower_lv1.glb",
+    "bytes": 377724,
+    "triangles": 5128,
+    "vertices": 15384,
+    "meshCount": 12,
+    "materialCount": 6,
+    "muzzleCount": 1,
+    "bounds": {
+      "min": [
+        -1.5199999809265137,
+        -5.364418242947977e-9,
+        -1.5199999809265137
+      ],
+      "max": [
+        1.5199999809265137,
+        1.880000009536743,
+        2.259999990463257
+      ]
+    },
+    "size": [
+      3.0399999618530273,
+      1.8800000149011613,
+      3.7799999713897705
+    ],
+    "equipment": [],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "artillery_tower",
+    "name": "重炮阵地",
+    "type": "building",
+    "category": "building",
+    "level": 2,
+    "mark": "II",
+    "file": "artillery_tower_lv2.glb",
+    "bytes": 587428,
+    "triangles": 8040,
+    "vertices": 24120,
+    "meshCount": 12,
+    "materialCount": 6,
+    "muzzleCount": 1,
+    "bounds": {
+      "min": [
+        -1.5199999809265137,
+        -5.364418242947977e-9,
+        -1.5199999809265137
+      ],
+      "max": [
+        1.5199999809265137,
+        1.880000009536743,
+        2.259999990463257
+      ]
+    },
+    "size": [
+      3.0399999618530273,
+      1.8800000149011613,
+      3.7799999713897705
+    ],
+    "equipment": [],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  },
+  {
+    "id": "artillery_tower",
+    "name": "重炮阵地",
+    "type": "building",
+    "category": "building",
+    "level": 3,
+    "mark": "III",
+    "file": "artillery_tower_lv3.glb",
+    "bytes": 825548,
+    "triangles": 11296,
+    "vertices": 33888,
+    "meshCount": 18,
+    "materialCount": 6,
+    "muzzleCount": 2,
+    "bounds": {
+      "min": [
+        -1.5199999809265137,
+        -5.364418242947977e-9,
+        -1.5199999809265137
+      ],
+      "max": [
+        1.5199999809265137,
+        2.6500000035762783,
+        2.259999990463257
+      ]
+    },
+    "size": [
+      3.0399999618530273,
+      2.6500000089406965,
+      3.7799999713897705
+    ],
+    "equipment": [
+      "TrackingArray"
+    ],
+    "source": "src/rts/building-models.js",
+    "note": "Real meshes and PBR materials; named articulated parts and muzzle nodes are preserved. Runtime animation and combat logic remain in JavaScript."
+  }
+]

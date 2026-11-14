@@ -1,0 +1,141 @@
+{
+  "generator": "/Users/mingliaoli/code/wanxiang-trial/tools/blender/build_playable_heroes.py",
+  "assets": [
+    {
+      "id": "char_xian",
+      "source": "art/source/brawler/char_xian.blend",
+      "export": "art/export/brawler/char_xian.glb",
+      "game": "game/assets/models/brawler/char_xian.glb",
+      "triangles": 8836,
+      "materials": 2,
+      "dimensions_godot_xyz": [
+        1.3550617694854736,
+        1.9059933423995972,
+        0.6137486100196838
+      ],
+      "source_forward": "+Y",
+      "godot_forward": "-Z",
+      "origin": "ground centre",
+      "bones": 14,
+      "bone_names": [
+        "root",
+        "hips",
+        "torso",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "upper_arm.R",
+        "forearm.R",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "animations": [
+        {
+          "name": "idle",
+          "seconds": 1.6,
+          "loop": true
+        },
+        {
+          "name": "run",
+          "seconds": 0.8,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "seconds": 0.6,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "seconds": 0.3333333333333333,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "seconds": 1.0,
+          "loop": false
+        }
+      ],
+      "exported_animation_names": [
+        "attack",
+        "death",
+        "hurt",
+        "idle",
+        "run"
+      ],
+      "texture_strategy": "embedded sRGB palette; no vertex colour dependency"
+    },
+    {
+      "id": "char_deng",
+      "source": "art/source/brawler/char_deng.blend",
+      "export": "art/export/brawler/char_deng.glb",
+      "game": "game/assets/models/brawler/char_deng.glb",
+      "triangles": 9452,
+      "materials": 2,
+      "dimensions_godot_xyz": [
+        1.262394666671753,
+        1.8029999732971191,
+        0.8400000333786011
+      ],
+      "source_forward": "+Y",
+      "godot_forward": "-Z",
+      "origin": "ground centre",
+      "bones": 14,
+      "bone_names": [
+        "root",
+        "hips",
+        "torso",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "upper_arm.R",
+        "forearm.R",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "animations": [
+        {
+          "name": "idle",
+          "seconds": 1.6,
+          "loop": true
+        },
+        {
+          "name": "run",
+          "seconds": 0.8,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "seconds": 0.6,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "seconds": 0.3333333333333333,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "seconds": 1.0,
+          "loop": false
+        }
+      ],
+      "exported_animation_names": [
+        "attack",
+        "death",
+        "hurt",
+        "idle",
+        "run"
+      ],
+      "texture_strategy": "embedded sRGB palette; no vertex colour dependency"
+    }
+  ]
+}

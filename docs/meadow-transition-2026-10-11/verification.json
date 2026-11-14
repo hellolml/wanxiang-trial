@@ -1,0 +1,64 @@
+{
+  "artRevision": 75,
+  "scope": "Jade valley meadow, bank moisture and working-yard dust transitions",
+  "tests": {
+    "initialPass": 16,
+    "finalPass": 7,
+    "failed": 0,
+    "logs": [
+      "work/meadow-transition75-tests.log",
+      "work/meadow-transition75-final-tests.log"
+    ]
+  },
+  "build": {
+    "passed": true,
+    "log": "work/meadow-transition75-build.log"
+  },
+  "grassCosts": [
+    {
+      "seats": 2,
+      "tufts": 2200,
+      "triangles": 44875,
+      "maxHeight": 0.32,
+      "flowers": 258,
+      "artRevision": 75
+    },
+    {
+      "seats": 8,
+      "tufts": 2200,
+      "triangles": 44879,
+      "maxHeight": 0.32,
+      "flowers": 262,
+      "artRevision": 75
+    },
+    {
+      "seats": 32,
+      "tufts": 420,
+      "triangles": 8575,
+      "maxHeight": 0.32,
+      "flowers": 48,
+      "artRevision": 75
+    }
+  ],
+  "runtime": {
+    "map": "jade-valley",
+    "seats": 2,
+    "fog": false,
+    "views": [
+      "base",
+      "river",
+      "bank"
+    ],
+    "consoleErrors": [],
+    "physicalPhoneTested": false
+  },
+  "screenshots": [
+    "before.png",
+    "base.png",
+    "river.png",
+    "bank.png"
+  ],
+  "packaged": false,
+  "lastAndroidPackage": "0.60",
+  "referenceFidelityComplete": false
+}

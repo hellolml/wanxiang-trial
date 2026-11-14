@@ -1,0 +1,163 @@
+{
+  "generator": "tools/blender/build_courtyard_npcs.py",
+  "blender_version": "5.2.1 LTS",
+  "assets": [
+    {
+      "id": "pickup_spirit_shard",
+      "source": "art/source/brawler/pickup_spirit_shard.blend",
+      "export": "art/export/brawler/pickup_spirit_shard.glb",
+      "game": "game/assets/models/brawler/pickup_spirit_shard.glb",
+      "triangles": 680,
+      "materials": 2,
+      "dimensions_godot_xyz": [
+        0.48966437578201294,
+        0.5105166435241699,
+        0.3920000195503235
+      ],
+      "source_forward": "+Y",
+      "godot_forward": "-Z",
+      "origin": "ground centre",
+      "bones": 0,
+      "bone_names": [],
+      "animations": [],
+      "exported_animation_names": [],
+      "texture_strategy": "embedded sRGB palette; no vertex colour dependency"
+    },
+    {
+      "id": "npc_courtyard_scout",
+      "source": "art/source/brawler/npc_courtyard_scout.blend",
+      "export": "art/export/brawler/npc_courtyard_scout.glb",
+      "game": "game/assets/models/brawler/npc_courtyard_scout.glb",
+      "triangles": 8332,
+      "materials": 2,
+      "dimensions_godot_xyz": [
+        1.0760000944137573,
+        1.6449999809265137,
+        0.5095000267028809
+      ],
+      "source_forward": "+Y",
+      "godot_forward": "-Z",
+      "origin": "ground centre",
+      "bones": 14,
+      "bone_names": [
+        "root",
+        "hips",
+        "torso",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "upper_arm.R",
+        "forearm.R",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "animations": [
+        {
+          "name": "idle",
+          "seconds": 1.6,
+          "loop": true
+        },
+        {
+          "name": "run",
+          "seconds": 0.8,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "seconds": 0.6,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "seconds": 0.3333333333333333,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "seconds": 1.0,
+          "loop": false
+        }
+      ],
+      "exported_animation_names": [
+        "attack",
+        "death",
+        "hurt",
+        "idle",
+        "run"
+      ],
+      "texture_strategy": "embedded sRGB palette; no vertex colour dependency"
+    },
+    {
+      "id": "npc_courtyard_gunner",
+      "source": "art/source/brawler/npc_courtyard_gunner.blend",
+      "export": "art/export/brawler/npc_courtyard_gunner.glb",
+      "game": "game/assets/models/brawler/npc_courtyard_gunner.glb",
+      "triangles": 8696,
+      "materials": 3,
+      "dimensions_godot_xyz": [
+        1.2322452068328857,
+        1.8499999046325684,
+        0.9057871103286743
+      ],
+      "source_forward": "+Y",
+      "godot_forward": "-Z",
+      "origin": "ground centre",
+      "bones": 14,
+      "bone_names": [
+        "root",
+        "hips",
+        "torso",
+        "head",
+        "upper_arm.L",
+        "forearm.L",
+        "upper_arm.R",
+        "forearm.R",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "thigh.R",
+        "shin.R",
+        "foot.R"
+      ],
+      "animations": [
+        {
+          "name": "idle",
+          "seconds": 1.6,
+          "loop": true
+        },
+        {
+          "name": "run",
+          "seconds": 0.8,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "seconds": 0.6,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "seconds": 0.3333333333333333,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "seconds": 1.0,
+          "loop": false
+        }
+      ],
+      "exported_animation_names": [
+        "attack",
+        "death",
+        "hurt",
+        "idle",
+        "run"
+      ],
+      "texture_strategy": "embedded sRGB palette; no vertex colour dependency"
+    }
+  ]
+}

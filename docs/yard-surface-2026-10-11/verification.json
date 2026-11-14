@@ -1,0 +1,10 @@
+{
+  "revision": 69,
+  "change": "valley paving: angular slab fractures, joint vegetation, local factory/oilworks service stains",
+  "testsPassed": 14,
+  "build": "pass",
+  "runtime": "training jade-valley 2 seats, no fog, default and close view; console errors empty",
+  "geometryAndNavigation": "unchanged",
+  "apk": "not included in v0.59",
+  "referenceFidelity": "incomplete; full scene still needs art work"
+}

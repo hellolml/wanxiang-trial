@@ -1,0 +1,38 @@
+{
+  "changes": [
+    "lower complete middle canopy cards around existing branches without stretching leaf silhouettes",
+    "deeper inter-lobe occlusion and olive leaf pigment variation",
+    "desaturated warm grey-brown bark with reduced normal strength"
+  ],
+  "geometry": "same X/Z bounds, leaf UVs, indices, foliage triangle counts and tree placements",
+  "tests": {
+    "passed": 10,
+    "log": "work/woodland58-tests.log",
+    "coverage": [
+      "2/4/6/8/32 scenery budgets",
+      "leaf silhouette dimensions",
+      "crown containment",
+      "navigation/resources unchanged",
+      "woodland proportions",
+      "normal finiteness and occlusion bounds",
+      "legacy profiles"
+    ]
+  },
+  "build": {
+    "passed": true,
+    "log": "work/woodland58-build.log"
+  },
+  "runtime": {
+    "map": "jade-valley",
+    "training": true,
+    "fog": false,
+    "paused": true,
+    "consoleErrors": [],
+    "screenshot": "base.png"
+  },
+  "limitations": [
+    "scene still lacks the reference density and sculpted terrain quality",
+    "crowded multiplayer layouts retain their existing crown geometry",
+    "not included in v0.57 Android APK"
+  ]
+}

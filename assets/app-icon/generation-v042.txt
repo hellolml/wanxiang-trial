@@ -1,0 +1,3 @@
+Built-in image_gen edit of jade-tank-v041.png.
+Refinement: layered jade armor with panel seams, turret rotation ring, machined muzzle and rifling, interlocking tread links, detailed wheel hubs, brushed brass trim, controlled metal edge wear and dimensional lighting. Compact centered silhouette preserved.
+Output: jade-tank-v042.png; Android raster: 512 x 512; adaptive inset: 8%.

@@ -1,0 +1,50 @@
+{
+  "heavy_interceptor": {
+    "inspection": [
+      7856,
+      8712,
+      9016
+    ],
+    "tactical": [
+      {
+        "triangles": 5180,
+        "drawCalls": 1,
+        "muzzles": 2
+      },
+      {
+        "triangles": 5780,
+        "drawCalls": 1,
+        "muzzles": 2
+      },
+      {
+        "triangles": 6084,
+        "drawCalls": 1,
+        "muzzles": 2
+      }
+    ]
+  },
+  "emp_bomber": {
+    "inspection": [
+      7948,
+      8324,
+      10100
+    ],
+    "tactical": [
+      {
+        "triangles": 5464,
+        "drawCalls": 1,
+        "muzzles": 1
+      },
+      {
+        "triangles": 5808,
+        "drawCalls": 1,
+        "muzzles": 1
+      },
+      {
+        "triangles": 7360,
+        "drawCalls": 1,
+        "muzzles": 2
+      }
+    ]
+  }
+}

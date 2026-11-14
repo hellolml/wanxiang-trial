@@ -1,0 +1,9 @@
+# 磐的面部贴图
+
+工具：内置 image_gen（非 CLI）。参考：用户确认的 reference-heroes.png 左侧磐。
+
+用途：映射到真实三维头部曲面的底色贴图；没有用于替换实时模型或实机截图。
+
+生成提示词：
+
+Use case: precise-object-edit. Derive a production face albedo texture from the LEFT teal-haired male shield guardian Pan in the reference sheet. Output ONLY a square 1024x1024 painted diffuse texture, flat front orthographic projection, for mapping onto an existing 3D head, not a rendered head, illustration or concept sheet. ENTIRE canvas is continuous uniform warm light peach skin (#E7B79C), including all corners. No head outline, hair, ears, neck, clothes, background, borders, labels, shadows or perspective. Only two expressive anime eyes, dark eyebrows, very subtle nose color and a tiny confident CLOSED asymmetric smirk painted on this skin canvas. Preserve Pan's masculine youthful confident character, intense slightly narrowed almond eyes and sharply directed dark teal brows, warm dark brown irises, clean tiny eye highlights. Anatomical placement in normalized image coordinates: left eye center (0.30,0.42), right eye (0.70,0.42); each eye width 0.255 and height 0.100, outer corners slightly higher than inner corners. Brows centered at y=0.31. Nose tiny subtle at (0.50,0.59), no hard nose outline. Closed mouth centered (0.50,0.75), width 0.18, a firm subtle smirk, no teeth. Soft cheek warmth near (0.20,0.61),(0.80,0.61), gentle lip coloration. Flat painted diffuse colors with very soft localized gradients, absolutely no hard directional illumination or face silhouette. The remainder of canvas is plain skin. This bitmap will be a UV texture on a real 3D face. No additional eyes or detached UV islands. High-end hand-painted anime game texture quality, crisp confident eye shapes; avoid baby face, round googly eyes, thick eyeliner wings, lipstick, eyebrows arched in surprise or a goofy smile.

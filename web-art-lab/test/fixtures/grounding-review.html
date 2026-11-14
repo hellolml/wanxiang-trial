@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>地面接触与行进动画回归</title>
+<style>body{margin:0;background:#182820;color:#e6eadb;font:15px system-ui}header{position:fixed;top:0;left:0;right:0;padding:14px 22px;background:#14291fdd;z-index:2;display:flex;gap:18px;align-items:center}button,select{font:inherit;color:inherit;background:#345045;border:1px solid #759383;padding:7px 14px;border-radius:5px}p{margin:0}canvas{display:block}#result{font-size:12px;color:#bdd1ba}footer{position:fixed;bottom:14px;left:22px;color:#c1caba;font-size:12px}</style>
+<header><strong>地面接触与行进动画回归</strong><select id="tier" aria-label="模型档位"><option value="near">近景活动模型</option><option value="tactical" selected>中景合批模型</option></select><button id="play">继续行进</button><button id="step">前进一步</button><span id="result">正在加载实际游戏模型</span></header>
+<footer>实际游戏模型与青玉河谷坡面 · 专项运行画面 · 左右并排：坦克、轮式车辆、机械步行单位</footer>
+<script type="module">
+import * as T from 'three';
+import {createMapWorld} from '/src/rts/maps.js';
+import {makeFrontier} from '/src/rts/terrain.js';
+import {makeUnitModel} from '/src/units/models.js';
+import {BattleView} from '/src/units/battle-view.js';
+import {StrategicView} from '/src/rts/strategic-view.js';
+import {battleModelScale} from '/src/units/model-scale.js';
+import {measureGroundContact} from '/src/units/ground-pose.js';
+import {LocomotionClock} from '/src/units/locomotion.js';
+import {packBattleModel} from '/src/units/battle-model-packing.js';
+const status=document.querySelector('#result'),scene=new T.Scene();scene.background=new T.Color('#34463a');
+const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;document.body.append(renderer.domElement);
+let failed=false;renderer.debug.onShaderError=(gl,program,vertex,fragment)=>{failed=true;status.textContent='着色器失败：'+gl.getShaderInfoLog(vertex)+gl.getShaderInfoLog(fragment);document.body.dataset.result='failed';};
+const light=new T.DirectionalLight('#fff1d2',3.0);light.position.set(-30,20,15);light.castShadow=true;light.shadow.mapSize.set(2048,2048);light.shadow.camera.left=-15;light.shadow.camera.right=15;light.shadow.camera.top=15;light.shadow.camera.bottom=-15;light.target.position.set(-23,1,0);scene.add(light,light.target,new T.HemisphereLight('#c7e4ea','#536242',2));
+const world=createMapWorld('jade-valley',2),terrain=makeFrontier(world);for(const name of['PlayableLand','BridgeDecks','BridgeApproaches','StoneSupplyRoad','BridgePaving']){const part=terrain.getObjectByName(name);if(part){const copy=part.clone();copy.receiveShadow=true;scene.add(copy);}}
+const kinds=['tank','scout','artillery','assault_mech','tesla','bastion'],units=kinds.map((kind,index)=>({id:index+1,kind,level:3,team:0,x:-23,z:(index-2.5)*3.2,heading:Math.PI/2,moving:false,modules:[],queue:[]}));
+const clock=new LocomotionClock();clock.update(units);
+const near=new T.Group();scene.add(near);const actors=units.map(unit=>{const model=makeUnitModel(unit.kind,{level:3});model.root.userData.groundContact=measureGroundContact(model.root);packBattleModel(model);model.root.scale.setScalar(battleModelScale(unit.kind));near.add(model.root);return {model,recoil:0};});
+const poseView=Object.create(BattleView.prototype);poseView.sim={world,map:'frontier'};poseView.time=0;poseView.locomotion=clock;poseView.syncConstruction=()=>{};
+const tactical=new StrategicView(scene),camera=new T.PerspectiveCamera(44,innerWidth/innerHeight,.1,500);camera.position.set(-34,7.1,15.7);camera.lookAt(-22.5,1.3,0);
+let playing=false,last=performance.now();document.querySelector('#play').onclick=()=>{playing=!playing;document.querySelector('#play').textContent=playing?'暂停行进':'继续行进';if(!playing){for(const unit of units)unit.moving=false;clock.update(units);}};
+document.querySelector('#step').onclick=()=>{for(const unit of units){unit.x+=.18;unit.moving=true;}clock.update(units);draw();};
+function draw(){const detailed=document.querySelector('#tier').value==='near';near.visible=detailed;tactical.root.visible=!detailed;units.forEach((unit,index)=>poseView.poseActor(actors[index],unit));tactical.update(units,0,{cameraHeight:60,world,motion:clock});renderer.render(scene,camera);if(!failed){status.textContent='着色器通过 · '+tactical.batches.size+' 类合批模型 · 行进距离 '+clock.states.get(1).distance.toFixed(2)+' 米';document.body.dataset.result='passed';}}
+function tick(now){const delta=Math.min(.05,(now-last)/1000);last=now;poseView.time+=delta;if(playing){for(const unit of units){unit.moving=true;unit.x+=delta*.6;if(unit.x>-19)unit.x=-26;}clock.update(units);}draw();requestAnimationFrame(tick);}requestAnimationFrame(tick);
+</script></html>

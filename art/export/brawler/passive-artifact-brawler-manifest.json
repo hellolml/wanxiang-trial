@@ -1,0 +1,74 @@
+{
+  "generator": "tools/blender/build_passive_artifacts.py",
+  "blender_version": "5.2.1 LTS",
+  "assets": [
+    {
+      "id": "artifact_orbit_blades",
+      "design": "Single swept teal crescent blade with gold rotor hub, intended for three to five orbiting copies",
+      "source": "art/source/brawler/artifact_orbit_blades.blend",
+      "export": "art/export/brawler/artifact_orbit_blades.glb",
+      "game": "game/assets/models/brawler/artifact_orbit_blades.glb",
+      "triangles": 1968,
+      "materials": 3,
+      "material_names": [
+        "Artifact metal",
+        "Artifact enamel",
+        "Artifact core"
+      ],
+      "dimensions_blender_xyz": [
+        1.0910286903381348,
+        0.2874999940395355,
+        0.40607786178588867
+      ],
+      "dimensions_godot_xyz": [
+        1.0910286903381348,
+        0.40607786178588867,
+        0.2874999940395355
+      ],
+      "origin": "bottom centre",
+      "source_forward": "+Y",
+      "godot_forward": "-Z",
+      "texture_strategy": "embedded sRGB palette; UV Palette; no COLOR_0 or post-import dependency",
+      "previews": [
+        "work/art/brawler/passive/artifact_orbit_blades_preview.png",
+        "work/art/brawler/passive/artifact_orbit_blades_transparent.png"
+      ],
+      "motion": "runtime transform only; static editable mesh without bones",
+      "recommended_orbit_scale": 0.55
+    },
+    {
+      "id": "artifact_storm_sprite",
+      "design": "Faceted purple-blue thunder sprite, cyan visor, golden swept wings and lightning thruster",
+      "source": "art/source/brawler/artifact_storm_sprite.blend",
+      "export": "art/export/brawler/artifact_storm_sprite.glb",
+      "game": "game/assets/models/brawler/artifact_storm_sprite.glb",
+      "triangles": 1876,
+      "materials": 3,
+      "material_names": [
+        "Artifact enamel",
+        "Artifact metal",
+        "Artifact core"
+      ],
+      "dimensions_blender_xyz": [
+        0.9134781956672668,
+        0.3697013258934021,
+        0.8232312202453613
+      ],
+      "dimensions_godot_xyz": [
+        0.9134781956672668,
+        0.8232312202453613,
+        0.3697013258934021
+      ],
+      "origin": "bottom centre",
+      "source_forward": "+Y",
+      "godot_forward": "-Z",
+      "texture_strategy": "embedded sRGB palette; UV Palette; no COLOR_0 or post-import dependency",
+      "previews": [
+        "work/art/brawler/passive/artifact_storm_sprite_preview.png",
+        "work/art/brawler/passive/artifact_storm_sprite_transparent.png"
+      ],
+      "motion": "runtime transform only; static editable mesh without bones",
+      "recommended_orbit_scale": 0.65
+    }
+  ]
+}

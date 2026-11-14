@@ -1,0 +1,172 @@
+{
+  "passed": true,
+  "phase": "native HUD / right cutout",
+  "stage": "hud-alignment",
+  "durationMs": 142692,
+  "checks": [
+    {
+      "ok": true,
+      "phase": "bootstrap",
+      "assertion": "Native activity launched and is observable for lifecycle tests"
+    },
+    {
+      "ok": true,
+      "phase": "native landscape HUD alignment",
+      "assertion": "First visible simulation tick precedes layout interaction"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / left cutout",
+      "assertion": "Actual native display uses left-cutout landscape orientation"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / left cutout",
+      "assertion": "Official simulated cutout is on the expected left edge"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / left cutout",
+      "assertion": "Resource row remains near usable viewport top instead of inheriting left cutout padding"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / left cutout",
+      "assertion": "Build button remains below the resource row"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / left cutout",
+      "assertion": "Navigation and minimap share the same left edge"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / left cutout",
+      "assertion": "Funds and minimap reserve the native cutout once"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / left cutout",
+      "assertion": "Headquarters button and minimap do not overlap"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / left cutout",
+      "assertion": "Minimap stays above the zoom slider"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / left cutout",
+      "assertion": "Zoom slider anchors to the usable bottom, independent of left notch width"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / left cutout",
+      "assertion": "Pause and menu buttons share their top edge"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / left cutout",
+      "assertion": "Right toolbar stays near the top edge"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / left cutout",
+      "assertion": "Map and toolbar remain inside the cropped native viewport"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / left cutout",
+      "assertion": "Build dock remains reachable after fixing edge alignment"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / left cutout",
+      "assertion": "Right build dock begins below resource row"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / left cutout",
+      "assertion": "Battle menu opens with real actions"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / right cutout",
+      "assertion": "Actual native display uses right-cutout landscape orientation"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / right cutout",
+      "assertion": "Official simulated cutout is on the expected right edge"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / right cutout",
+      "assertion": "Resource row remains near usable viewport top instead of inheriting left cutout padding"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / right cutout",
+      "assertion": "Build button remains below the resource row"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / right cutout",
+      "assertion": "Navigation and minimap share the same left edge"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / right cutout",
+      "assertion": "Funds and minimap reserve the native cutout once"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / right cutout",
+      "assertion": "Headquarters button and minimap do not overlap"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / right cutout",
+      "assertion": "Minimap stays above the zoom slider"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / right cutout",
+      "assertion": "Zoom slider anchors to the usable bottom, independent of left notch width"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / right cutout",
+      "assertion": "Pause and menu buttons share their top edge"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / right cutout",
+      "assertion": "Right toolbar stays near the top edge"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / right cutout",
+      "assertion": "Map and toolbar remain inside the cropped native viewport"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / right cutout",
+      "assertion": "Build dock remains reachable after fixing edge alignment"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / right cutout",
+      "assertion": "Right build dock begins below resource row"
+    },
+    {
+      "ok": true,
+      "phase": "native HUD / right cutout",
+      "assertion": "Battle menu opens with real actions"
+    }
+  ],
+  "nativeTouchTrace": [],
+  "scope": "Production APK; Android UiAutomation accessibility and screenshots only; no performance or subjective visual-quality claim",
+  "apkSha256": "4fef17f44c65323095723c45e43ea5c1309eb263dcc8c9924a8394d4239969e9",
+  "apk": "/Users/mingliaoli/code/wanxiang-trial/builds/android/WanxiangLegion-v0.46-android-universal.apk"
+}

@@ -1,0 +1,1085 @@
+[
+  {
+    "text": "",
+    "description": "",
+    "class": "android.widget.FrameLayout",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      0,
+      0,
+      2340,
+      1080
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "",
+    "description": "",
+    "class": "android.widget.FrameLayout",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      0,
+      0,
+      2340,
+      1080
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "",
+    "description": "",
+    "class": "android.widget.FrameLayout",
+    "id": "android:id\/content",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      0,
+      0,
+      2340,
+      1080
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "",
+    "description": "",
+    "class": "android.widget.FrameLayout",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      0,
+      0,
+      2340,
+      1080
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "",
+    "description": "",
+    "class": "android.webkit.WebView",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      0,
+      0,
+      2208,
+      1080
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "万象军团 · Android",
+    "description": "",
+    "class": "android.webkit.WebView",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      0,
+      0,
+      2211,
+      1081
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      0,
+      0,
+      2211,
+      1081
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      0,
+      0,
+      2211,
+      1081
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1666,
+      132,
+      2191,
+      1064
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1694,
+      162,
+      2161,
+      1034
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "建设指令",
+    "description": "",
+    "class": "android.widget.TextView",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1694,
+      181,
+      1842,
+      233
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "20 类设施",
+    "description": "",
+    "class": "android.widget.TextView",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1864,
+      189,
+      1977,
+      228
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      2002,
+      151,
+      2161,
+      264
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "基地总览 ▴",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      2002,
+      151,
+      2161,
+      264
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": true,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "建筑类别",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1694,
+      272,
+      2161,
+      357
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "经济",
+    "description": "",
+    "class": "android.widget.ToggleButton",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1694,
+      272,
+      1806,
+      357
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": true,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "生产",
+    "description": "",
+    "class": "android.widget.ToggleButton",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1815,
+      272,
+      1925,
+      357
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": true,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "科研",
+    "description": "",
+    "class": "android.widget.ToggleButton",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1933,
+      272,
+      2043,
+      357
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": true,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "防御",
+    "description": "",
+    "class": "android.widget.ToggleButton",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      2051,
+      272,
+      2161,
+      357
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": true,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "可建造设施",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1694,
+      376,
+      2161,
+      794
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "油井 石油抽取仪 12 秒施工 450",
+    "description": "",
+    "class": "android.widget.ToggleButton",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1694,
+      376,
+      1922,
+      572
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": true,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "制造 资源制造仪 需要总部 T2 1800",
+    "description": "",
+    "class": "android.widget.ToggleButton",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1936,
+      376,
+      2161,
+      572
+    ],
+    "visible": true,
+    "enabled": false,
+    "clickable": true,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "制造",
+    "description": "",
+    "class": "android.widget.TextView",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1958,
+      401,
+      2018,
+      445
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "资源制造仪",
+    "description": "",
+    "class": "android.widget.TextView",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1949,
+      467,
+      2103,
+      514
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "需要总部 T2",
+    "description": "",
+    "class": "android.widget.TextView",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1949,
+      519,
+      2103,
+      555
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "1800",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      2076,
+      404,
+      2147,
+      442
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "前沿 前沿指挥所 需要总部 T2 650",
+    "description": "",
+    "class": "android.widget.ToggleButton",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1694,
+      585,
+      1922,
+      781
+    ],
+    "visible": true,
+    "enabled": false,
+    "clickable": true,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "前沿",
+    "description": "",
+    "class": "android.widget.TextView",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1718,
+      610,
+      1776,
+      654
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "前沿指挥所",
+    "description": "",
+    "class": "android.widget.TextView",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1707,
+      676,
+      1864,
+      723
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "需要总部 T2",
+    "description": "",
+    "class": "android.widget.TextView",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1707,
+      728,
+      1864,
+      764
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "650",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1853,
+      613,
+      1908,
+      651
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "可旋转的三维模型展示",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      0,
+      0,
+      2211,
+      1081
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "三维视图，检阅时拖动旋转，训练时框选并右键下令",
+    "description": "",
+    "class": "android.widget.TextView",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      0,
+      0,
+      2211,
+      1081
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "战局资源",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      16,
+      16,
+      844,
+      104
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "资金",
+    "description": "",
+    "class": "android.widget.TextView",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      99,
+      35,
+      162,
+      85
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "1,987",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      173,
+      33,
+      277,
+      88
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "收入",
+    "description": "",
+    "class": "android.widget.TextView",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      390,
+      35,
+      453,
+      85
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "+10",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      464,
+      33,
+      533,
+      88
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "部队",
+    "description": "",
+    "class": "android.widget.TextView",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      646,
+      35,
+      712,
+      85
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "4 \/ 60",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      720,
+      33,
+      822,
+      88
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1991,
+      16,
+      2191,
+      110
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "继续作战",
+    "description": "",
+    "class": "android.widget.Button",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1991,
+      16,
+      2081,
+      110
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": true,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      2101,
+      16,
+      2191,
+      110
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "更多战局选项",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      2101,
+      16,
+      2191,
+      110
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": true,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      16,
+      682,
+      429,
+      970
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "战术地图，点击移动视角",
+    "description": "",
+    "class": "android.widget.Image",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      24,
+      687,
+      420,
+      962
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      1061,
+      825,
+      1146,
+      877
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "战场两侧指挥栏",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      0,
+      0,
+      2211,
+      1064
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "基地与视角",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      16,
+      143,
+      126,
+      511
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "建造",
+    "description": "",
+    "class": "android.widget.Button",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      16,
+      143,
+      126,
+      253
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": true,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "地图",
+    "description": "",
+    "class": "android.widget.Button",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      16,
+      275,
+      126,
+      382
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": true,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "总部",
+    "description": "",
+    "class": "android.widget.Button",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      16,
+      401,
+      126,
+      511
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": true,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "",
+    "description": "",
+    "class": "android.view.View",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      16,
+      981,
+      429,
+      1064
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": false,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "缩小地图",
+    "description": "",
+    "class": "android.widget.Button",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      19,
+      981,
+      74,
+      1067
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": true,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "战术 79%, 战场视距：左全图，右近景",
+    "description": "",
+    "class": "android.widget.SeekBar",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      68,
+      979,
+      376,
+      1064
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": true,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "放大地图",
+    "description": "",
+    "class": "android.widget.Button",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      371,
+      981,
+      426,
+      1067
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": true,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  },
+  {
+    "text": "隐藏两侧操作栏",
+    "description": "",
+    "class": "android.widget.Button",
+    "id": "null",
+    "package": "local.wanxiang.legion",
+    "bounds": [
+      143,
+      154,
+      209,
+      225
+    ],
+    "visible": true,
+    "enabled": true,
+    "clickable": true,
+    "checkable": false,
+    "checked": false,
+    "scrollable": false
+  }
+]

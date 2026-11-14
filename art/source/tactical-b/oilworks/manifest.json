@@ -1,0 +1,62 @@
+{
+  "note": "Complete assembled game structures with named mechanisms. Runtime closed-linkage animation is in src/art/pumpjack.js. Separate editable source meshes remain in tactical-b/extractor*.blend.",
+  "models": [
+    {
+      "level": 1,
+      "file": "extractor-mk1.glb",
+      "triangles": 22258,
+      "bytes": 2427680,
+      "bounds": {
+        "min": [
+          -1.5299999713897705,
+          0.019999999552965164,
+          -1.5299999713897705
+        ],
+        "max": [
+          1.5299999713897705,
+          3.228280907625116,
+          1.5299999713897705
+        ]
+      },
+      "source": "Project-authored Blender oilworks, revision 13"
+    },
+    {
+      "level": 2,
+      "file": "extractor-mk2.glb",
+      "triangles": 23682,
+      "bytes": 2586384,
+      "bounds": {
+        "min": [
+          -1.5299999713897705,
+          0.019999999552965164,
+          -1.5299999713897705
+        ],
+        "max": [
+          1.5299999713897705,
+          3.228280907625116,
+          1.5299999713897705
+        ]
+      },
+      "source": "Project-authored Blender oilworks, revision 13"
+    },
+    {
+      "level": 3,
+      "file": "extractor-mk3.glb",
+      "triangles": 25254,
+      "bytes": 2759588,
+      "bounds": {
+        "min": [
+          -1.5299999713897705,
+          0.019999999552965164,
+          -1.5299999713897705
+        ],
+        "max": [
+          1.5299999713897705,
+          3.228280907625116,
+          1.5299999713897705
+        ]
+      },
+      "source": "Project-authored Blender oilworks, revision 13"
+    }
+  ]
+}

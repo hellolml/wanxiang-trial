@@ -1,0 +1,19 @@
+import * as T from 'three';
+import {writeFileSync,mkdirSync} from 'node:fs';
+import {BattleView} from '../src/units/battle-view.js';
+import {statsFor} from '../src/rts/definitions.js';
+const label=process.argv.find(x=>x.startsWith('--label='))?.slice(8)??'current',frames=360;
+const kinds=['tank','tank','tank','scout','antiair','artillery','engineer','gunship','interceptor','frigate','patrol','tank'];
+const units=Array.from({length:1952},(_,i)=>{const kind=i<32?'hq':kinds[(i-32)%kinds.length],team=i%32;return{id:i+1,kind,team,x:(team-15.5)*44+(Math.floor(i/32)%8-3.5)*2.2,z:-8+Math.floor((i%60)/8)*4.6,hp:statsFor({kind}).hp,level:1,heading:0,moving:false,shield:0,cargo:0,queue:[],buildJobs:[],cargoIds:[],modules:[],buildRemaining:0,weaponState:[],shieldDisabledUntil:0,empUntil:0,burnUntil:0,smokeUntil:0,decoyUntil:0,lastHitAt:0};});
+const base={networkView:true,workerView:true,units,time:0,map:'field',fogEnabled:false,projectiles:[],firePatches:[],nodes:[],oil:[],wrecks:[]},results=[];
+const metrics=values=>{const s=[...values].sort((a,b)=>a-b);return{mean:values.reduce((a,b)=>a+b,0)/values.length,p50:s[Math.floor(s.length*.5)],p95:s[Math.floor(s.length*.95)],max:s.at(-1)};};
+for(const mode of ['idle','projectile_churn']){
+ let sim=structuredClone(base),snapshotIndex=0;const view=new BattleView(new T.Scene(),{strategic:true}),camera=new T.PerspectiveCamera(34,1.6,.1,5000);camera.position.set(9,39,45);camera.lookAt(0,0,1);view.reset(sim);for(let i=0;i<100;i++)view.update(sim,1/60,new Set(),camera);
+ const samples=[],components={},totals={},wrap=(object,key,label=key)=>{const original=object[key].bind(object);object[key]=(...args)=>{const start=performance.now(),result=original(...args);totals[label]=(totals[label]??0)+performance.now()-start;return result;};};for(const name of ['receiveSnapshot','selectDetail','syncResources','syncShields'])wrap(view,name);wrap(view.networkPresentation,'update','interpolation');wrap(view.lod,'update','lod');wrap(view.fx,'update','fx');wrap(view.fx,'updateProjectiles','projectiles');wrap(view.strategicFX,'update','strategicFX');let visualAllocations=0,projectileAllocations=0;const seenVisuals=new WeakSet(),seenProjectiles=new WeakSet(),originalCreate=view.fx.createProjectile.bind(view.fx);view.fx.createProjectile=p=>{const visual=originalCreate(p);if(!seenProjectiles.has(visual)){seenProjectiles.add(visual);projectileAllocations++;}return visual;};
+ for(let frame=0;frame<frames;frame++){
+  if(frame%6===0){snapshotIndex++;sim=structuredClone(base);sim.time=snapshotIndex*.1;if(mode==='projectile_churn'){sim.projectiles=Array.from({length:48},(_,i)=>({id:snapshotIndex*100+i,fx:i%3?'missile':'shell',x:i%12-6,y:1.2,z:Math.floor(i/12)-2,vx:10,vy:0,vz:1,age:.1,speed:10,source:{id:1,kind:'tank'},profile:{pierce:0}}));sim.units.forEach(u=>{u.x+=Math.sin(snapshotIndex*.1)*2;u.moving=true;});}}
+  const before={...totals},start=performance.now();view.update(sim,1/60,new Set(),camera);view.eventBatch([]);samples.push(performance.now()-start);for(const key of Object.keys(totals))(components[key]??=[]).push(totals[key]-(before[key]??0));for(const visual of view.visibleEntities)if(!seenVisuals.has(visual)){seenVisuals.add(visual);visualAllocations++;}
+ }
+ results.push({mode,frames,snapshots:snapshotIndex,entities:1952,totalMs:metrics(samples),componentMs:Object.fromEntries(Object.entries(components).map(([key,values])=>[key,metrics(values)])),visualAllocations,projectileAllocations,projectilePool:view.fx.projectilePool?.size??0,fxCounters:view.fx.counters??null});view.dispose();
+}
+const report={label,scope:'Node 60Hz presentation / 10Hz worker-like snapshots, 1952 entities; second scenario changes 48 projectile IDs every snapshot. Excludes structured-clone transport and WebGL/GPU.',results};mkdirSync('../work/three-rts07',{recursive:true});writeFileSync(`../work/three-rts07/network-view-${label}.json`,JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));

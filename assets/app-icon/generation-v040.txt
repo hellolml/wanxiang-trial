@@ -1,0 +1,4 @@
+Generated with built-in image_gen.
+Prompt: Square full-bleed Android launcher icon for 万象军团: a single chunky jade teal cartoon tank, three-quarter front view, recognizable cannon and steel tracks, gold trim and turquoise core, dark navy background, crisp silhouette, no text, no border, no pre-rounded corners. Warm key light and cool rim light.
+Source: jade-tank-v040.png
+Android: 512px drawable with adaptive icon inset 18% for launcher mask safety.

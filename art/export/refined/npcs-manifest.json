@@ -1,0 +1,166 @@
+[
+  {
+    "id": "npc_courtyard_scout",
+    "source": "art/source/refined/npc_courtyard_scout.blend",
+    "export": "art/export/refined/npc_courtyard_scout.glb",
+    "game": "game/assets/models/refined/npc_courtyard_scout.glb",
+    "triangles": 40756,
+    "materials": 3,
+    "texture_strategy": "unique UV with embedded sRGB painted palette × baked contact occlusion; PBR metallic/roughness materials; no COLOR_0 dependency",
+    "dimensions_source_xyz": [
+      1.5350000858306885,
+      0.7054870128631592,
+      2.372072219848633
+    ],
+    "bones": 20,
+    "source_forward": "+Y",
+    "godot_forward": "-Z",
+    "origin": "feet center",
+    "animations": [
+      {
+        "name": "idle",
+        "seconds": 2.0,
+        "loop": true
+      },
+      {
+        "name": "run",
+        "seconds": 0.8,
+        "loop": true
+      },
+      {
+        "name": "attack",
+        "seconds": 0.6,
+        "loop": false
+      },
+      {
+        "name": "block_enter",
+        "seconds": 0.26666666666666666,
+        "loop": false
+      },
+      {
+        "name": "block_loop",
+        "seconds": 1.3333333333333333,
+        "loop": true
+      },
+      {
+        "name": "block_hit",
+        "seconds": 0.26666666666666666,
+        "loop": false
+      },
+      {
+        "name": "block_exit",
+        "seconds": 0.26666666666666666,
+        "loop": false
+      },
+      {
+        "name": "dash",
+        "seconds": 0.5,
+        "loop": false
+      },
+      {
+        "name": "hurt",
+        "seconds": 0.4,
+        "loop": false
+      },
+      {
+        "name": "death",
+        "seconds": 1.2,
+        "loop": false
+      }
+    ],
+    "exported_animation_names": [
+      "attack",
+      "block_enter",
+      "block_exit",
+      "block_hit",
+      "block_loop",
+      "dash",
+      "death",
+      "hurt",
+      "idle",
+      "run"
+    ]
+  },
+  {
+    "id": "npc_courtyard_gunner",
+    "source": "art/source/refined/npc_courtyard_gunner.blend",
+    "export": "art/export/refined/npc_courtyard_gunner.glb",
+    "game": "game/assets/models/refined/npc_courtyard_gunner.glb",
+    "triangles": 40840,
+    "materials": 3,
+    "texture_strategy": "unique UV with embedded sRGB painted palette × baked contact occlusion; PBR metallic/roughness materials; no COLOR_0 dependency",
+    "dimensions_source_xyz": [
+      1.2613924741744995,
+      1.0524871349334717,
+      2.372072219848633
+    ],
+    "bones": 20,
+    "source_forward": "+Y",
+    "godot_forward": "-Z",
+    "origin": "feet center",
+    "animations": [
+      {
+        "name": "idle",
+        "seconds": 2.0,
+        "loop": true
+      },
+      {
+        "name": "run",
+        "seconds": 0.8,
+        "loop": true
+      },
+      {
+        "name": "attack",
+        "seconds": 0.6,
+        "loop": false
+      },
+      {
+        "name": "block_enter",
+        "seconds": 0.26666666666666666,
+        "loop": false
+      },
+      {
+        "name": "block_loop",
+        "seconds": 1.3333333333333333,
+        "loop": true
+      },
+      {
+        "name": "block_hit",
+        "seconds": 0.26666666666666666,
+        "loop": false
+      },
+      {
+        "name": "block_exit",
+        "seconds": 0.26666666666666666,
+        "loop": false
+      },
+      {
+        "name": "dash",
+        "seconds": 0.5,
+        "loop": false
+      },
+      {
+        "name": "hurt",
+        "seconds": 0.4,
+        "loop": false
+      },
+      {
+        "name": "death",
+        "seconds": 1.2,
+        "loop": false
+      }
+    ],
+    "exported_animation_names": [
+      "attack",
+      "block_enter",
+      "block_exit",
+      "block_hit",
+      "block_loop",
+      "dash",
+      "death",
+      "hurt",
+      "idle",
+      "run"
+    ]
+  }
+]

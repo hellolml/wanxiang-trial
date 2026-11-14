@@ -1,0 +1,73 @@
+/* B faction: modern tactical command. Shared across mouse and touch clients. */
+body[data-ui-theme="tactical"] {
+ --command-glass:linear-gradient(150deg,#192b3aef,#101e2ced);
+ --command-edge:#718b9c45;
+ --command-selected:linear-gradient(90deg,#58c6dd24,#58c6dd08);
+ --ui-accent:#70d8e8;--ui-progress:#edb756;--ui-text:#e7edf2;--ui-muted:#9fb2c1;
+ color:var(--ui-text);font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+ background:linear-gradient(#122332aa,#0c1928cc),url('/art/command-base.png') center/cover fixed;
+}
+body[data-ui-theme="tactical"] :is(button,input,select,summary) {font-family:inherit}
+body[data-ui-theme="tactical"] :is(button,input,select):focus-visible {outline:2px solid var(--ui-accent);outline-offset:2px}
+body[data-ui-theme="tactical"] :is(.header,.roster,.inspector,.command-dialog,#deployment-dialog) {color:var(--ui-text);border-color:var(--command-edge)}
+body[data-ui-theme="tactical"] :is(.command-dialog,#deployment-dialog),
+body.mobile-client[data-ui-theme="tactical"] .command-dialog {background:var(--command-glass);border-radius:6px;box-shadow:0 12px 36px #07131c50}
+body[data-ui-theme="tactical"] :is(.command-dialog,#deployment-dialog)>header {background:#1a2c3cf5;border-color:var(--command-edge)}
+body[data-ui-theme="tactical"] :is(.command-dialog,.deployment-body,.layout) :is(p,label,small,.intro,.rts-description,.resource-readout) {color:var(--ui-muted)}
+body[data-ui-theme="tactical"] :is(.command-dialog,.inspector,.roster) :is(h1,h2,h3,strong,b,summary) {color:var(--ui-text)}
+body[data-ui-theme="tactical"] :is(.command-dialog input,.command-dialog select,.opening-label select,.branch-filters select,#base-unit-select) {background:#142637;color:var(--ui-text);border:1px solid var(--command-edge);border-radius:4px}
+body[data-ui-theme="tactical"] option {background:#172a3b;color:#e7edf2}
+body[data-ui-theme="tactical"] :is(.unit-card,.arsenal-card,.categories button,.arsenal-filters button,.segmented button,.mode-tabs button,.build-card,.quality-options button)[aria-pressed=true] {background:var(--command-selected);color:var(--ui-accent);border-color:#70d8e877;box-shadow:inset 2px 0 var(--ui-accent)}
+body[data-ui-theme="tactical"] :is(.unit-card,.arsenal-card,.build-card):hover {background:#72d8e811}
+body[data-ui-theme="tactical"] :is(.segmented,.refit-card,.tactical-card,.lab-readout,.research-lines article) {background:#233a4b35;border-color:var(--command-edge);border-radius:4px}
+body[data-ui-theme="tactical"] :is(.command-dialog,.inspector,.roster) button {border-radius:4px;border-color:var(--command-edge);color:var(--ui-text)}
+body[data-ui-theme="tactical"] :is(.quality-options,.settings-tabs,.arsenal-tabs,.orders) button[aria-pressed=true] {background:var(--command-selected);color:var(--ui-accent)}
+body[data-ui-theme="tactical"] .selection-health {border-color:var(--command-edge)}
+body[data-ui-theme="tactical"] #selected-hp {color:#7ce3ba}
+/* Lobby keeps its base illustration, with a single calm primary action. */
+body[data-ui-theme="tactical"] #command-lobby {background:linear-gradient(90deg,#0d1b2708 30%,#1021318c 65%,#102131ed),linear-gradient(0deg,#0e1c2cd9,transparent 55%),url('/art/command-base.png') 38% center/cover}
+body[data-ui-theme="tactical"] :is(.lobby-brand,.lobby-scene-title h2,.lobby-copy h1) {font-family:inherit;font-weight:600;letter-spacing:2px;color:#edf3f7;text-shadow:0 2px 12px #06132255}
+body[data-ui-theme="tactical"] .lobby-brand svg {stroke:var(--ui-accent)}
+body[data-ui-theme="tactical"] .lobby-kicker {color:#a5c0cf;letter-spacing:2px}
+body[data-ui-theme="tactical"] .lobby-primary {background:#234453;color:#eafaff;border:1px solid #79c5d1;border-radius:4px;box-shadow:none;clip-path:none}
+body[data-ui-theme="tactical"] .lobby-primary:hover {background:#2d5667}
+body[data-ui-theme="tactical"] :is(.lobby-online,.lobby-missions button,.commander-id button) {background:#172c3bd9;border:1px solid var(--command-edge);border-radius:4px;color:#e5edf2;clip-path:none;box-shadow:none}
+body[data-ui-theme="tactical"] .lobby-navigation {background:#102131d9;border-color:var(--command-edge)}
+body[data-ui-theme="tactical"] .lobby-navigation button[aria-current=page] {color:var(--ui-accent);background:#70d8e810;border-color:var(--ui-accent);box-shadow:inset 0 -2px var(--ui-accent)}
+/* Context panel is readable, narrow, and appears only with existing drawer state. */
+body[data-ui-theme="tactical"].rts-active.rts-side-controls .rts-layout :is(.inspector,.roster) {background:var(--command-glass);border:1px solid var(--command-edge);border-radius:5px;box-shadow:0 8px 22px #08131f35;backdrop-filter:none}
+body[data-ui-theme="tactical"] #rts-selection h1 {font-size:19px;font-weight:600;letter-spacing:0}
+body[data-ui-theme="tactical"] #rts-selection h1 span {font-size:10px;letter-spacing:.5px;color:var(--ui-muted)}
+body[data-ui-theme="tactical"] .rts-description {font-size:10px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body[data-ui-theme="tactical"] #rts-production .production-grid {gap:5px}
+body[data-ui-theme="tactical"] #rts-production .production-grid button {background:linear-gradient(145deg,#2a40525c,#13253542);border:1px solid #7e9aab45;border-radius:4px;padding:4px;gap:1px}
+body[data-ui-theme="tactical"] #rts-production .production-grid button:not(:disabled):hover {background:#365d6a65;border-color:var(--ui-accent)}
+body[data-ui-theme="tactical"] #rts-production .production-grid .unit-portrait {height:64px;max-width:104px;filter:drop-shadow(0 3px 2px #07141a80)}
+body[data-ui-theme="tactical"] #rts-production .production-grid button>span {font-weight:500;font-size:11px;letter-spacing:0}
+body[data-ui-theme="tactical"] #rts-production .production-grid button em {font-size:10px;color:#dce6ec}
+body[data-ui-theme="tactical"] #rts-production .production-grid button:disabled {opacity:.6}
+body[data-ui-theme="tactical"] #rts-production .factory-rally {font-size:11px;background:#243b4b70;color:var(--ui-text);border-radius:4px;min-height:30px;padding:5px 9px}
+body[data-ui-theme="tactical"] #rts-production #production-queue button {background:#20354666;border:1px solid var(--command-edge);border-radius:3px}
+body[data-ui-theme="tactical"] .production-progress {width:100%;height:3px;border:0;border-radius:0;accent-color:var(--ui-progress);margin:3px 0}
+body[data-ui-theme="tactical"] .production-progress::-webkit-progress-bar {background:#071724;border-radius:0}
+body[data-ui-theme="tactical"] .production-progress::-webkit-progress-value {background:var(--ui-progress);border-radius:0}
+body[data-ui-theme="tactical"] .production-progress::-moz-progress-bar {background:var(--ui-progress)}
+body[data-ui-theme="tactical"] #mobile-battle-bar button {border-radius:5px;background:#192d3ee0;border:1px solid #728c9d55;box-shadow:none;color:#dde8ef}
+body[data-ui-theme="tactical"] #mobile-battle-bar button[aria-pressed=true],body[data-ui-theme="tactical"] #mobile-battle-bar button[aria-expanded=true] {background:#234450ee;border-color:var(--ui-accent);color:var(--ui-accent)}
+body[data-ui-theme="tactical"] :is(#mobile-selection-count,.mobile-selection-readout) {color:#e6f0f5;background:#142938bb;border-radius:3px}
+body[data-ui-theme="tactical"] #base-hud {background:none;border:0;box-shadow:none;color:#eef5f8;text-shadow:0 1px 3px #071625}
+body[data-ui-theme="tactical"] #base-hud strong {font-variant-numeric:tabular-nums;color:#f1f6fa}
+body[data-ui-theme="tactical"] #base-map-panel {border-color:#759aae70;border-radius:3px;box-shadow:none}
+body[data-ui-theme="tactical"] #order-prompt {background:#183443d9;border-left-color:var(--ui-accent);color:#dff4f8}
+body[data-ui-theme="tactical"] :is(#rts-orders,#rts-selection,.battle-zoom) {background:none;box-shadow:none}
+@media(max-height:500px){
+ body[data-ui-theme="tactical"] #rts-production .production-grid .unit-portrait {height:52px}
+ body[data-ui-theme="tactical"] #rts-production .production-grid button>span {font-size:10px}
+ body[data-ui-theme="tactical"] #rts-selection h1 {font-size:16px}
+ body[data-ui-theme="tactical"] .lobby-copy h1 {font-size:clamp(25px,4vw,44px);line-height:1.2}
+}
+body.mobile-client.rts-side-controls[data-ui-theme="tactical"] #mobile-battle-bar button {border-radius:5px;background:#192d3ee0;border:1px solid #728c9d55;box-shadow:none;color:#dde8ef}
+body.mobile-client.rts-side-controls[data-ui-theme="tactical"] #mobile-battle-bar button:is([aria-pressed=true],[aria-expanded=true]) {background:#234450ee;border-color:var(--ui-accent);color:var(--ui-accent)}
+body.mobile-client.legion-shell[data-ui-theme="tactical"] .inspector button {border-radius:4px}
+body.mobile-client.legion-shell[data-ui-theme="tactical"] .inspector h1 {font-family:inherit;color:var(--ui-text)}
+body[data-ui-theme="tactical"] .rts-layout .section-label {color:var(--ui-muted)}

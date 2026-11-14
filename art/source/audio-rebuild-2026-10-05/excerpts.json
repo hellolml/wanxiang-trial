@@ -1,0 +1,50 @@
+{
+  "rifle": {
+    "file": "ppsh_P_22P.ogg",
+    "start": 1.1443333333333334,
+    "duration": 0.32,
+    "sourceSha256": "4ca04fed0cc4b8a0c3e1855a6b053ba8a3bd3ff9f98daf4b539ea36fde8452da"
+  },
+  "shotA": {
+    "file": "shot_01.ogg",
+    "start": 0.0,
+    "duration": 0.44,
+    "sourceSha256": "a846eefebbb08b6f6d31a7728318b8de349ea2971cea148d7afdb41d797fdcfc"
+  },
+  "shotB": {
+    "file": "shot_02.ogg",
+    "start": 0.024333333333333332,
+    "duration": 0.34,
+    "sourceSha256": "4b9b62ff7f430d9d257a07efc54be8192c2e01668fe5e2461f217b2f8fe33a77"
+  },
+  "shotC": {
+    "file": "shot_03.ogg",
+    "start": 0.008,
+    "duration": 0.25,
+    "sourceSha256": "f3cfbf0af36a717ff9c8f58640f181db7b73266e8263591014d453c4e77c6418"
+  },
+  "cannonA": {
+    "file": "cannon_01.ogg",
+    "start": 0.08595833333333333,
+    "duration": 1.12,
+    "sourceSha256": "e87ca0ee6b53da1f21cd9086cb75f456495871618fdfed63388bd2208a872596"
+  },
+  "cannonB": {
+    "file": "cannon_02.ogg",
+    "start": 0.004166666666666667,
+    "duration": 1.65,
+    "sourceSha256": "716392af61b29dabe637c2616091207f390d25357aae3d4c625df5dfea7e961d"
+  },
+  "cannonC": {
+    "file": "cannon_03.ogg",
+    "start": 0.03808333333333333,
+    "duration": 0.8,
+    "sourceSha256": "c3690a013befc16be1432e6fe62422db71c7b606980ddfe62429e864c5caf1d2"
+  },
+  "blast": {
+    "file": "fw_01.ogg",
+    "start": 0.048916666666666664,
+    "duration": 1.1,
+    "sourceSha256": "1c8a6053433cd682a65665780ead9dfadc14c9442337e6d54469100bcb743694"
+  }
+}

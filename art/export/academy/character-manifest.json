@@ -1,0 +1,115 @@
+{
+  "generator": "tools/blender/build_academy_character.py",
+  "blender_version": "5.2.1 LTS",
+  "design": "Original academy PAN, approved concept 01-stylized-heroes.png",
+  "assets": [
+    {
+      "id": "char_pan",
+      "source": "art/source/academy/char_pan.blend",
+      "export": "art/export/academy/char_pan.glb",
+      "game": "game/assets/models/academy/char_pan.glb",
+      "triangles": 124052,
+      "materials": 5,
+      "texture_strategy": "embedded sRGB palette PNG; no COLOR_0 dependency",
+      "dimensions_source_xyz": [
+        1.0266810655593872,
+        0.4604117274284363,
+        2.0532491207122803
+      ],
+      "bones": 40,
+      "source_forward": "+Y",
+      "godot_forward": "-Z",
+      "origin": "feet center",
+      "animations": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "run",
+          "seconds": 0.8,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "seconds": 0.6,
+          "loop": false
+        },
+        {
+          "name": "block_enter",
+          "seconds": 0.26666666666666666,
+          "loop": false
+        },
+        {
+          "name": "block_loop",
+          "seconds": 1.3333333333333333,
+          "loop": true
+        },
+        {
+          "name": "block_hit",
+          "seconds": 0.26666666666666666,
+          "loop": false
+        },
+        {
+          "name": "block_exit",
+          "seconds": 0.26666666666666666,
+          "loop": false
+        },
+        {
+          "name": "dash",
+          "seconds": 0.5,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "seconds": 0.4,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "seconds": 1.2,
+          "loop": false
+        }
+      ],
+      "exported_animation_names": [
+        "attack",
+        "block_enter",
+        "block_exit",
+        "block_hit",
+        "block_loop",
+        "dash",
+        "death",
+        "hurt",
+        "idle",
+        "run"
+      ]
+    },
+    {
+      "id": "shield_pan",
+      "source": "art/source/academy/shield_pan.blend",
+      "export": "art/export/academy/shield_pan.glb",
+      "game": "game/assets/models/academy/shield_pan.glb",
+      "triangles": 3316,
+      "materials": 3,
+      "texture_strategy": "embedded sRGB palette PNG; no COLOR_0 dependency",
+      "dimensions_source_xyz": [
+        0.4009041488170624,
+        0.23299618065357208,
+        1.2567083835601807
+      ],
+      "bones": 0,
+      "source_forward": "+Y",
+      "godot_forward": "-Z",
+      "origin": "grip",
+      "animations": [],
+      "exported_animation_names": []
+    }
+  ],
+  "notes": [
+    "Editable packed palette; no external asset dependency.",
+    "Knees and torso use blended weights; fingers have articulated phalange bones.",
+    "Loop flags are set in the game; no root-motion displacement.",
+    "Stylized procedural character; hand-authored retopology and facial expressions are future polish."
+  ]
+}

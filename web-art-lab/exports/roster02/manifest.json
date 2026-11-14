@@ -1,0 +1,314 @@
+[
+  {
+    "id": "scout",
+    "name": "逐风",
+    "type": "侦察突击车",
+    "file": "scout.glb",
+    "bytes": 952180,
+    "triangles": 12928,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.11000001072883603,
+        -1.515999989271164
+      ],
+      "max": [
+        1.5499999523162842,
+        2.553804397583008,
+        1.5849359035491943
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      2.443804386854172,
+      3.1009358928203583
+    ],
+    "note": "Static meshes and PBR materials; runtime animations and combat rules are in JavaScript."
+  },
+  {
+    "id": "tank",
+    "name": "苍雷",
+    "type": "装甲战车",
+    "file": "tank.glb",
+    "bytes": 8027236,
+    "triangles": 108428,
+    "bounds": {
+      "min": [
+        -1.7899999618530273,
+        0.07849999874830246,
+        -1.8879681441189333
+      ],
+      "max": [
+        1.7899999618530273,
+        3.00247407913208,
+        2.829999993443489
+      ]
+    },
+    "size": [
+      3.5799999237060547,
+      2.9239740803837773,
+      4.717968137562423
+    ],
+    "note": "Static meshes and PBR materials; runtime animations and combat rules are in JavaScript."
+  },
+  {
+    "id": "artillery",
+    "name": "破阵",
+    "type": "自行重炮",
+    "file": "artillery.glb",
+    "bytes": 2685932,
+    "triangles": 36808,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.14000000059604645,
+        -2.2648208141326904
+      ],
+      "max": [
+        1.5499999523162842,
+        2.5236987898189485,
+        2.8142445288446583
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      2.383698789222902,
+      5.079065342977349
+    ],
+    "note": "Static meshes and PBR materials; runtime animations and combat rules are in JavaScript."
+  },
+  {
+    "id": "antiair",
+    "name": "拦星",
+    "type": "防空导弹车",
+    "file": "antiair.glb",
+    "bytes": 1058704,
+    "triangles": 14356,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.11000001072883603,
+        -1.645499989271164
+      ],
+      "max": [
+        1.5499999523162842,
+        2.425000002384186,
+        1.778969407081604
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      2.31499999165535,
+      3.4244693963527677
+    ],
+    "note": "Static meshes and PBR materials; runtime animations and combat rules are in JavaScript."
+  },
+  {
+    "id": "flamer",
+    "name": "焚棘",
+    "type": "近卫喷焰车",
+    "file": "flamer.glb",
+    "bytes": 2741836,
+    "triangles": 37592,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.14000000059604645,
+        -1.6380000114440918
+      ],
+      "max": [
+        1.5499999523162842,
+        1.8799999952316284,
+        1.8023759126663208
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      1.739999994635582,
+      3.4403759241104126
+    ],
+    "note": "Static meshes and PBR materials; runtime animations and combat rules are in JavaScript."
+  },
+  {
+    "id": "engineer",
+    "name": "巡修",
+    "type": "战地工程车",
+    "file": "engineer.glb",
+    "bytes": 971864,
+    "triangles": 13152,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.11000001072883603,
+        -1.645499989271164
+      ],
+      "max": [
+        1.5499999523162842,
+        2.6399999976158144,
+        1.778969407081604
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      2.5299999868869785,
+      3.4244693963527677
+    ],
+    "note": "Static meshes and PBR materials; runtime animations and combat rules are in JavaScript."
+  },
+  {
+    "id": "miner",
+    "name": "拾晶",
+    "type": "晶矿采集车",
+    "file": "miner.glb",
+    "bytes": 1056924,
+    "triangles": 14356,
+    "bounds": {
+      "min": [
+        -1.5499999523162842,
+        0.11000001072883603,
+        -1.645499989271164
+      ],
+      "max": [
+        1.5499999523162842,
+        1.9900000095367432,
+        2.2600000035762786
+      ]
+    },
+    "size": [
+      3.0999999046325684,
+      1.8799999988079072,
+      3.9054999928474423
+    ],
+    "note": "Static meshes and PBR materials; runtime animations and combat rules are in JavaScript."
+  },
+  {
+    "id": "interceptor",
+    "name": "凌隼",
+    "type": "制空截击机",
+    "file": "interceptor.glb",
+    "bytes": 398464,
+    "triangles": 5344,
+    "bounds": {
+      "min": [
+        -2.1465394496917725,
+        1.3149999916553496,
+        -1.659999966621399
+      ],
+      "max": [
+        2.1465394496917725,
+        2.324004077911377,
+        1.659999966621399
+      ]
+    },
+    "size": [
+      4.293078899383545,
+      1.0090040862560272,
+      3.319999933242798
+    ],
+    "note": "Static meshes and PBR materials; runtime animations and combat rules are in JavaScript."
+  },
+  {
+    "id": "gunship",
+    "name": "云隼",
+    "type": "旋翼炮艇",
+    "file": "gunship.glb",
+    "bytes": 709352,
+    "triangles": 9580,
+    "bounds": {
+      "min": [
+        -2.1700000762939453,
+        1.0071989834308623,
+        -1.659999966621399
+      ],
+      "max": [
+        2.1700000762939453,
+        2.2654500246047973,
+        1.659999966621399
+      ]
+    },
+    "size": [
+      4.340000152587891,
+      1.258251041173935,
+      3.319999933242798
+    ],
+    "note": "Static meshes and PBR materials; runtime animations and combat rules are in JavaScript."
+  },
+  {
+    "id": "bomber",
+    "name": "垂云",
+    "type": "重型轰炸机",
+    "file": "bomber.glb",
+    "bytes": 325240,
+    "triangles": 4400,
+    "bounds": {
+      "min": [
+        -2.524521589279175,
+        1.3149999916553496,
+        -1.659999966621399
+      ],
+      "max": [
+        2.524521589279175,
+        2.324004077911377,
+        1.659999966621399
+      ]
+    },
+    "size": [
+      5.04904317855835,
+      1.0090040862560272,
+      3.319999933242798
+    ],
+    "note": "Static meshes and PBR materials; runtime animations and combat rules are in JavaScript."
+  },
+  {
+    "id": "tesla",
+    "name": "惊蛰",
+    "type": "四足雷击机甲",
+    "file": "tesla.glb",
+    "bytes": 946212,
+    "triangles": 12896,
+    "bounds": {
+      "min": [
+        -1.4318912108293347,
+        0.125,
+        -1.4318912108293347
+      ],
+      "max": [
+        1.4318912108293347,
+        2.8299999237060547,
+        1.4318912108293345
+      ]
+    },
+    "size": [
+      2.8637824216586694,
+      2.7049999237060547,
+      2.8637824216586694
+    ],
+    "note": "Static meshes and PBR materials; runtime animations and combat rules are in JavaScript."
+  },
+  {
+    "id": "bastion",
+    "name": "玄甲",
+    "type": "实验型行走堡垒",
+    "file": "bastion.glb",
+    "bytes": 1706524,
+    "triangles": 23100,
+    "bounds": {
+      "min": [
+        -1.8099999666213988,
+        0.125,
+        -1.6750059537312572
+      ],
+      "max": [
+        1.8099999666213988,
+        2.299999952316284,
+        2.0799999952316286
+      ]
+    },
+    "size": [
+      3.6199999332427977,
+      2.174999952316284,
+      3.7550059489628858
+    ],
+    "note": "Static meshes and PBR materials; runtime animations and combat rules are in JavaScript."
+  }
+]

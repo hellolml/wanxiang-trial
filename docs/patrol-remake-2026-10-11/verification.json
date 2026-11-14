@@ -1,0 +1,40 @@
+{
+  "unit": "patrol",
+  "artRevision": 65,
+  "levels": [
+    {
+      "level": 1,
+      "draws": 1,
+      "triangles": 8040,
+      "drawCalls": 1,
+      "beforeDrawCalls": 28,
+      "beforeTriangles": 8040,
+      "bones": 28
+    },
+    {
+      "level": 2,
+      "draws": 1,
+      "triangles": 9304,
+      "drawCalls": 1,
+      "beforeDrawCalls": 35,
+      "beforeTriangles": 9304,
+      "bones": 35
+    },
+    {
+      "level": 3,
+      "draws": 1,
+      "triangles": 10012,
+      "drawCalls": 1,
+      "beforeDrawCalls": 39,
+      "beforeTriangles": 10012,
+      "bones": 39
+    }
+  ],
+  "testsPassed": 13,
+  "runtime": "gallery Mk I / Mk III / fire / movement preview",
+  "consoleErrors": [],
+  "actualNavalCombatVerified": false,
+  "realPhoneVerified": false,
+  "apkIncludesThisChange": false,
+  "referenceFidelityComplete": false
+}

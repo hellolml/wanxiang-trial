@@ -1,0 +1,168 @@
+/* Jade command glass: shared by desktop and landscape mobile clients. */
+body.legion-shell {
+  --command-glass: linear-gradient(135deg, #31575ccc, #203f49bd);
+  --command-edge: #b3d4c14d;
+  --command-selected: linear-gradient(100deg, #91cdbd30, #91cdbd08);
+  background: linear-gradient(#28464b99, #183941bb), url('/art/command-base.png') center / cover fixed;
+}
+body.legion-shell:not(.rts-active) .header,
+body.legion-shell .layout:not(.rts-layout) > .roster,
+body.legion-shell .layout:not(.rts-layout) > .inspector {
+  background: var(--command-glass);
+  border-color: var(--command-edge);
+  box-shadow: none;
+}
+body.legion-shell .lobby-navigation,
+body.legion-shell footer {
+  background: #28485185;
+  border-color: var(--command-edge);
+}
+body.legion-shell #command-lobby {
+  background: linear-gradient(90deg, #16363b08 35%, #183b467d 68%, #183b46bf),
+    linear-gradient(0deg, #183844aa, transparent 42%), url('/art/command-base.png') 38% center / cover;
+}
+body.legion-shell :is(.unit-card, .arsenal-card, .categories button, .arsenal-filters button,
+  .segmented button, .mode-tabs button, .build-card, .quality-options button)[aria-pressed=true] {
+  background: var(--command-selected);
+  color: #f3e1b6;
+  border-color: #b1d8c875;
+  box-shadow: inset 2px 0 #d9c08b;
+}
+body.legion-shell :is(.unit-card, .arsenal-card, .categories button, .arsenal-filters button):hover {
+  background: #b5e4d415;
+}
+body.legion-shell :is(.segmented, .arsenal-filters button, .quality-options button,
+  .arsenal-production button, .refit-card, .tactical-card, .lab-readout, .research-lines article) {
+  background: #9fc9bc0c;
+  border-color: var(--command-edge);
+}
+body.legion-shell :is(.branch-filters select, .command-dialog input, .command-dialog select,
+  .deployment-body select, .opening-label select, #base-unit-select) {
+  background: #294b535e;
+  color: #e5eee7;
+  border-color: var(--command-edge);
+}
+/* Native option popups need an opaque readable surface of their own. */
+body.legion-shell option { background: #31535a; color: #f0f5ee; }
+body.legion-shell .command-dialog,
+body.mobile-client.legion-shell .command-dialog,
+body.legion-shell #deployment-dialog {
+  background: linear-gradient(130deg, #365d62ed, #244651e0);
+  border-color: #c4d7bd70;
+  box-shadow: 0 12px 40px #102f3a30;
+}
+body.legion-shell .command-dialog::backdrop,
+body.mobile-client.legion-shell .command-dialog::backdrop {
+  background: #234b512e;
+  backdrop-filter: blur(4px);
+}
+body.legion-shell .command-dialog > header,
+body.mobile-client.legion-shell .command-dialog > header {
+  background: #385e64eb;
+  border-color: var(--command-edge);
+}
+body.legion-shell .command-dialog :is(.room-code, .desktop-lan),
+body.legion-shell .training-menu > div { background: #31555be8; }
+body.legion-shell .command-dialog :is(p, label, small),
+body.legion-shell .settings-body :is(p, label, small),
+body.legion-shell .layout:not(.rts-layout) :is(.intro, .role-info b, .arsenal-requirement) {
+  color: #c8dad6;
+}
+/* Battle panels retain a translucent reading surface; small controls float. */
+body.rts-side-controls.rts-active .rts-layout :is(.roster, .inspector),
+body.rts-side-controls.rts-active[data-mobile-drawer=build] .rts-layout .roster,
+body.rts-side-controls.rts-active[data-mobile-drawer=command] .rts-layout .inspector {
+  background: var(--command-glass);
+  border-color: var(--command-edge);
+  box-shadow: 0 5px 20px #173b4526;
+}
+body.rts-side-controls.rts-active .rts-layout #rts-inspector { background: transparent; }
+body.rts-side-controls .mobile-selection-summary,
+body.rts-side-controls .mobile-selection-readout,
+body.rts-side-controls .battle-zoom {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  text-shadow: 0 1px 3px #183c45;
+}
+body.rts-side-controls .mobile-navigation-tools button,
+body.mobile-client.rts-side-controls .mobile-selection-summary > button {
+  background: #31565c85!important;
+  border-color: #b4d3bd40!important;
+}
+body.rts-side-controls .mobile-tactics[open],
+body.mobile-client.rts-side-controls .mobile-tactics[open],
+body.rts-side-controls.rts-active .rts-layout .battle-options-popover {
+  background: linear-gradient(135deg, #365d62ed, #244651d9);
+  border-color: var(--command-edge);
+  box-shadow: 0 6px 22px #163b4526;
+}
+body.rts-side-controls.rts-active .rts-layout #base-hud,
+body.rts-side-controls.rts-active .rts-layout #base-toolbar > button,
+body.rts-side-controls.rts-active .rts-layout #battle-options > summary {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #fff0d2;
+  text-shadow: 0 1px 3px #183127, 0 0 5px #183127;
+}
+body.rts-side-controls.rts-active .rts-layout #base-objective {
+  background: linear-gradient(90deg, #31575c9c, #31575c30);
+  border-color: var(--command-edge);
+}
+body.rts-side-controls.rts-active .rts-layout :is(.production-grid button, .upgrade-button, #production-queue button) {
+  background: #99c7b818;
+  border-color: var(--command-edge);
+}
+@media (prefers-reduced-transparency: reduce) {
+  body.legion-shell { --command-glass: #315159; }
+  body.legion-shell .command-dialog { background: #315159; }
+}
+body.rts-side-controls.rts-active .rts-layout #rts-selection,
+body.rts-side-controls.rts-active .rts-layout #rts-orders {
+  background: #9bc7b810;
+  border-color: var(--command-edge);
+}
+body.rts-side-controls.rts-active .rts-layout #rts-orders button {
+  background: #a9d1c212;
+  border-color: var(--command-edge);
+  box-shadow: none;
+}
+body.rts-side-controls.rts-active .rts-layout #rts-orders button[aria-pressed=true] {
+  background: var(--command-selected);
+  color: #fff0c6;
+  border-color: #d9c08b;
+}
+
+/* Keep the thin track; give fingers room above and below it. */
+body.rts-side-controls .battle-zoom input,
+body.mobile-client.rts-side-controls .battle-zoom input {
+  height: 44px;
+  min-height: 44px;
+  touch-action: none;
+}
+
+/* Actual model portraits keep production recognizable at phone scale. */
+#rts-production .production-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:none;overflow:visible}
+#rts-production .production-grid button {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;min-width:0;padding:5px;border-radius:8px;text-align:center;background:#456b6530}
+#rts-production .production-grid button>span {font-size:11px;width:100%}
+#rts-production .production-grid button em {margin:0;font-size:10px}
+#rts-production .production-grid button small {font-size:9px;line-height:1.4}
+#rts-production .unit-portrait {display:block;object-fit:contain;width:72px;height:56px;flex:none;color:#d1ddd0;font-size:10px}
+#rts-production #production-queue {display:flex;gap:5px;overflow-x:auto}
+#rts-production #production-queue button {flex:0 0 65px;display:flex;flex-direction:column;align-items:center;border-radius:6px;font-size:10px;padding:3px}
+#rts-production #production-queue .unit-portrait {width:56px;height:42px}
+#rts-production .factory-rally {padding:7px 12px;min-height:32px;border-radius:16px;background:#597e7040;border:1px solid #b9d5b64d;font-size:11px;color:#e5e8d6}
+#rts-selection>.unit-portrait {float:left;object-fit:contain;width:64px;height:50px;margin:0 7px 3px 0}
+#rts-selection .selection-health {clear:both}
+
+/* Large, tightly framed silhouettes: the weapon and chassis carry the identity. */
+#rts-production .production-grid button {position:relative;background:radial-gradient(ellipse at 50% 34%,#8ac6ae24,transparent 72%);border-color:#bad7c32b;border-radius:12px;padding:4px 4px 7px;gap:3px}
+#rts-production .production-grid .unit-portrait {width:100%;max-width:120px;height:80px;filter:drop-shadow(0 3px 2px #10272970)}
+#rts-production .production-grid button>span {font-weight:600;letter-spacing:1px}
+#rts-production .production-grid button em {color:#e7d2a0;font-style:normal}
+#rts-production .production-grid .produce-subtitle,
+#rts-production .production-grid .produce-time {display:none}
+#rts-production .production-grid .produce-reason:empty {display:none}
+#rts-production #production-queue .unit-portrait {width:60px;height:45px;filter:drop-shadow(0 2px 1px #10272960)}
+#rts-selection>.unit-portrait {width:80px;height:60px;filter:drop-shadow(0 3px 2px #10272960)}

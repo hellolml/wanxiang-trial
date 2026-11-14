@@ -1,0 +1,50 @@
+{
+  "gunship": {
+    "inspection": [
+      13752,
+      14400,
+      15324
+    ],
+    "tactical": [
+      {
+        "triangles": 7428,
+        "drawCalls": 1,
+        "muzzles": 2
+      },
+      {
+        "triangles": 8076,
+        "drawCalls": 1,
+        "muzzles": 2
+      },
+      {
+        "triangles": 8984,
+        "drawCalls": 1,
+        "muzzles": 2
+      }
+    ]
+  },
+  "beam_gunship": {
+    "inspection": [
+      15524,
+      16924,
+      17848
+    ],
+    "tactical": [
+      {
+        "triangles": 8440,
+        "drawCalls": 1,
+        "muzzles": 2
+      },
+      {
+        "triangles": 9296,
+        "drawCalls": 1,
+        "muzzles": 2
+      },
+      {
+        "triangles": 10204,
+        "drawCalls": 1,
+        "muzzles": 2
+      }
+    ]
+  }
+}

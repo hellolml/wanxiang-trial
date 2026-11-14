@@ -1,0 +1,15 @@
+{
+  "changes": [
+    "warm uneven loam and fallen leaf shading",
+    "forest habitat follows actual trees as well as predefined groves",
+    "shared ground and grass-covered rock shader"
+  ],
+  "testsPassed": 29,
+  "runtime": "jade-valley training / paused / fog off / woodland road",
+  "consoleErrors": [],
+  "geometryAdded": false,
+  "navigationChanged": false,
+  "buildPassed": true,
+  "referenceFidelityComplete": false,
+  "apkIncludesThisChange": false
+}

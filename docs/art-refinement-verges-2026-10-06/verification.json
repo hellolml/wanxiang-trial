@@ -1,0 +1,25 @@
+{
+  "goalAchieved": false,
+  "changes": [
+    "Grey-green ore with baked facet and heap shading on both collectors",
+    "Root-to-tip occlusion and spatial colour variation on grass, ferns and bushes"
+  ],
+  "verification": {
+    "modelTests": 14,
+    "sceneTests": 13,
+    "build": "passed",
+    "browserErrors": 0,
+    "views": [
+      "valley-base.png",
+      "miner-mk1.png",
+      "heavy-miner-mk3.png"
+    ]
+  },
+  "remaining": [
+    "Other units still need silhouette/material replacement",
+    "Terrain composition and prop richness remain below the reference",
+    "Physical Android rendering not verified"
+  ],
+  "packaged": true,
+  "androidPackage": "/Users/mingliaoli/code/wanxiang-trial/builds/android/WanxiangLegion-v0.53-android-universal.apk"
+}

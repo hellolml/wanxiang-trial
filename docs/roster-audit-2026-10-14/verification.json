@@ -1,0 +1,157 @@
+{
+  "revision": 106,
+  "date": "2026-10-15",
+  "complete": true,
+  "scope": {
+    "units": 50,
+    "marks": [
+      1,
+      2,
+      3
+    ],
+    "inspectionVariants": 150,
+    "tacticalVariants": 150
+  },
+  "requirements": [
+    {
+      "requirement": "Reference-aligned manufactured army-green shapes and materials",
+      "evidence": [
+        "inspection-manifest.json",
+        "tactical-manifest.json",
+        "roster-01.png through roster-17.png",
+        "tactical/roster-01.png through tactical/roster-17.png",
+        "roster106-final-tests.log"
+      ],
+      "result": "Army-green manufactured shapes, distinct steel/rubber/glass and sparse faction markings reviewed across 50 units and three marks."
+    },
+    {
+      "requirement": "Individual weapon/equipment silhouettes",
+      "evidence": [
+        "roster-01.png through roster-17.png",
+        "tactical/roster-01.png through tactical/roster-17.png"
+      ],
+      "result": "Vehicle hull families retain different barrels, missile racks, coils, cooling equipment, rotors, cranes, sonar gear and deck layouts."
+    },
+    {
+      "requirement": "Mk I–III rendered visual review",
+      "evidence": [
+        "sheets.json",
+        "tactical/sheets.json"
+      ],
+      "result": "All 150 inspection and 150 tactical model variants rendered and visually inspected; tall mech framing corrected on inspection pages 9 and 16."
+    },
+    {
+      "requirement": "Animation and ground/weapon attachment correctness",
+      "evidence": [
+        "../../web-art-lab/test/battle-model-packing.test.js",
+        "../../web-art-lab/test/military-airframe-detail.test.js",
+        "roster106-final-tests.log"
+      ],
+      "result": "All 50 units at three marks preserve sampled animated geometry transforms and muzzle references after batching; family-specific attachment, deployment and weapon tests pass."
+    },
+    {
+      "requirement": "Finite geometry and tactical packing validation",
+      "evidence": [
+        "../../web-art-lab/test/army-roster-finish.test.js",
+        "roster106-final-tests.log"
+      ],
+      "result": "All 50 units at three marks pass palette and tactical geometry budget checks; model suite 64 passed, 0 failed."
+    },
+    {
+      "requirement": "Desktop and Android-compatible shared model sources",
+      "evidence": [
+        "../../tools/build_android_legion.sh",
+        "../../web-art-lab/src/units/battle-view.js",
+        "airframe106-build.log"
+      ],
+      "result": "Game integration uses shared factories; Android packaging copies the same Vite dist. Shared web production build passed."
+    }
+  ],
+  "limitations": [
+    "Images are offline Blender renders of actual game geometry/materials, not game screenshots or concept artwork.",
+    "No new APK or desktop package produced in this revision; existing packages do not include these changes.",
+    "No Android physical-device performance validation in this revision; geometric budgets and shared-source build validation are not FPS measurements."
+  ],
+  "artifacts": {
+    "roster-09.png": "8139efd0470e8ef653dec03fc39b0dd696e52b7de25501fa121d0c03eb81a099",
+    "roster-08.png": "a111b1ec18734563313f5cc26d625af6b0ebe90d609d5a61ec001595ce0888a7",
+    "roster-17.png": "77f5128e3a1d8bdd6b20b34366d8783bcaf80d2322749bef8ea04463cd0fd51d",
+    "roster-03.png": "036b6646056febb68408c0cca58dc28f8791042e9832da2b968459409b890d19",
+    "roster-02.png": "72452a397d8686a7908c05383c71203e89c381faf1a4d14414490e4b3a5838e8",
+    "roster-16.png": "e65a3229643168cebe1f90530725554a3a3c48cb0e986818c061e84bd48cb7ca",
+    "roster-14.png": "35f852d59be01e2509338127771db748ead0068ff1c8e20547bf52288bbb4ad0",
+    "roster-15.png": "930b718caf7939498ac49a19ada761b56464e5efa48331db6419d0077444c766",
+    "roster-01.png": "e02bbb7b55de9d275a26dd3ff6795ceebd7edee9046f732b2a3364d26778025b",
+    "roster-05.png": "73d3b6ae7d4783c814557d41a3f3df700020a1db1b50476764ec32b28f0783c0",
+    "roster-11.png": "45a0c0e61f2e08728b62c240c2414356f097bfde48b2854e4456d8b9df111887",
+    "roster-10.png": "47d5d8ee97aae57dd060e6626fd1674340b39278215e07dcaf18e3c622eba0be",
+    "roster-04.png": "7353836db74040c2f6ba460b61e10ded7632350c094c3ab49af428531f28f10c",
+    "roster-12.png": "8a5b716e9c6030ccf956baf4f0a75849142cf42ef168ad0fbeac18e726e4f9b5",
+    "roster-06.png": "424b50b91edea7aa105510fe1c839767feca53daa03fa1ee7f5a8e291a574764",
+    "roster-07.png": "031e54e7675fcce2e401d401349c4dbacc2ac15117619bd09fcdd1ab40e6a53b",
+    "roster-13.png": "78b2102c85954e4ea3a59a66d815441db87d721127306a23784181064a3d3729",
+    "tactical/roster-09.png": "ac2aec9f04daf40126316447fe265a7bf65c352c2c7d844a27373a358c19ee5a",
+    "tactical/roster-08.png": "a87ede2fa0ba3268d740f11a74bef31b29e6424562d49528fc3913e0e6e9d22e",
+    "tactical/roster-17.png": "014ffa5cb28abba3c7aab6f065ddeb8b0790b67028dacdac396aa8608fad853e",
+    "tactical/roster-03.png": "e3fc7c6db4f8e5abdd32ebbc3331b969380114ac4072220281374034316b450a",
+    "tactical/roster-02.png": "cc4a3c4d9a3d9cdd77bce58fdb33f5c144aa32e074398aedd4c7099159f27c13",
+    "tactical/roster-16.png": "e4672b9c96586580edd5ee21363359df0474ed4fa1e80f62215bc85bdb53140f",
+    "tactical/roster-14.png": "d1c7ac398d2c564ed991ccb77f66c271fdffe2459242d9194237fff64f13c7b5",
+    "tactical/roster-15.png": "d97b73fc656b32ad109d2ae87fa2b5a1c3afcb270bd981e1ae0c1091f4314d04",
+    "tactical/roster-01.png": "7b7d886549fb1da071b0e5198877bea1fe901c8189bb158067e90c85661b7140",
+    "tactical/roster-05.png": "f7d5868ad3b06f808becdf97dfba4fb28501e4589a911f6b4b6359fa3444971b",
+    "tactical/roster-11.png": "7438d71fb5660fb0dc0f160ffedabf3cf26a50cf01bc473cac2a0c85a1e10703",
+    "tactical/roster-10.png": "477a6922689c16d36dabe984ac7a9277229004e3e16e9e3440726665c7d9042f",
+    "tactical/roster-04.png": "318a33fb09977c0222e7e95104eaa1e1cb403f63b652ed16b4ccff6697eb28b0",
+    "tactical/roster-12.png": "b35389e1cca7278e130fcb97369e46e8c3a57784b10f3d3b3cdf9e2fea7e57e7",
+    "tactical/roster-06.png": "8c2c5e083a5a5818c084d3a6b5d5a5aed63e268fb7736ab4231fe3b0cd15327b",
+    "tactical/roster-07.png": "0b41bfcfdb7701408230a67eaaab55c44d45aea48610cd8c039c5ab3571d5411",
+    "tactical/roster-13.png": "49058f1a3b24e8e6cddedcb920649e4aa4162a22a804791793e9191d47d1a6b5"
+  },
+  "sourceHashes": {
+    "web-art-lab/src/art/military-tesla.js": "e48dfacda5ca67b4d5f29b8fafb03d936ddef4711fe48b25c1cdadfe63d2d513",
+    "web-art-lab/src/art/military-six-wheel.js": "1d19ef5559794c062a814be24becbfd870a1eed7b5975d0d637fca0c6d00a45a",
+    "web-art-lab/src/art/military-artillery.js": "161a10342be10fdafe276fabe6de715ab49a9699f8f68a93a1e5139eb549a0a8",
+    "web-art-lab/src/art/military-tank-palette.js": "02a9b7c617649a315856d0ee71ee6ad00d43530218384e63cd9af87c39080c6d",
+    "web-art-lab/src/art/military-battleship.js": "e1a92ac51017630a3713d89e373581ec63e07ea99a95586be1780cdf3e98c0de",
+    "web-art-lab/src/art/military-destroyer.js": "62b2389291e6f3e993dd71d34558737c90d5d4734b68779a1ee4e76c952f9aa9",
+    "web-art-lab/src/art/military-tank.js": "7eb845d34395a1953cb75dbac09483b2369800ae8afd930644782b5e51c0d4f3",
+    "web-art-lab/src/art/military-transport.js": "059d656addfdc3cd2cdbc976c923ac822374d00a7b7ec0a4bfcc892fef14ee5b",
+    "web-art-lab/src/art/military-heavy-tank.js": "12f048cea7528f58907f934ca128c56288c908064c2da038d146d4ae43860c2d",
+    "web-art-lab/src/art/military-air-defence.js": "2b2267c0c90253baeed68e88e6c866d6570bd92f5db2fd45ad11a34bb5f70da1",
+    "web-art-lab/src/art/military-heavy-aircraft.js": "a7090a7d9c7dd2bdbc42ee2ca00bd490919615052fbdb9f751ab5b4bb13c7be4",
+    "web-art-lab/src/art/military-miner.js": "d7350877abef3796cf6f92fd538cae086f5db3d9420cb8b4c7a198109d619e69",
+    "web-art-lab/src/art/military-landing-craft.js": "1d52077658eb906389743c65362295deb980b3536e9daab982aa18afba77f98a",
+    "web-art-lab/src/art/military-frigate.js": "25322687202e56216f1397bf49cfda09f613c8c6620b066ab265f529629598bc",
+    "web-art-lab/src/art/military-helicopter.js": "ea5ac804f36e1dd9e50b6adbbbd2fec9fc390b0b314f331d46ea7a75019422e6",
+    "web-art-lab/src/art/military-mech-specialists.js": "73841acdb7e73cdc7ba3799bef1ba05b7433d5de52cac9c30af2dc96ae3e1d4c",
+    "web-art-lab/src/art/military-helicopter-data.js": "af6160126a83b21b4d182cc91445443f86a7a3d25321fcbd8a38a8c8f8ab85b3",
+    "web-art-lab/src/art/military-energy-tank.js": "d0b5fc2175df551df8699288942583dc06235314f883ff88ba5c1eb910438a62",
+    "web-art-lab/src/art/military-mech-weapons.js": "0d826f742f84317473fca0ec0192d587c4e1296042fa239c818c8744c86b392c",
+    "web-art-lab/src/art/military-special-vehicles.js": "4220a7d63c5cad210c75adac7abef99c6cbb8b1c7bf883d4fa810b0574f7e9af",
+    "web-art-lab/src/art/military-flamer.js": "e3c0341ce686d9569f37b5b31d117954563365006e72c114ceb97dc66c72c2a9",
+    "web-art-lab/src/art/military-repair-ship.js": "c8c0d37dd29d26d0e92bc18bd2b03f3505d28f020ef232c276bf62a1c7f17f82",
+    "web-art-lab/src/art/military-carrier.js": "480989ed7008d0d81165151b30502816dfa2cc7927e5eac4602aaecf7fc0abe6",
+    "web-art-lab/src/art/military-utility.js": "542af68348d84a734a19c12c0f8742c25f63de4cc7813b1f3dc3513ab54b2a52",
+    "web-art-lab/src/art/military-rocket.js": "73d28669ca3c778c41dd1ad0b350d67bc7cc655085e3f8eef86d827af95b8c8d",
+    "web-art-lab/src/art/military-tank-identification-data.js": "37975888038f5dac23bca83e0370db5dc5bc367d15031960816f70a000bae383",
+    "web-art-lab/src/art/military-utility-palette.js": "cc9a9488c4d8b9453b5f9e902d8041e435923cd74edea020a64a2c9246895f5a",
+    "web-art-lab/src/art/military-fortress.js": "806cd17629733686ab95e682485596ea0a1d1147a654da7e1193bd86870ad91f",
+    "web-art-lab/src/art/military-hover.js": "6772deeac6476226086f7db4d09b0212cafde52aa0b27c6dcd70812fab00a3be",
+    "web-art-lab/src/art/military-submarine.js": "f19e7b260c51725dfa0f5048c2d5b8122cc253f035e501aa6927d80c3abe05e5",
+    "web-art-lab/src/art/military-utility-data.js": "6af35765b95568838cb66496961226e8809200eb2c2fa491cbec334e04b9eccc",
+    "web-art-lab/src/art/military-interceptor.js": "8e7f9fc9eb2b5f9493e8935c2ee31056a44b06ded6742a0422d512bcf8108106",
+    "web-art-lab/src/art/military-naval-specialists.js": "dc9142b2262be3c055f6869b29623bc1e230e089ae3d629fb29d33124b15c590",
+    "web-art-lab/src/art/military-airframe-detail.js": "09d73c130e6b00b48f63c17ad260c26c0e178dca582c959c60351df7c476d0df",
+    "web-art-lab/src/art/military-utility-detail.js": "cf81aa6aee397cfd3cfd4dac62eab4369f4bc01722672b03cfbc1e7f99bb8943",
+    "web-art-lab/src/art/military-vtol.js": "004d576dea6b0f18d0a934e89c1050a22bb39d5ba637e197b964699a39f8bacd",
+    "web-art-lab/src/art/military-tank-data.js": "d6a476b9a7a351ad08ae402c12bd7a1ebce1f25d3ce36f4a816ccf197647a5f4",
+    "web-art-lab/src/art/military-signals.js": "d78bb9f50a88d9e6c2c15e4774dcc03febeb1468e6b65b4efee52f6cf43cfaf6",
+    "web-art-lab/src/art/military-mech-frame.js": "59c2bfd1e28b8bd07f4ee920cbe64f46190855ff1745298f44c3f047d067c91f",
+    "web-art-lab/src/art/military-missile-ship.js": "74b67785c2592b842904ca1a3c63c1426bbe45796ed822dd0234b1a745496047",
+    "web-art-lab/src/art/military-air-logistics.js": "4a2a02b474a2f0c4f77a24081f644f2afdb6d29d5c63fbcb1aaad95d5e6f7d79",
+    "web-art-lab/src/art/military-patrol.js": "9f40e6ef890d959d231bc33c07a166210aefeedcad8ae98f39c816bbcb04e79e",
+    "web-art-lab/src/units/models.js": "87b4391ca53c976c7e48abbc61b3c08ad8c450cc42cae923c49a0d279960b9c8",
+    "web-art-lab/src/units/upgrade-models.js": "706d27e0c90c785137260ba3c7966faef4c4ed352128dbd6f6e71d9b36fdba20"
+  }
+}

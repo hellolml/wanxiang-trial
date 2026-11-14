@@ -1,0 +1,34 @@
+{
+  "revision": 105,
+  "scope": [
+    "sonar_boat",
+    "amphibious_builder"
+  ],
+  "tests": {
+    "passed": 19,
+    "failed": 0,
+    "log": "work/naval105-tests.log"
+  },
+  "fullRosterPacking": {
+    "units": 50,
+    "level": 3,
+    "testsPassed": 4,
+    "log": "work/roster105-packing.log"
+  },
+  "build": "passed",
+  "browserErrors": [],
+  "visualReview": "Engineering boat Mk I–III and sonar boat Mk I close-ups; all roster levels overview. Close-up and battle-scale full roster audit remains pending.",
+  "inspectionTriangles": {
+    "sonar_boat": [
+      10748,
+      11012,
+      11312
+    ],
+    "amphibious_builder": [
+      6336,
+      7512,
+      7848
+    ]
+  },
+  "complete": false
+}

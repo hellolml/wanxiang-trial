@@ -1,0 +1,22 @@
+{
+  "id": "env_pavilion",
+  "source": "art/source/courtyard-v018/env_pavilion.blend",
+  "export": "art/export/courtyard-v018/env_pavilion.glb",
+  "game": "game/assets/models/courtyard-v018/env_pavilion.glb",
+  "triangles": 88784,
+  "materials": 6,
+  "texture_strategy": "unique UV; procedural color/contact AO and tangent-space normal baked in Blender",
+  "dimensions_source_xyz": [
+    7.719082832336426,
+    5.1660003662109375,
+    4.997596740722656
+  ],
+  "bones": 0,
+  "source_forward": "+Y",
+  "godot_forward": "-Z",
+  "origin": "ground base; Blender +Z up",
+  "animations": [],
+  "exported_animation_names": [],
+  "revision": "courtyard-v018",
+  "atlas_size": 2048
+}

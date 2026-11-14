@@ -1,0 +1,29 @@
+{
+  "title": "钢铁战线",
+  "bpm": 128,
+  "bars": 48,
+  "duration": 90.0,
+  "sampleRate": 32000,
+  "channels": 2,
+  "peak": 0.84,
+  "rms": 0.16428448188253633,
+  "sections": [
+    {
+      "name": "部署",
+      "start": 0
+    },
+    {
+      "name": "推进",
+      "start": 15.0
+    },
+    {
+      "name": "压迫",
+      "start": 45.0
+    },
+    {
+      "name": "强攻",
+      "start": 60.0
+    }
+  ],
+  "copyright": "Original composition and offline synthesis; no third-party music, riffs, samples or game recordings."
+}

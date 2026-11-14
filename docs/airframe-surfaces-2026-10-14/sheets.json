@@ -1,0 +1,31 @@
+{
+  "kind": "offline actual-game-model render",
+  "pages": [
+    {
+      "file": "roster-01.png",
+      "units": [
+        "interceptor",
+        "bomber",
+        "heavy_interceptor"
+      ],
+      "marks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "file": "roster-02.png",
+      "units": [
+        "emp_bomber",
+        "recon_drone",
+        "air_transport"
+      ],
+      "marks": [
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

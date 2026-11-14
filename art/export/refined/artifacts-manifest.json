@@ -1,0 +1,102 @@
+[
+  {
+    "id": "artifact_charge_pin",
+    "source": "art/source/refined/artifact_charge_pin.blend",
+    "export": "art/export/refined/artifact_charge_pin.glb",
+    "game": "game/assets/models/refined/artifact_charge_pin.glb",
+    "triangles": 10876,
+    "materials": 2,
+    "texture_strategy": "unique UV with embedded sRGB painted palette × baked contact occlusion; PBR metallic/roughness materials; no COLOR_0 dependency",
+    "dimensions_source_xyz": [
+      0.3100000023841858,
+      0.3100000023841858,
+      0.8330000042915344
+    ],
+    "bones": 0,
+    "source_forward": "+Y",
+    "godot_forward": "-Z",
+    "origin": "grip",
+    "animations": [],
+    "exported_animation_names": []
+  },
+  {
+    "id": "artifact_echo_coil",
+    "source": "art/source/refined/artifact_echo_coil.blend",
+    "export": "art/export/refined/artifact_echo_coil.glb",
+    "game": "game/assets/models/refined/artifact_echo_coil.glb",
+    "triangles": 21088,
+    "materials": 2,
+    "texture_strategy": "unique UV with embedded sRGB painted palette × baked contact occlusion; PBR metallic/roughness materials; no COLOR_0 dependency",
+    "dimensions_source_xyz": [
+      0.45686236023902893,
+      0.45897775888442993,
+      0.7022222280502319
+    ],
+    "bones": 0,
+    "source_forward": "+Y",
+    "godot_forward": "-Z",
+    "origin": "grip",
+    "animations": [],
+    "exported_animation_names": []
+  },
+  {
+    "id": "artifact_conduction_ring",
+    "source": "art/source/refined/artifact_conduction_ring.blend",
+    "export": "art/export/refined/artifact_conduction_ring.glb",
+    "game": "game/assets/models/refined/artifact_conduction_ring.glb",
+    "triangles": 4832,
+    "materials": 2,
+    "texture_strategy": "unique UV with embedded sRGB painted palette × baked contact occlusion; PBR metallic/roughness materials; no COLOR_0 dependency",
+    "dimensions_source_xyz": [
+      0.6299999952316284,
+      0.6299999952316284,
+      0.2019999921321869
+    ],
+    "bones": 0,
+    "source_forward": "+Y",
+    "godot_forward": "-Z",
+    "origin": "grip",
+    "animations": [],
+    "exported_animation_names": []
+  },
+  {
+    "id": "artifact_storm_sprite",
+    "source": "art/source/refined/artifact_storm_sprite.blend",
+    "export": "art/export/refined/artifact_storm_sprite.glb",
+    "game": "game/assets/models/refined/artifact_storm_sprite.glb",
+    "triangles": 336,
+    "materials": 2,
+    "texture_strategy": "unique UV with embedded sRGB painted palette × baked contact occlusion; PBR metallic/roughness materials; no COLOR_0 dependency",
+    "dimensions_source_xyz": [
+      0.5920000076293945,
+      0.5850333571434021,
+      0.6499999761581421
+    ],
+    "bones": 0,
+    "source_forward": "+Y",
+    "godot_forward": "-Z",
+    "origin": "grip",
+    "animations": [],
+    "exported_animation_names": []
+  },
+  {
+    "id": "artifact_orbit_blades",
+    "source": "art/source/refined/artifact_orbit_blades.blend",
+    "export": "art/export/refined/artifact_orbit_blades.glb",
+    "game": "game/assets/models/refined/artifact_orbit_blades.glb",
+    "triangles": 4280,
+    "materials": 3,
+    "texture_strategy": "unique UV with embedded sRGB painted palette × baked contact occlusion; PBR metallic/roughness materials; no COLOR_0 dependency",
+    "dimensions_source_xyz": [
+      0.8216870427131653,
+      0.8419506549835205,
+      0.11999998986721039
+    ],
+    "bones": 0,
+    "source_forward": "+Y",
+    "godot_forward": "-Z",
+    "origin": "grip",
+    "animations": [],
+    "exported_animation_names": []
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "kind": "miner",
+  "triangles": 33544,
+  "surfaces": 4,
+  "meshes": 3,
+  "bytes": 3014012,
+  "animations": [],
+  "source": "art/source/legion-v025/miner.blend",
+  "forward": "Blender +Y / Godot -Z; runtime rotates model by PI",
+  "textures": "Infantry: 2048 color/normal/ORM atlas; vehicles: 1024 color/normal/ORM atlas; baked from original materials, two physical surfaces plus separate animated assemblies"
+}

@@ -1,0 +1,11 @@
+{
+  "version": "RTS06",
+  "total": 213,
+  "units": 150,
+  "buildings": 63,
+  "glbBytes": 254832368,
+  "triangles": 3473176,
+  "maxTriangles": 51420,
+  "maxBuildingHeight": 4.674999985694885,
+  "manifest": "manifest.json"
+}

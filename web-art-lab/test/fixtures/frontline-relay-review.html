@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>前线中继站 · 实际模型验收</title>
+<style>body{margin:0;background:#354535;color:#ebeddf;font:14px system-ui}header{position:fixed;top:0;left:0;right:0;padding:15px 22px;background:#14291fe8;z-index:2;display:flex;gap:16px;align-items:center}button,select{font:inherit;color:inherit;background:#345045;border:1px solid #759383;padding:7px 12px;border-radius:4px}canvas{display:block}#result{font-size:12px;color:#c7d5bc}footer{position:fixed;bottom:16px;left:22px;font-size:12px;color:#e1e5cf}</style>
+<header><strong>前线中继站 · 实际模型验收</strong><select id="state" aria-label="据点状态"><option value="neutral">中立</option><option value="ally">己方控制</option><option value="enemy">敌方控制</option><option value="capture">占领 50%</option><option value="contested">争夺中</option><option value="unknown">未侦察</option></select><select id="angle" aria-label="观察角度"><option value="front">正面近景</option><option value="rear">背面近景</option><option value="battle">战场距离</option></select><button id="play">暂停天线</button><span id="result">正在加载</span></header>
+<footer>实际游戏工厂与据点显示代码 · 青玉河谷原地形 · 专项运行画面，非实战对局</footer>
+<script type="module">
+import * as T from 'three';
+import {BaseBattle} from '/src/rts/base-battle.js';
+import {makeFrontier} from '/src/rts/terrain.js';
+import {FrontlineSiteView} from '/src/rts/frontline-site-view.js';
+const scene=new T.Scene();scene.background=new T.Color('#53644c');
+const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;document.body.append(renderer.domElement);
+const sim=new BaseBattle({ai:false});sim.frontlineSites=sim.frontlineSites.slice(0,1);const site=sim.frontlineSites[0];
+const terrain=makeFrontier(sim.world);scene.add(terrain);const view=new FrontlineSiteView(scene);view.update(sim,0);const height=view.entries.get(site.id).root.position.y;
+let triangles=0,draws=0;view.entries.get(site.id).root.traverse(part=>{if(part.isMesh&&!['CaptureBoundary','CaptureProgress'].includes(part.name)){draws++;triangles+=(part.geometry.index?.count??part.geometry.attributes.position.count)/3;}});
+const light=new T.DirectionalLight('#fff0d5',3);light.position.set(site.x-9,height+16,site.z+8);light.target.position.set(site.x,height,site.z);light.castShadow=true;light.shadow.mapSize.set(2048,2048);light.shadow.camera.left=-11;light.shadow.camera.right=11;light.shadow.camera.top=11;light.shadow.camera.bottom=-11;light.shadow.camera.near=.1;light.shadow.camera.far=40;light.shadow.bias=-.0002;scene.add(light,light.target,new T.HemisphereLight('#d3e6e0','#536242',1.8));
+const camera=new T.PerspectiveCamera(42,innerWidth/innerHeight,.1,1000),status=document.querySelector('#result');let playing=true,last=performance.now(),failed=false;
+renderer.debug.onShaderError=()=>{failed=true;status.textContent='着色器失败';document.body.dataset.result='failed';};
+document.querySelector('#play').onclick=()=>{playing=!playing;document.querySelector('#play').textContent=playing?'暂停天线':'继续天线';};
+document.querySelector('#state').onchange=()=>{const state=document.querySelector('#state').value;site.owner=state==='ally'?0:['enemy','contested','unknown'].includes(state)?1:null;site.known=state!=='unknown';site.contested=state==='contested';site.progress=['capture','contested','unknown'].includes(state)?6:0;site.claimant=site.progress?0:null;};
+function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}window.addEventListener('resize',resize);
+function draw(now){const delta=Math.min(.05,(now-last)/1000);last=now;if(playing)sim.time+=delta;view.update(sim,0);const angle=document.querySelector('#angle').value;
+ if(angle==='rear')camera.position.set(site.x+9,height+6.2,site.z-10);else if(angle==='battle')camera.position.set(site.x-20,height+25,site.z+23);else camera.position.set(site.x-8.5,height+6,site.z+11);
+ camera.lookAt(site.x,height+(angle==='battle'?0:2.0),site.z);renderer.render(scene,camera);
+ if(!failed){status.textContent='渲染通过 · 设备 '+triangles.toLocaleString()+' 面 / '+draws+' 次绘制 · 状态：'+document.querySelector('#state').selectedOptions[0].textContent;document.body.dataset.result='passed';}requestAnimationFrame(draw);
+}requestAnimationFrame(draw);
+</script></html>

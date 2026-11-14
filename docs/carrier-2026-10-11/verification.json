@@ -1,0 +1,34 @@
+{
+  "artRevision": 82,
+  "unit": "carrier",
+  "scope": "军绿色航空舰体、连续飞行甲板、偏置舰岛、真实升降开口、3/4/5整备工位及三级独立防御平台",
+  "tests": {
+    "passed": 49,
+    "failed": 0,
+    "log": "work/carrier82-regression.log"
+  },
+  "buildLog": "work/carrier82-build.log",
+  "modelTriangles": [
+    12089,
+    12417,
+    13613
+  ],
+  "battleDraws": [
+    1,
+    1,
+    1
+  ],
+  "hangarCapacity": [
+    3,
+    4,
+    5
+  ],
+  "runtimeInspection": {
+    "mk3": "mk3.png",
+    "elevatorPreview": "aviation-service.png",
+    "consoleErrors": []
+  },
+  "includedInAndroidV062": false,
+  "referenceFidelityComplete": false,
+  "remaining": "地图整体美术及其余旧兵种尚未全部达到参考标准"
+}

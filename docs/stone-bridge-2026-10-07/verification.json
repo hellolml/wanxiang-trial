@@ -1,0 +1,18 @@
+{
+  "scope": "north bridge coping stones and scuppers, deck weathered flagstone shading",
+  "bridgeTriangles": 15448,
+  "tests": {
+    "passed": 12,
+    "log": "work/bridge53-tests.log",
+    "includes": "arch opening, solid bank supports, road clearances, legacy crossing widths, 2-32 seat scene budget and paid tank cross-map movement"
+  },
+  "buildLog": "work/bridge53-build.log",
+  "runtime": {
+    "map": "jade-valley",
+    "players": 2,
+    "fog": false,
+    "consoleErrors": []
+  },
+  "fullReferenceQualityAchieved": false,
+  "androidPackage": "v0.56 predates this revision"
+}

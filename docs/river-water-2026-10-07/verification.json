@@ -1,0 +1,32 @@
+{
+  "scope": "blue channel and turquoise shallow palette, restrained flowing highlights, actual floating leaf meshes",
+  "leafCounts": [
+    {
+      "players": 2,
+      "leaves": 100
+    },
+    {
+      "players": 8,
+      "leaves": 100
+    },
+    {
+      "players": 32,
+      "leaves": 100
+    }
+  ],
+  "tests": {
+    "passed": 11,
+    "log": "work/water54-tests.log",
+    "includes": "water clock validity, full leaf footprint navigation and height, river topology, bridge opening, 2-32 scene geometry budget"
+  },
+  "buildLog": "work/water54-build.log",
+  "runtime": {
+    "map": "jade-valley",
+    "players": 2,
+    "fog": false,
+    "consoleErrors": []
+  },
+  "fullReferenceQualityAchieved": false,
+  "remaining": "large terrain composition, exposed bank walls, broader roster consistency",
+  "androidPackage": "v0.56 predates these revisions"
+}

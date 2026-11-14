@@ -1,0 +1,22 @@
+[
+  {
+    "id": "artifact_orbit_blades",
+    "source": "art/source/masterwork/artifact_orbit_blades.blend",
+    "export": "art/export/masterwork/artifact_orbit_blades.glb",
+    "game": "game/assets/models/masterwork/artifact_orbit_blades.glb",
+    "triangles": 29328,
+    "materials": 2,
+    "texture_strategy": "unique UV with embedded painted palette and baked contact shading",
+    "dimensions_source_xyz": [
+      0.8881986141204834,
+      0.8752927780151367,
+      0.1345335841178894
+    ],
+    "bones": 0,
+    "source_forward": "+Y",
+    "godot_forward": "-Z",
+    "origin": "grip",
+    "animations": [],
+    "exported_animation_names": []
+  }
+]

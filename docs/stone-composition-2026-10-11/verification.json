@@ -1,0 +1,17 @@
+{
+  "revision": 87,
+  "changes": [
+    "将已有岩块重组为主石与低矮碎岩的组合",
+    "依照完整岩块轮廓检查道路、资源、建筑与可通行地面的净空",
+    "保留旧存档构图"
+  ],
+  "testsPassed": 16,
+  "testsFailed": 0,
+  "testLog": "work/stone-composition87-tests.log",
+  "buildLog": "work/stone-composition87-build.log",
+  "runtimeConsoleErrors": [],
+  "screenshot": "woodland.png",
+  "referenceFidelityComplete": false,
+  "includedInAndroidV063": false,
+  "remainingVisualGap": "部分林地仍呈现矩形地表边界，石群与植被的整体层次仍不及参考图"
+}

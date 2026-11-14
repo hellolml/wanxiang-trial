@@ -1,0 +1,33 @@
+{
+  "features": [
+    "selected-unit recycle with health-weighted 50% base-cost refund after 5 seconds",
+    "move/stop and incoming damage cancel recycling",
+    "explicit repair order with automatic approach",
+    "mobile contextual tap on wounded ally",
+    "repair orders and recycle jobs survive save/load",
+    "portable Android/desktop multiplayer command processing"
+  ],
+  "validation": {
+    "full_suite": {
+      "passed": 669,
+      "failed": 0,
+      "log": "work/recycle-repair-final-tests.log"
+    },
+    "focused_suite": {
+      "passed": 102,
+      "failed": 0,
+      "log": "work/recycle-repair-focused.log"
+    },
+    "production_build": "passed",
+    "browser_checks": [
+      "repair vehicle produced from T1 factory",
+      "repair targeting accepted",
+      "unit recycling button and active job shown"
+    ],
+    "physical_android_test": false,
+    "apk_rebuilt": false
+  },
+  "screenshots": [
+    "repair-unit-desktop.png"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-05",
+  "feature": "multiplayer-human-ai-teams",
+  "maximumCombinedSeats": 32,
+  "difficultyScope": "all-ai-in-room",
+  "difficulties": ["easy", "normal", "hard"],
+  "teamModes": ["ffa", "teams", "custom"],
+  "configurationLockedAfterStart": true,
+  "regression": {"total": 652, "passed": 652, "failed": 0, "log": "work/room-ai-final-regression.log"},
+  "frontendBuild": {"passed": true, "log": "work/room-ai-final-build.log"},
+  "browserChecks": [
+    "create-one-human-two-ai-room",
+    "assign-human-and-ai-to-same-alliance",
+    "change-room-ai-difficulty",
+    "remove-last-ai",
+    "block-start-with-only-one-alliance",
+    "add-ai-preserving-existing-alliance",
+    "start-mixed-battle",
+    "confirm-room-configuration-locked-after-start",
+    "leave-test-room"
+  ],
+  "screenshots": ["room-setup.png", "mixed-battle.png"],
+  "androidPackageBuiltThisChange": false,
+  "androidHosting": "join-existing-desktop-or-standalone-server"
+}

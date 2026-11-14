@@ -1,0 +1,42 @@
+{
+  "revision": 68,
+  "asset": "art/source/tactical-b/factory.blend",
+  "testsPassed": 13,
+  "build": "pass",
+  "runtime": "factory T1/T3 gallery; console errors empty",
+  "costs": [
+    {
+      "level": 1,
+      "draws": 1,
+      "triangles": 34020,
+      "drawCalls": 1,
+      "beforeDrawCalls": 13,
+      "beforeTriangles": 34020,
+      "bones": 13
+    },
+    {
+      "level": 2,
+      "draws": 1,
+      "triangles": 38648,
+      "drawCalls": 1,
+      "beforeDrawCalls": 22,
+      "beforeTriangles": 38648,
+      "bones": 22
+    },
+    {
+      "level": 3,
+      "draws": 1,
+      "triangles": 41940,
+      "drawCalls": 1,
+      "beforeDrawCalls": 31,
+      "beforeTriangles": 41940,
+      "bones": 31
+    }
+  ],
+  "lodTriangles": 9896,
+  "limitations": [
+    "not on real phone",
+    "not yet included in v0.59 APK",
+    "full reference fidelity not achieved"
+  ]
+}

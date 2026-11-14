@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-07",
+  "scope": "jade valley wet silt, cobble shading, clustered low shore stones and irregular worn road edges",
+  "tests": {
+    "passed": 19,
+    "log": "work/valley-surface-tests.log",
+    "coverage": "2–32 seat placement safety, bridge approach clearance, navigation and saved roads, cliff seams, full terrain below 1.8M triangles and 50 draws"
+  },
+  "runtime": {
+    "map": "jade-valley",
+    "mode": "no-fog training",
+    "consoleErrors": [],
+    "screenshot": "riverbank.png"
+  },
+  "build": "passed",
+  "completion": "partial progress; landscape and unit quality still below B reference; Android v0.55 not rebuilt"
+}

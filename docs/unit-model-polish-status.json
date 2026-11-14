@@ -1,0 +1,1174 @@
+{
+  "objective": "Polish every combat and support unit model across all three marks; retain army-green palette, distinctive equipment, animation, muzzle anchors and bounded tactical cost.",
+  "complete": true,
+  "followupPass": {
+    "started": "2026-10-15",
+    "baselineRevision": 106,
+    "scope": "All 50 units reviewed after revision 106; current per-unit entries name final evidence.",
+    "change": "Tracked rear service equipment; wheeled suspension and centred pivots; levelled mech ankles and clear refit mountings; upright aircraft fins and recessed open jet exhausts",
+    "evidence": "../work/unit-model-review110/",
+    "completedUnits": [
+      "builder",
+      "scout",
+      "tank",
+      "artillery",
+      "antiair",
+      "flamer",
+      "engineer",
+      "miner",
+      "interceptor",
+      "gunship",
+      "bomber",
+      "tesla",
+      "bastion",
+      "heavy_tank",
+      "destroyer",
+      "rocket",
+      "laser",
+      "hover",
+      "shield_tank",
+      "light_gunship",
+      "heavy_interceptor",
+      "beam_gunship",
+      "emp_bomber",
+      "assault_mech",
+      "flame_mech",
+      "aa_mech",
+      "plasma_mech",
+      "siege_mech",
+      "repair_mech",
+      "heavy_miner",
+      "command",
+      "patrol",
+      "missile_ship",
+      "frigate",
+      "submarine",
+      "battleship",
+      "repair_ship",
+      "cryo",
+      "jammer",
+      "amphibious_builder",
+      "base_vehicle",
+      "transport",
+      "recon_drone",
+      "air_transport",
+      "interceptor_mech",
+      "minigun_mech",
+      "mobile_fortress",
+      "landing_craft",
+      "sonar_boat",
+      "carrier"
+    ],
+    "pendingUnits": [],
+    "revision": 110,
+    "validation": {
+      "testsPassed": 73,
+      "testsFailed": 0,
+      "build": "passed",
+      "latestBatchVisual": "57 inspection rear and 57 tactical moving front variants reviewed",
+      "physicalAndroid": "not tested"
+    },
+    "history": [
+      {
+        "revision": 107,
+        "units": [
+          "tank",
+          "flamer",
+          "heavy_tank",
+          "destroyer",
+          "laser",
+          "shield_tank",
+          "cryo"
+        ],
+        "evidence": "../work/unit-model-review107/verification.json"
+      },
+      {
+        "revision": 108,
+        "units": [
+          "builder",
+          "scout",
+          "artillery",
+          "antiair",
+          "engineer",
+          "miner",
+          "rocket",
+          "heavy_miner",
+          "command",
+          "jammer",
+          "base_vehicle",
+          "transport"
+        ],
+        "evidence": "../work/unit-model-review108/verification.json"
+      },
+      {
+        "revision": 109,
+        "units": [
+          "tesla",
+          "bastion",
+          "hover",
+          "assault_mech",
+          "flame_mech",
+          "aa_mech",
+          "plasma_mech",
+          "siege_mech",
+          "repair_mech",
+          "interceptor_mech",
+          "minigun_mech",
+          "mobile_fortress"
+        ],
+        "changedUnits": [
+          "tesla",
+          "bastion",
+          "assault_mech",
+          "flame_mech",
+          "aa_mech",
+          "plasma_mech",
+          "siege_mech",
+          "repair_mech",
+          "interceptor_mech",
+          "minigun_mech"
+        ],
+        "reviewedUnchangedUnits": [
+          "hover",
+          "mobile_fortress"
+        ],
+        "evidence": "../work/unit-model-review109/verification.json"
+      },
+      {
+        "revision": 110,
+        "units": [
+          "interceptor",
+          "gunship",
+          "bomber",
+          "light_gunship",
+          "heavy_interceptor",
+          "beam_gunship",
+          "emp_bomber",
+          "patrol",
+          "missile_ship",
+          "frigate",
+          "submarine",
+          "battleship",
+          "repair_ship",
+          "amphibious_builder",
+          "recon_drone",
+          "air_transport",
+          "landing_craft",
+          "sonar_boat",
+          "carrier"
+        ],
+        "changedUnits": [
+          "interceptor",
+          "gunship",
+          "bomber",
+          "heavy_interceptor",
+          "beam_gunship",
+          "emp_bomber",
+          "recon_drone",
+          "air_transport"
+        ],
+        "reviewedUnchangedUnits": [
+          "light_gunship",
+          "patrol",
+          "missile_ship",
+          "frigate",
+          "submarine",
+          "battleship",
+          "repair_ship",
+          "amphibious_builder",
+          "landing_craft",
+          "sonar_boat",
+          "carrier"
+        ],
+        "evidence": "../work/unit-model-review110/verification.json"
+      }
+    ],
+    "completionAuditPending": false
+  },
+  "updated": "2026-10-15",
+  "totalUnits": 50,
+  "requirements": [
+    "Reference-aligned manufactured army-green shapes and materials",
+    "Individual weapon/equipment silhouettes",
+    "Mk I–III rendered visual review",
+    "Animation and ground/weapon attachment correctness",
+    "Finite geometry and tactical packing validation",
+    "Desktop and Android-compatible shared model sources"
+  ],
+  "units": [
+    {
+      "id": "builder",
+      "name": "筑巢",
+      "category": "support",
+      "inspectionTriangles": [
+        20687,
+        22143,
+        26119
+      ],
+      "status": "Revision 108 centred wheel pivots and physical suspension; Mk I–III inspection and tactical low rear renders reviewed",
+      "tacticalTriangles": [
+        5179,
+        5739,
+        7667
+      ],
+      "inspectionReview": "../work/unit-model-review108/rear-low/roster-01.png",
+      "tacticalReview": "../work/unit-model-review108/tactical-rear-low/roster-01.png"
+    },
+    {
+      "id": "scout",
+      "name": "逐风",
+      "category": "ground",
+      "inspectionTriangles": [
+        16068,
+        18596,
+        20352
+      ],
+      "status": "Revision 108 centred wheel pivots and physical suspension; Mk I–III inspection and tactical low rear renders reviewed",
+      "tacticalTriangles": [
+        4304,
+        4656,
+        5132
+      ],
+      "inspectionReview": "../work/unit-model-review108/rear-low/roster-01.png",
+      "tacticalReview": "../work/unit-model-review108/tactical-rear-low/roster-01.png"
+    },
+    {
+      "id": "tank",
+      "name": "苍雷",
+      "category": "ground",
+      "inspectionTriangles": [
+        6084,
+        10652,
+        13948
+      ],
+      "status": "Revision 107 rear service hardware polished; three marks reviewed in inspection and tactical rear renders",
+      "tacticalTriangles": [
+        5940,
+        7084,
+        7916
+      ],
+      "inspectionReview": "../work/unit-model-review107/rear/roster-01.png",
+      "tacticalReview": "../work/unit-model-review107/tactical-rear/roster-01.png"
+    },
+    {
+      "id": "artillery",
+      "name": "破阵",
+      "category": "ground",
+      "inspectionTriangles": [
+        18247,
+        19319,
+        20459
+      ],
+      "status": "Revision 108 centred wheel pivots and physical suspension; Mk I–III inspection and tactical low rear renders reviewed",
+      "tacticalTriangles": [
+        8311,
+        8935,
+        9535
+      ],
+      "inspectionReview": "../work/unit-model-review108/rear-low/roster-01.png",
+      "tacticalReview": "../work/unit-model-review108/tactical-rear-low/roster-01.png"
+    },
+    {
+      "id": "antiair",
+      "name": "拦星",
+      "category": "ground",
+      "inspectionTriangles": [
+        16352,
+        18184,
+        20056
+      ],
+      "status": "Revision 108 centred wheel pivots and physical suspension; Mk I–III inspection and tactical low rear renders reviewed",
+      "tacticalTriangles": [
+        6564,
+        7836,
+        9020
+      ],
+      "inspectionReview": "../work/unit-model-review108/rear-low/roster-02.png",
+      "tacticalReview": "../work/unit-model-review108/tactical-rear-low/roster-02.png"
+    },
+    {
+      "id": "flamer",
+      "name": "焚棘",
+      "category": "ground",
+      "inspectionTriangles": [
+        11795,
+        14639,
+        19403
+      ],
+      "status": "Revision 107 rear service hardware polished; three marks reviewed in inspection and tactical rear renders",
+      "tacticalTriangles": [
+        7843,
+        8631,
+        9779
+      ],
+      "inspectionReview": "../work/unit-model-review107/rear/roster-01.png",
+      "tacticalReview": "../work/unit-model-review107/tactical-rear/roster-01.png"
+    },
+    {
+      "id": "engineer",
+      "name": "巡修",
+      "category": "support",
+      "inspectionTriangles": [
+        19955,
+        21411,
+        25387
+      ],
+      "status": "Revision 108 centred wheel pivots and physical suspension; Mk I–III inspection and tactical low rear renders reviewed",
+      "tacticalTriangles": [
+        5503,
+        6063,
+        7991
+      ],
+      "inspectionReview": "../work/unit-model-review108/rear-low/roster-02.png",
+      "tacticalReview": "../work/unit-model-review108/tactical-rear-low/roster-02.png"
+    },
+    {
+      "id": "miner",
+      "name": "拾晶",
+      "category": "support",
+      "inspectionTriangles": [
+        26675,
+        34175,
+        43215
+      ],
+      "status": "Revision 108 centred wheel pivots and physical suspension; Mk I–III inspection and tactical low rear renders reviewed",
+      "tacticalTriangles": [
+        7883,
+        8887,
+        10295
+      ],
+      "inspectionReview": "../work/unit-model-review108/rear-low/roster-02.png",
+      "tacticalReview": "../work/unit-model-review108/tactical-rear-low/roster-02.png"
+    },
+    {
+      "id": "interceptor",
+      "name": "凌隼",
+      "category": "air",
+      "inspectionTriangles": [
+        22120,
+        23168,
+        25200
+      ],
+      "status": "Revision 110 upright paired tail fins; Mk I–III inspection rear and tactical moving front reviewed; open recessed jet exhausts with visible steel lips and turbine cavities",
+      "tacticalTriangles": [
+        7172,
+        7644,
+        8276
+      ],
+      "inspectionReview": "../work/unit-model-review110/final-rear/roster-01.png",
+      "tacticalReview": "../work/unit-model-review110/final-tactical-front/roster-01.png"
+    },
+    {
+      "id": "gunship",
+      "name": "云隼",
+      "category": "air",
+      "inspectionTriangles": [
+        13752,
+        14400,
+        15324
+      ],
+      "status": "Revision 110 upright paired tail fins; Mk I–III inspection rear and tactical moving front reviewed",
+      "evidence": "docs/vtol-2026-10-12",
+      "tacticalTriangles": [
+        7428,
+        8076,
+        8984
+      ],
+      "inspectionReview": "../work/unit-model-review110/final-rear/roster-01.png",
+      "tacticalReview": "../work/unit-model-review110/final-tactical-front/roster-01.png"
+    },
+    {
+      "id": "bomber",
+      "name": "垂云",
+      "category": "air",
+      "inspectionTriangles": [
+        20892,
+        21268,
+        21700
+      ],
+      "status": "Revision 110 upright paired tail fins; Mk I–III inspection rear and tactical moving front reviewed; open recessed jet exhausts with visible steel lips and turbine cavities",
+      "evidence": "docs/air-logistics-2026-10-12",
+      "tacticalTriangles": [
+        8964,
+        9308,
+        9740
+      ],
+      "inspectionReview": "../work/unit-model-review110/final-rear/roster-01.png",
+      "tacticalReview": "../work/unit-model-review110/final-tactical-front/roster-01.png"
+    },
+    {
+      "id": "tesla",
+      "name": "惊蛰",
+      "category": "mech",
+      "inspectionTriangles": [
+        12012,
+        13524,
+        16364
+      ],
+      "status": "Revision 109 independent levelled ankles and grounded stance/swing gait; Mk I–III standing and walking review passed",
+      "tacticalTriangles": [
+        8324,
+        9140,
+        11100
+      ],
+      "inspectionReview": "../work/unit-model-review109/standing-front/roster-01.png",
+      "tacticalReview": "../work/unit-model-review109/walking-rear/roster-01.png"
+    },
+    {
+      "id": "bastion",
+      "name": "玄甲",
+      "category": "mech",
+      "inspectionTriangles": [
+        24100,
+        25316,
+        26572
+      ],
+      "status": "Revision 109 independent levelled ankles and grounded stance/swing gait; Mk I–III standing and walking review passed",
+      "evidence": "docs/fortress-2026-10-13",
+      "tacticalTriangles": [
+        13892,
+        14244,
+        14640
+      ],
+      "inspectionReview": "../work/unit-model-review109/standing-front/roster-01.png",
+      "tacticalReview": "../work/unit-model-review109/walking-rear/roster-01.png"
+    },
+    {
+      "id": "heavy_tank",
+      "name": "磐岳",
+      "category": "ground",
+      "inspectionTriangles": [
+        8405,
+        9269,
+        9725
+      ],
+      "status": "Revision 107 rear service hardware polished; three marks reviewed in inspection and tactical rear renders",
+      "tacticalTriangles": [
+        8229,
+        9093,
+        9485
+      ],
+      "inspectionReview": "../work/unit-model-review107/rear/roster-01.png",
+      "tacticalReview": "../work/unit-model-review107/tactical-rear/roster-01.png"
+    },
+    {
+      "id": "destroyer",
+      "name": "穿云",
+      "category": "ground",
+      "inspectionTriangles": [
+        8563,
+        9207,
+        11199
+      ],
+      "status": "Revision 107 rear service hardware polished; three marks reviewed in inspection and tactical rear renders",
+      "tacticalTriangles": [
+        7667,
+        7991,
+        9983
+      ],
+      "inspectionReview": "../work/unit-model-review107/rear/roster-02.png",
+      "tacticalReview": "../work/unit-model-review107/tactical-rear/roster-02.png"
+    },
+    {
+      "id": "rocket",
+      "name": "骤雨",
+      "category": "ground",
+      "inspectionTriangles": [
+        18123,
+        19907,
+        21959
+      ],
+      "status": "Revision 108 centred wheel pivots and physical suspension; Mk I–III inspection and tactical low rear renders reviewed",
+      "tacticalTriangles": [
+        8059,
+        9587,
+        11003
+      ],
+      "inspectionReview": "../work/unit-model-review108/rear-low/roster-03.png",
+      "tacticalReview": "../work/unit-model-review108/tactical-rear-low/roster-03.png"
+    },
+    {
+      "id": "laser",
+      "name": "灼光",
+      "category": "ground",
+      "inspectionTriangles": [
+        8363,
+        9227,
+        9743
+      ],
+      "status": "Revision 107 rear service hardware polished; three marks reviewed in inspection and tactical rear renders",
+      "tacticalTriangles": [
+        7435,
+        8107,
+        8623
+      ],
+      "inspectionReview": "../work/unit-model-review107/rear/roster-02.png",
+      "tacticalReview": "../work/unit-model-review107/tactical-rear/roster-02.png"
+    },
+    {
+      "id": "hover",
+      "name": "掠波",
+      "category": "ground",
+      "inspectionTriangles": [
+        8424,
+        9384,
+        10356
+      ],
+      "status": "Revision 109 Mk I–III front/rear and motion review passed; existing mechanisms retained",
+      "tacticalTriangles": [
+        7248,
+        8208,
+        8844
+      ],
+      "inspectionReview": "../work/unit-model-review109/standing-front/roster-01.png",
+      "tacticalReview": "../work/unit-model-review109/walking-rear/roster-01.png"
+    },
+    {
+      "id": "shield_tank",
+      "name": "玉垒",
+      "category": "ground",
+      "inspectionTriangles": [
+        7924,
+        8788,
+        9808
+      ],
+      "status": "Revision 107 rear service hardware polished; three marks reviewed in inspection and tactical rear renders",
+      "tacticalTriangles": [
+        7428,
+        8100,
+        8616
+      ],
+      "inspectionReview": "../work/unit-model-review107/rear/roster-02.png",
+      "tacticalReview": "../work/unit-model-review107/tactical-rear/roster-02.png"
+    },
+    {
+      "id": "light_gunship",
+      "name": "雨燕",
+      "category": "air",
+      "inspectionTriangles": [
+        4360,
+        5632,
+        8964
+      ],
+      "status": "Revision 110 Mk I–III inspection rear and tactical moving front review passed; existing mechanisms retained",
+      "tacticalTriangles": [
+        3240,
+        3840,
+        4292
+      ],
+      "inspectionReview": "../work/unit-model-review110/final-rear/roster-02.png",
+      "tacticalReview": "../work/unit-model-review110/final-tactical-front/roster-02.png"
+    },
+    {
+      "id": "heavy_interceptor",
+      "name": "苍鹰",
+      "category": "air",
+      "inspectionTriangles": [
+        22420,
+        23276,
+        23580
+      ],
+      "status": "Revision 110 upright paired tail fins; Mk I–III inspection rear and tactical moving front reviewed; open recessed jet exhausts with visible steel lips and turbine cavities",
+      "evidence": "docs/heavy-aircraft-2026-10-12",
+      "tacticalTriangles": [
+        9576,
+        10176,
+        10480
+      ],
+      "inspectionReview": "../work/unit-model-review110/final-rear/roster-02.png",
+      "tacticalReview": "../work/unit-model-review110/final-tactical-front/roster-02.png"
+    },
+    {
+      "id": "beam_gunship",
+      "name": "望舒",
+      "category": "air",
+      "inspectionTriangles": [
+        15524,
+        16924,
+        17848
+      ],
+      "status": "Revision 110 upright paired tail fins; Mk I–III inspection rear and tactical moving front reviewed",
+      "evidence": "docs/vtol-2026-10-12",
+      "tacticalTriangles": [
+        8440,
+        9296,
+        10204
+      ],
+      "inspectionReview": "../work/unit-model-review110/final-rear/roster-02.png",
+      "tacticalReview": "../work/unit-model-review110/final-tactical-front/roster-02.png"
+    },
+    {
+      "id": "emp_bomber",
+      "name": "鸣霆",
+      "category": "air",
+      "inspectionTriangles": [
+        22512,
+        22888,
+        24664
+      ],
+      "status": "Revision 110 upright paired tail fins; Mk I–III inspection rear and tactical moving front reviewed; open recessed jet exhausts with visible steel lips and turbine cavities",
+      "evidence": "docs/heavy-aircraft-2026-10-12",
+      "tacticalTriangles": [
+        9860,
+        10204,
+        11756
+      ],
+      "inspectionReview": "../work/unit-model-review110/final-rear/roster-03.png",
+      "tacticalReview": "../work/unit-model-review110/final-tactical-front/roster-03.png"
+    },
+    {
+      "id": "assault_mech",
+      "name": "甲兵",
+      "category": "mech",
+      "inspectionTriangles": [
+        15288,
+        15800,
+        20424
+      ],
+      "status": "Revision 109 independent levelled ankles and grounded stance/swing gait; Mk I–III standing and walking review passed; fixed supports removed from moving foot space",
+      "tacticalTriangles": [
+        8160,
+        8416,
+        9163
+      ],
+      "inspectionReview": "../work/unit-model-review109/standing-front-refits/roster-02.png",
+      "tacticalReview": "../work/unit-model-review109/walking-rear-refits/roster-02.png"
+    },
+    {
+      "id": "flame_mech",
+      "name": "焚岳",
+      "category": "mech",
+      "inspectionTriangles": [
+        19624,
+        21543,
+        26087
+      ],
+      "status": "Revision 109 independent levelled ankles and grounded stance/swing gait; Mk I–III standing and walking review passed; auxiliary flame projector mounted to chest",
+      "tacticalTriangles": [
+        10352,
+        10808,
+        13480
+      ],
+      "inspectionReview": "../work/unit-model-review109/standing-front-refits/roster-02.png",
+      "tacticalReview": "../work/unit-model-review109/walking-rear-refits/roster-02.png"
+    },
+    {
+      "id": "aa_mech",
+      "name": "天衡",
+      "category": "mech",
+      "inspectionTriangles": [
+        17846,
+        20966,
+        24006
+      ],
+      "status": "Revision 109 independent levelled ankles and grounded stance/swing gait; Mk I–III standing and walking review passed",
+      "tacticalTriangles": [
+        9158,
+        11262,
+        11966
+      ],
+      "inspectionReview": "../work/unit-model-review109/standing-front-refits/roster-02.png",
+      "tacticalReview": "../work/unit-model-review109/walking-rear-refits/roster-02.png"
+    },
+    {
+      "id": "plasma_mech",
+      "name": "曜辰",
+      "category": "mech",
+      "inspectionTriangles": [
+        20808,
+        24392,
+        27776
+      ],
+      "status": "Revision 109 independent levelled ankles and grounded stance/swing gait; Mk I–III standing and walking review passed",
+      "tacticalTriangles": [
+        11176,
+        13736,
+        14144
+      ],
+      "inspectionReview": "../work/unit-model-review109/standing-front/roster-03.png",
+      "tacticalReview": "../work/unit-model-review109/walking-rear/roster-03.png"
+    },
+    {
+      "id": "siege_mech",
+      "name": "镇岳",
+      "category": "mech",
+      "inspectionTriangles": [
+        21483,
+        23795,
+        28423
+      ],
+      "status": "Revision 109 independent levelled ankles and grounded stance/swing gait; Mk I–III standing and walking review passed",
+      "tacticalTriangles": [
+        12380,
+        13284,
+        13816
+      ],
+      "inspectionReview": "../work/unit-model-review109/standing-front/roster-03.png",
+      "tacticalReview": "../work/unit-model-review109/walking-rear/roster-03.png"
+    },
+    {
+      "id": "repair_mech",
+      "name": "司衡",
+      "category": "mech",
+      "inspectionTriangles": [
+        15108,
+        17164,
+        20707
+      ],
+      "status": "Revision 109 independent levelled ankles and grounded stance/swing gait; Mk I–III standing and walking review passed",
+      "tacticalTriangles": [
+        7444,
+        8028,
+        9681
+      ],
+      "inspectionReview": "../work/unit-model-review109/standing-front/roster-03.png",
+      "tacticalReview": "../work/unit-model-review109/walking-rear/roster-03.png"
+    },
+    {
+      "id": "heavy_miner",
+      "name": "载岳",
+      "category": "support",
+      "inspectionTriangles": [
+        34215,
+        41715,
+        49155
+      ],
+      "status": "Revision 108 centred wheel pivots and physical suspension; Mk I–III inspection and tactical low rear renders reviewed",
+      "tacticalTriangles": [
+        9135,
+        10139,
+        10795
+      ],
+      "inspectionReview": "../work/unit-model-review108/rear-low/roster-03.png",
+      "tacticalReview": "../work/unit-model-review108/tactical-rear-low/roster-03.png"
+    },
+    {
+      "id": "command",
+      "name": "照阵",
+      "category": "support",
+      "inspectionTriangles": [
+        18667,
+        19735,
+        20207
+      ],
+      "status": "Revision 108 centred wheel pivots and physical suspension; Mk I–III inspection and tactical low rear renders reviewed",
+      "tacticalTriangles": [
+        8151,
+        8919,
+        9343
+      ],
+      "inspectionReview": "../work/unit-model-review108/rear-low/roster-03.png",
+      "tacticalReview": "../work/unit-model-review108/tactical-rear-low/roster-03.png"
+    },
+    {
+      "id": "patrol",
+      "name": "听潮",
+      "category": "naval",
+      "inspectionTriangles": [
+        9204,
+        10468,
+        11176
+      ],
+      "status": "Revision 111 naval refit reviewed in Mk I–III, inspection front/rear and tactical front; functional regressions passed",
+      "tacticalTriangles": [
+        4724,
+        5004,
+        5488
+      ],
+      "inspectionReview": "../work/unit-model-review111/rear/roster-01.png",
+      "tacticalReview": "../work/unit-model-review111/tactical-front/roster-01.png",
+      "change": "Raked sensor arch and faceted bow spray shields",
+      "inspectionFrontReview": "../work/unit-model-review111/front/roster-01.png"
+    },
+    {
+      "id": "missile_ship",
+      "name": "逐浪",
+      "category": "naval",
+      "inspectionTriangles": [
+        7605,
+        8109,
+        8841
+      ],
+      "status": "Revision 111 naval refit reviewed in Mk I–III, inspection front/rear and tactical front; functional regressions passed",
+      "tacticalTriangles": [
+        4789,
+        5281,
+        5989
+      ],
+      "inspectionReview": "../work/unit-model-review111/rear/roster-01.png",
+      "tacticalReview": "../work/unit-model-review111/tactical-front/roster-01.png",
+      "change": "Faceted command bridge, integrated sensor tower and armoured launch coaming",
+      "inspectionFrontReview": "../work/unit-model-review111/front/roster-01.png"
+    },
+    {
+      "id": "frigate",
+      "name": "镇海",
+      "category": "naval",
+      "inspectionTriangles": [
+        12965,
+        13557,
+        15129
+      ],
+      "status": "Revision 111 naval refit reviewed in Mk I–III, inspection front/rear and tactical front; functional regressions passed",
+      "tacticalTriangles": [
+        7205,
+        7765,
+        9241
+      ],
+      "inspectionReview": "../work/unit-model-review111/rear/roster-01.png",
+      "tacticalReview": "../work/unit-model-review111/tactical-front/roster-01.png",
+      "change": "Faceted superstructure, integrated sensor tower and observation wings",
+      "inspectionFrontReview": "../work/unit-model-review111/front/roster-01.png"
+    },
+    {
+      "id": "submarine",
+      "name": "潜渊",
+      "category": "naval",
+      "inspectionTriangles": [
+        11126,
+        12534,
+        15622
+      ],
+      "status": "Revision 111 naval refit reviewed in Mk I–III, inspection front/rear and tactical front; functional regressions passed",
+      "tacticalTriangles": [
+        7222,
+        8470,
+        11558
+      ],
+      "inspectionReview": "../work/unit-model-review111/rear/roster-02.png",
+      "tacticalReview": "../work/unit-model-review111/tactical-front/roster-02.png",
+      "change": "Lofted conning tower, conformal sonar shoulders and flush escape hatches",
+      "inspectionFrontReview": "../work/unit-model-review111/front/roster-02.png"
+    },
+    {
+      "id": "battleship",
+      "name": "沧溟",
+      "category": "naval",
+      "inspectionTriangles": [
+        17377,
+        18077,
+        19817
+      ],
+      "status": "Revision 111 naval refit reviewed in Mk I–III, inspection front/rear and tactical front; functional regressions passed",
+      "tacticalTriangles": [
+        11213,
+        11881,
+        13205
+      ],
+      "inspectionReview": "../work/unit-model-review111/rear/roster-02.png",
+      "tacticalReview": "../work/unit-model-review111/tactical-front/roster-02.png",
+      "change": "Larger heavy hull, faceted gunhouses, supported superfiring barbettes, armoured belt and bridge wings",
+      "inspectionFrontReview": "../work/unit-model-review111/front/roster-02.png"
+    },
+    {
+      "id": "repair_ship",
+      "name": "归澜",
+      "category": "naval",
+      "inspectionTriangles": [
+        10893,
+        13681,
+        14913
+      ],
+      "status": "Revision 111 naval refit reviewed in Mk I–III, inspection front/rear and tactical front; functional regressions passed",
+      "tacticalTriangles": [
+        6321,
+        7629,
+        8229
+      ],
+      "inspectionReview": "../work/unit-model-review111/rear/roster-02.png",
+      "tacticalReview": "../work/unit-model-review111/tactical-front/roster-02.png",
+      "change": "Recovery gantry, faceted service bridge and observation wings",
+      "inspectionFrontReview": "../work/unit-model-review111/front/roster-02.png"
+    },
+    {
+      "id": "cryo",
+      "name": "霜隙",
+      "category": "ground",
+      "inspectionTriangles": [
+        9815,
+        10391,
+        11699
+      ],
+      "status": "Revision 107 rear service hardware polished; three marks reviewed in inspection and tactical rear renders",
+      "evidence": "docs/special-vehicles-2026-10-13",
+      "tacticalTriangles": [
+        8291,
+        8867,
+        9527
+      ],
+      "inspectionReview": "../work/unit-model-review107/rear/roster-03.png",
+      "tacticalReview": "../work/unit-model-review107/tactical-rear/roster-03.png"
+    },
+    {
+      "id": "jammer",
+      "name": "空鸣",
+      "category": "ground",
+      "inspectionTriangles": [
+        17311,
+        18199,
+        18671
+      ],
+      "status": "Revision 108 centred wheel pivots and physical suspension; Mk I–III inspection and tactical low rear renders reviewed",
+      "tacticalTriangles": [
+        7419,
+        8211,
+        8635
+      ],
+      "inspectionReview": "../work/unit-model-review108/rear-low/roster-04.png",
+      "tacticalReview": "../work/unit-model-review108/tactical-rear-low/roster-04.png"
+    },
+    {
+      "id": "amphibious_builder",
+      "name": "渡工",
+      "category": "naval",
+      "inspectionTriangles": [
+        7380,
+        8556,
+        8892
+      ],
+      "status": "Revision 111 naval refit reviewed in Mk I–III, inspection front/rear and tactical front; functional regressions passed",
+      "tacticalTriangles": [
+        4720,
+        5224,
+        5548
+      ],
+      "inspectionReview": "../work/unit-model-review111/final-rear/roster-03.png",
+      "tacticalReview": "../work/unit-model-review111/tactical-front/roster-03.png",
+      "change": "Pontoon bulwarks, aft rails and reinforced crane trunnions",
+      "inspectionFrontReview": "../work/unit-model-review111/final-front/roster-03.png"
+    },
+    {
+      "id": "base_vehicle",
+      "name": "拓疆",
+      "category": "support",
+      "inspectionTriangles": [
+        19043,
+        19475,
+        19943
+      ],
+      "status": "Revision 108 centred wheel pivots and physical suspension; Mk I–III inspection and tactical low rear renders reviewed",
+      "evidence": "docs/special-vehicles-2026-10-13",
+      "tacticalTriangles": [
+        8511,
+        8943,
+        9411
+      ],
+      "inspectionReview": "../work/unit-model-review108/rear-low/roster-04.png",
+      "tacticalReview": "../work/unit-model-review108/tactical-rear-low/roster-04.png"
+    },
+    {
+      "id": "transport",
+      "name": "驮山",
+      "category": "support",
+      "inspectionTriangles": [
+        17875,
+        19171,
+        19887
+      ],
+      "status": "Revision 108 centred wheel pivots and physical suspension; Mk I–III inspection and tactical low rear renders reviewed",
+      "tacticalTriangles": [
+        7883,
+        9179,
+        9579
+      ],
+      "inspectionReview": "../work/unit-model-review108/rear-low/roster-04.png",
+      "tacticalReview": "../work/unit-model-review108/tactical-rear-low/roster-04.png"
+    },
+    {
+      "id": "recon_drone",
+      "name": "瞰天",
+      "category": "air",
+      "inspectionTriangles": [
+        13548,
+        13980,
+        14280
+      ],
+      "status": "Revision 110 upright paired tail fins; Mk I–III inspection rear and tactical moving front reviewed",
+      "evidence": "docs/air-logistics-2026-10-12",
+      "tacticalTriangles": [
+        5928,
+        6360,
+        6596
+      ],
+      "inspectionReview": "../work/unit-model-review110/final-rear/roster-05.png",
+      "tacticalReview": "../work/unit-model-review110/final-tactical-front/roster-05.png"
+    },
+    {
+      "id": "air_transport",
+      "name": "云舟",
+      "category": "air",
+      "inspectionTriangles": [
+        22116,
+        22740,
+        23676
+      ],
+      "status": "Revision 110 upright paired tail fins; Mk I–III inspection rear and tactical moving front reviewed",
+      "evidence": "docs/air-logistics-2026-10-12",
+      "tacticalTriangles": [
+        10660,
+        11092,
+        11596
+      ],
+      "inspectionReview": "../work/unit-model-review110/final-rear/roster-06.png",
+      "tacticalReview": "../work/unit-model-review110/final-tactical-front/roster-06.png"
+    },
+    {
+      "id": "interceptor_mech",
+      "name": "织幕",
+      "category": "mech",
+      "inspectionTriangles": [
+        14248,
+        17484,
+        22664
+      ],
+      "status": "Revision 109 independent levelled ankles and grounded stance/swing gait; Mk I–III standing and walking review passed",
+      "tacticalTriangles": [
+        8220,
+        9928,
+        11112
+      ],
+      "inspectionReview": "../work/unit-model-review109/standing-front-refits/roster-04.png",
+      "tacticalReview": "../work/unit-model-review109/walking-rear-refits/roster-04.png"
+    },
+    {
+      "id": "minigun_mech",
+      "name": "轰林",
+      "category": "mech",
+      "inspectionTriangles": [
+        16480,
+        16992,
+        25412
+      ],
+      "status": "Revision 109 independent levelled ankles and grounded stance/swing gait; Mk I–III standing and walking review passed; fixed supports removed from moving foot space",
+      "tacticalTriangles": [
+        8860,
+        9116,
+        11655
+      ],
+      "inspectionReview": "../work/unit-model-review109/standing-front-refits/roster-04.png",
+      "tacticalReview": "../work/unit-model-review109/walking-rear-refits/roster-04.png"
+    },
+    {
+      "id": "mobile_fortress",
+      "name": "垒城",
+      "category": "mech",
+      "inspectionTriangles": [
+        27488,
+        28424,
+        28732
+      ],
+      "status": "Revision 109 Mk I–III front/rear and motion review passed; existing mechanisms retained",
+      "evidence": "docs/fortress-2026-10-13",
+      "tacticalTriangles": [
+        9620,
+        9980,
+        10164
+      ],
+      "inspectionReview": "../work/unit-model-review109/standing-front-refits/roster-04.png",
+      "tacticalReview": "../work/unit-model-review109/walking-rear-refits/roster-04.png"
+    },
+    {
+      "id": "landing_craft",
+      "name": "渡海",
+      "category": "naval",
+      "inspectionTriangles": [
+        10260,
+        10848,
+        11192
+      ],
+      "status": "Revision 111 naval refit reviewed in Mk I–III, inspection front/rear and tactical front; functional regressions passed",
+      "tacticalTriangles": [
+        7212,
+        7800,
+        8144
+      ],
+      "inspectionReview": "../work/unit-model-review111/final-rear/roster-03.png",
+      "tacticalReview": "../work/unit-model-review111/tactical-front/roster-03.png",
+      "change": "Faceted stern bridge, observation wings and reinforced bow shoulders; redundant tiny bevels removed",
+      "inspectionFrontReview": "../work/unit-model-review111/final-front/roster-03.png"
+    },
+    {
+      "id": "sonar_boat",
+      "name": "潮眼",
+      "category": "naval",
+      "inspectionTriangles": [
+        12424,
+        12688,
+        12988
+      ],
+      "status": "Revision 111 naval refit reviewed in Mk I–III, inspection front/rear and tactical front; functional regressions passed",
+      "tacticalTriangles": [
+        7600,
+        7840,
+        8108
+      ],
+      "inspectionReview": "../work/unit-model-review111/final-rear/roster-03.png",
+      "tacticalReview": "../work/unit-model-review111/tactical-front/roster-03.png",
+      "change": "Wide hydrographic cabin and paired receiver pods; working sonar rig retained",
+      "inspectionFrontReview": "../work/unit-model-review111/final-front/roster-03.png"
+    },
+    {
+      "id": "carrier",
+      "name": "望海",
+      "category": "naval",
+      "inspectionTriangles": [
+        10758,
+        11626,
+        11954
+      ],
+      "status": "Revision 111 naval refit reviewed in Mk I–III, inspection front/rear and tactical front; functional regressions passed",
+      "tacticalTriangles": [
+        5982,
+        6970,
+        7242
+      ],
+      "inspectionReview": "../work/unit-model-review111/final-rear/roster-04.png",
+      "tacticalReview": "../work/unit-model-review111/tactical-front/roster-04.png",
+      "change": "Wider shaped flight deck, deeper hangar openings, three-level island, recessed catwalk and working deck-edge elevators",
+      "inspectionFrontReview": "../work/unit-model-review111/final-front/roster-04.png"
+    }
+  ],
+  "revision": 111,
+  "validation": {
+    "modelTests": 74,
+    "failures": 0,
+    "build": "passed; existing chunk-size warning retained",
+    "physicalAndroidTest": "not performed in this revision",
+    "testEvidence": [
+      "../work/unit-model-review111/regression.log",
+      "../work/unit-model-review111/carrier-shafts.log"
+    ],
+    "countNote": "73 full-suite cases plus one new carrier full-travel case; the existing carrier case also reran"
+  },
+  "audit": "../work/unit-model-review111/verification.json",
+  "navalRefit": {
+    "revision": 111,
+    "completed": "2026-10-15",
+    "units": [
+      "patrol",
+      "missile_ship",
+      "frigate",
+      "submarine",
+      "battleship",
+      "repair_ship",
+      "amphibious_builder",
+      "landing_craft",
+      "sonar_boat",
+      "carrier"
+    ],
+    "scope": "All 10 naval units × 3 marks × inspection/tactical geometry; no gameplay balance changes",
+    "evidence": "../work/unit-model-review111/verification.json",
+    "apk": "Not packaged; v0.70 predates this refit",
+    "runtimeLimit": "Offline geometry and automated validation only; browser battle appearance and Android performance remain to be tested"
+  },
+  "groundingRuntimePass": {
+    "date": "2026-10-16",
+    "scope": "30 ground platforms × 3 marks, close and tactical ground contact; shared slope pose and displacement-driven locomotion",
+    "testsPassed": 35,
+    "evidence": "../work/unit-grounding-2026-10-16/verification.json",
+    "build": "passed",
+    "desktopBrowser": "Main game movement and six-platform close/tactical shader review passed",
+    "android": "Not tested or packaged; v0.70 predates this fix",
+    "artAuditNote": "Earlier model source hashes are historical snapshots; this pass updates runtime placement and animation without changing authored geometry costs"
+  }
+}

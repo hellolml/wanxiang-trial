@@ -1,0 +1,34 @@
+{
+  "revision": 76,
+  "changes": [
+    "selective physical bevels at fracture intersections",
+    "triangulated bevel strips with outward corner normals",
+    "reduced mineral crack contrast"
+  ],
+  "trianglesPerAsset": [
+    482,
+    500,
+    500
+  ],
+  "testsPassed": 8,
+  "testedMapSeats": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    16,
+    32
+  ],
+  "fullMapBudget": {
+    "trianglesBelow": 1800000,
+    "drawsAtMost": 50
+  },
+  "buildPassed": true,
+  "runtimeConsoleErrors": [],
+  "screenshot": "bank.png",
+  "referenceFidelityComplete": false,
+  "includedInV061Apk": false
+}

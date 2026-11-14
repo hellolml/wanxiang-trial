@@ -1,0 +1,5 @@
+Generated and refined with built-in image_gen. Exact prompts: prompts-v049.json.
+Final source: legion-advance-v049.png; Android 512px derivative: android/legion/res/drawable-nodpi/launcher_tank.png.
+Military olive tank with original turquoise diamond mark and ivory stripe, one smaller support vehicle, cool blue-gray haze and warm advancing dust. Shortened barrel and reduced central hero size in refinement.
+Android adaptive inset changed to 14% to protect tank silhouette; background #637C94.
+64px raster thumbnail inspected; Android resource compile passed. Native launcher circle/squircle appearance still requires device verification. No new APK generated in this design round; existing v0.48 APK retains its original icon.

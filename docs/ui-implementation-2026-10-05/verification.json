@@ -1,0 +1,8 @@
+{
+  "date": "2026-10-05",
+  "scope": "Production lobby, army catalog, facility catalog, deployment, room preparation, settings and save layouts",
+  "tests": {"total": 653, "passed": 653, "failed": 0},
+  "browserChecks": ["Desktop lobby", "896x414 landscape layout", "Android preview branch", "50-unit catalog scroll to final carrier and select", "21-facility catalog", "Settings scroll and outside dismiss", "Room creation with 2 AI", "Move AI to human alliance and regroup", "Start and leave authoritative room", "Deployment footer always visible", "Save slot layout"],
+  "screenshots": ["desktop-lobby.png", "mobile-lobby.png", "mobile-catalog.png", "mobile-tech.png", "mobile-room.png", "mobile-settings.png", "mobile-deployment.png"],
+  "limits": ["Android layout verified in browser, not on physical hardware this turn", "Lobby environment is an illustration; battle and catalog models remain real-time 3D", "No APK or desktop installer produced this turn"]
+}

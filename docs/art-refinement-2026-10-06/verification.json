@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-06",
+  "goalAchieved": false,
+  "changes": [
+    "industrial support roofs, access panels, tank ladders and gutters within existing blocked cells",
+    "authored building ambient occlusion retained with restrained manufactured surface finish",
+    "flamer rebuilt on authored military-green tracked chassis with dedicated pressure projector, fuel storage and three upgrade variants"
+  ],
+  "validation": {
+    "fullTests": 658,
+    "passed": 658,
+    "log": "work/art-refinement-full-tests-final.log",
+    "buildPassed": true,
+    "buildLog": "work/art-refinement-build.log",
+    "browserErrors": 0,
+    "screenshots": [
+      "valley-base.png",
+      "flamer-mk1.png",
+      "flamer-mk3.png"
+    ]
+  },
+  "remaining": [
+    "complete landscape and vegetation fidelity against B reference",
+    "remaining vehicle and mech silhouettes and authored surfaces",
+    "physical Android render and frame-time validation"
+  ],
+  "packaged": false
+}

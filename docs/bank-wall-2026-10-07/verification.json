@@ -1,0 +1,47 @@
+{
+  "changes": [
+    "continue land underneath inset river-bank bevels",
+    "clamp graded bank vertices to curved bridge-approach elevation",
+    "limit low-wall fracture inset to wall height"
+  ],
+  "tests": {
+    "passed": 19,
+    "log": "work/bank56-tests.log"
+  },
+  "build": {
+    "passed": true,
+    "log": "work/bank56-build.log"
+  },
+  "runtime": {
+    "training": true,
+    "fog": false,
+    "paused": true,
+    "consoleErrors": [],
+    "screenshots": [
+      "bridgehead.png",
+      "riverbank.png"
+    ]
+  },
+  "terrainBudgets": [
+    {
+      "seats": 2,
+      "triangles": 1626713,
+      "draws": 50
+    },
+    {
+      "seats": 8,
+      "triangles": 1726458,
+      "draws": 50
+    },
+    {
+      "seats": 32,
+      "triangles": 1787467,
+      "draws": 48
+    }
+  ],
+  "limitations": [
+    "bank silhouettes still have straight boundaries",
+    "scene and remaining unit roster do not meet reference fidelity",
+    "changes after v0.57 packaging are not in that APK"
+  ]
+}

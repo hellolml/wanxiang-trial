@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-06",
+  "asset": "airfield",
+  "revision": 47,
+  "checks": {
+    "geometryAndArchitectureTests": 10,
+    "finalUpgradeAndPortraitTests": 3,
+    "tintedFoundationTest": "passed",
+    "build": "passed",
+    "runtimeErrors": [],
+    "construction": "completed in training battle",
+    "production": "轻型武装直升机成功加入生产队列；本轮未验证生产完成后的出场"
+  },
+  "remaining": "整套地图和单位尚未达到 B 参考图标准；此为机场结构重做，其他设施与地图仍需统一精修。"
+}

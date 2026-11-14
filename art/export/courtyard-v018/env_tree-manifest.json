@@ -1,0 +1,22 @@
+{
+  "id": "env_tree",
+  "source": "art/source/courtyard-v018/env_tree.blend",
+  "export": "art/export/courtyard-v018/env_tree.glb",
+  "game": "game/assets/models/courtyard-v018/env_tree.glb",
+  "triangles": 15820,
+  "materials": 2,
+  "texture_strategy": "unique UV; procedural color/contact AO and tangent-space normal baked in Blender",
+  "dimensions_source_xyz": [
+    3.383997917175293,
+    2.691312551498413,
+    3.406900644302368
+  ],
+  "bones": 0,
+  "source_forward": "+Y",
+  "godot_forward": "-Z",
+  "origin": "ground base; Blender +Z up",
+  "animations": [],
+  "exported_animation_names": [],
+  "revision": "courtyard-v018",
+  "atlas_size": 1024
+}

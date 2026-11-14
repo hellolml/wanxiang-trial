@@ -1,0 +1,479 @@
+{
+  "schema_version": 1,
+  "generator": "tools/blender/build_brawler_environment.py",
+  "blender_version": "5.2.1 LTS",
+  "style": "Original bright chunky toy-like arena modules with broad teal roofs, orange trim, cream blocks and oversized green vegetation",
+  "unit": "metre",
+  "source_front": "+Y",
+  "engine_front": "-Z",
+  "assets": [
+    {
+      "id": "env_pavilion",
+      "source": "art/source/brawler/env_pavilion.blend",
+      "export": "art/export/brawler/env_pavilion.glb",
+      "game_file": "game/assets/models/brawler/env_pavilion.glb",
+      "dimensions_blender_xyz_m": [
+        6.5671,
+        5.1471,
+        5.41
+      ],
+      "dimensions_godot_xyz_m": [
+        6.5671,
+        5.41,
+        5.1471
+      ],
+      "triangles": 9048,
+      "vertices": 4748,
+      "material_slots": 1,
+      "materials": [
+        "brawler_painted"
+      ],
+      "origin": "ground, module centre; tree rooted at trunk",
+      "source_front": "+Y",
+      "source_up": "+Z",
+      "engine_front": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "opaque": true,
+      "material_roughness_range": [
+        0.77,
+        0.84
+      ],
+      "metallic_range": [
+        0.02,
+        0.05
+      ]
+    },
+    {
+      "id": "env_gate",
+      "source": "art/source/brawler/env_gate.blend",
+      "export": "art/export/brawler/env_gate.glb",
+      "game_file": "game/assets/models/brawler/env_gate.glb",
+      "dimensions_blender_xyz_m": [
+        5.28,
+        1.22,
+        4.5096
+      ],
+      "dimensions_godot_xyz_m": [
+        5.28,
+        4.5096,
+        1.22
+      ],
+      "triangles": 1036,
+      "vertices": 552,
+      "material_slots": 2,
+      "materials": [
+        "brawler_painted.001",
+        "brawler_crystal"
+      ],
+      "origin": "ground, module centre; tree rooted at trunk",
+      "source_front": "+Y",
+      "source_up": "+Z",
+      "engine_front": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "opaque": true,
+      "material_roughness_range": [
+        0.77,
+        0.84
+      ],
+      "metallic_range": [
+        0.02,
+        0.05
+      ]
+    },
+    {
+      "id": "env_balustrade",
+      "source": "art/source/brawler/env_balustrade.blend",
+      "export": "art/export/brawler/env_balustrade.glb",
+      "game_file": "game/assets/models/brawler/env_balustrade.glb",
+      "dimensions_blender_xyz_m": [
+        3.12,
+        0.53,
+        1.13
+      ],
+      "dimensions_godot_xyz_m": [
+        3.12,
+        1.13,
+        0.53
+      ],
+      "triangles": 864,
+      "vertices": 448,
+      "material_slots": 1,
+      "materials": [
+        "brawler_painted.002"
+      ],
+      "origin": "ground, module centre; tree rooted at trunk",
+      "source_front": "+Y",
+      "source_up": "+Z",
+      "engine_front": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "opaque": true,
+      "material_roughness_range": [
+        0.77,
+        0.84
+      ],
+      "metallic_range": [
+        0.02,
+        0.05
+      ]
+    },
+    {
+      "id": "env_planter",
+      "source": "art/source/brawler/env_planter.blend",
+      "export": "art/export/brawler/env_planter.glb",
+      "game_file": "game/assets/models/brawler/env_planter.glb",
+      "dimensions_blender_xyz_m": [
+        3.0961,
+        1.2508,
+        1.1798
+      ],
+      "dimensions_godot_xyz_m": [
+        3.0961,
+        1.1798,
+        1.2508
+      ],
+      "triangles": 2076,
+      "vertices": 1112,
+      "material_slots": 2,
+      "materials": [
+        "brawler_painted.003",
+        "brawler_plant"
+      ],
+      "origin": "ground, module centre; tree rooted at trunk",
+      "source_front": "+Y",
+      "source_up": "+Z",
+      "engine_front": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "opaque": true,
+      "material_roughness_range": [
+        0.77,
+        0.84
+      ],
+      "metallic_range": [
+        0.02,
+        0.05
+      ]
+    },
+    {
+      "id": "env_tree",
+      "source": "art/source/brawler/env_tree.blend",
+      "export": "art/export/brawler/env_tree.glb",
+      "game_file": "game/assets/models/brawler/env_tree.glb",
+      "dimensions_blender_xyz_m": [
+        4.7439,
+        4.0101,
+        5.5548
+      ],
+      "dimensions_godot_xyz_m": [
+        4.7439,
+        5.5548,
+        4.0101
+      ],
+      "triangles": 700,
+      "vertices": 376,
+      "material_slots": 2,
+      "materials": [
+        "brawler_painted",
+        "brawler_plant"
+      ],
+      "origin": "ground, module centre; tree rooted at trunk",
+      "source_front": "+Y",
+      "source_up": "+Z",
+      "engine_front": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "opaque": true,
+      "material_roughness_range": [
+        0.77,
+        0.84
+      ],
+      "metallic_range": [
+        0.02,
+        0.05
+      ]
+    },
+    {
+      "id": "env_obelisk",
+      "source": "art/source/brawler/env_obelisk.blend",
+      "export": "art/export/brawler/env_obelisk.glb",
+      "game_file": "game/assets/models/brawler/env_obelisk.glb",
+      "dimensions_blender_xyz_m": [
+        1.0496,
+        1.16,
+        2.67
+      ],
+      "dimensions_godot_xyz_m": [
+        1.0496,
+        2.67,
+        1.16
+      ],
+      "triangles": 308,
+      "vertices": 168,
+      "material_slots": 2,
+      "materials": [
+        "brawler_painted.005",
+        "brawler_crystal.001"
+      ],
+      "origin": "ground, module centre; tree rooted at trunk",
+      "source_front": "+Y",
+      "source_up": "+Z",
+      "engine_front": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "opaque": true,
+      "material_roughness_range": [
+        0.77,
+        0.84
+      ],
+      "metallic_range": [
+        0.02,
+        0.05
+      ]
+    },
+    {
+      "id": "env_chest",
+      "source": "art/source/brawler/env_chest.blend",
+      "export": "art/export/brawler/env_chest.glb",
+      "game_file": "game/assets/models/brawler/env_chest.glb",
+      "dimensions_blender_xyz_m": [
+        1.43,
+        1.1445,
+        1.03
+      ],
+      "dimensions_godot_xyz_m": [
+        1.43,
+        1.03,
+        1.1445
+      ],
+      "triangles": 1296,
+      "vertices": 672,
+      "material_slots": 2,
+      "materials": [
+        "brawler_painted.006",
+        "brawler_crystal.002"
+      ],
+      "origin": "ground, module centre; tree rooted at trunk",
+      "source_front": "+Y",
+      "source_up": "+Z",
+      "engine_front": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "opaque": true,
+      "material_roughness_range": [
+        0.77,
+        0.84
+      ],
+      "metallic_range": [
+        0.02,
+        0.05
+      ]
+    },
+    {
+      "id": "env_totem",
+      "source": "art/source/brawler/env_totem.blend",
+      "export": "art/export/brawler/env_totem.glb",
+      "game_file": "game/assets/models/brawler/env_totem.glb",
+      "dimensions_blender_xyz_m": [
+        0.7224,
+        0.76,
+        1.6
+      ],
+      "dimensions_godot_xyz_m": [
+        0.7224,
+        1.6,
+        0.76
+      ],
+      "triangles": 308,
+      "vertices": 168,
+      "material_slots": 2,
+      "materials": [
+        "brawler_painted.007",
+        "brawler_crystal.003"
+      ],
+      "origin": "ground, module centre; tree rooted at trunk",
+      "source_front": "+Y",
+      "source_up": "+Z",
+      "engine_front": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "opaque": true,
+      "material_roughness_range": [
+        0.77,
+        0.84
+      ],
+      "metallic_range": [
+        0.02,
+        0.05
+      ]
+    },
+    {
+      "id": "env_lamp",
+      "source": "art/source/brawler/env_lamp.blend",
+      "export": "art/export/brawler/env_lamp.glb",
+      "game_file": "game/assets/models/brawler/env_lamp.glb",
+      "dimensions_blender_xyz_m": [
+        0.6,
+        0.6,
+        1.67
+      ],
+      "dimensions_godot_xyz_m": [
+        0.6,
+        1.67,
+        0.6
+      ],
+      "triangles": 88,
+      "vertices": 54,
+      "material_slots": 2,
+      "materials": [
+        "brawler_painted.008",
+        "brawler_crystal.004"
+      ],
+      "origin": "ground, module centre; tree rooted at trunk",
+      "source_front": "+Y",
+      "source_up": "+Z",
+      "engine_front": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "opaque": true,
+      "material_roughness_range": [
+        0.77,
+        0.84
+      ],
+      "metallic_range": [
+        0.02,
+        0.05
+      ]
+    },
+    {
+      "id": "env_cover_block",
+      "source": "art/source/brawler/env_cover_block.blend",
+      "export": "art/export/brawler/env_cover_block.glb",
+      "game_file": "game/assets/models/brawler/env_cover_block.glb",
+      "dimensions_blender_xyz_m": [
+        2.0,
+        1.0,
+        1.0
+      ],
+      "dimensions_godot_xyz_m": [
+        2.0,
+        1.0,
+        1.0
+      ],
+      "triangles": 432,
+      "vertices": 224,
+      "material_slots": 1,
+      "materials": [
+        "brawler_painted.009"
+      ],
+      "origin": "ground, module centre; tree rooted at trunk",
+      "source_front": "+Y",
+      "source_up": "+Z",
+      "engine_front": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "opaque": true,
+      "material_roughness_range": [
+        0.77,
+        0.84
+      ],
+      "metallic_range": [
+        0.02,
+        0.05
+      ]
+    },
+    {
+      "id": "env_bush",
+      "source": "art/source/brawler/env_bush.blend",
+      "export": "art/export/brawler/env_bush.glb",
+      "game_file": "game/assets/models/brawler/env_bush.glb",
+      "dimensions_blender_xyz_m": [
+        3.0695,
+        1.5317,
+        0.8835
+      ],
+      "dimensions_godot_xyz_m": [
+        3.0695,
+        0.8835,
+        1.5317
+      ],
+      "triangles": 1464,
+      "vertices": 792,
+      "material_slots": 1,
+      "materials": [
+        "brawler_plant.001"
+      ],
+      "origin": "ground, module centre; tree rooted at trunk",
+      "source_front": "+Y",
+      "source_up": "+Z",
+      "engine_front": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "opaque": true,
+      "material_roughness_range": [
+        0.77,
+        0.84
+      ],
+      "metallic_range": [
+        0.02,
+        0.05
+      ]
+    },
+    {
+      "id": "env_target_dummy",
+      "source": "art/source/brawler/env_target_dummy.blend",
+      "export": "art/export/brawler/env_target_dummy.glb",
+      "game_file": "game/assets/models/brawler/env_target_dummy.glb",
+      "dimensions_blender_xyz_m": [
+        1.3607,
+        0.731,
+        1.75
+      ],
+      "dimensions_godot_xyz_m": [
+        1.3607,
+        1.75,
+        0.731
+      ],
+      "triangles": 1940,
+      "vertices": 1012,
+      "material_slots": 2,
+      "materials": [
+        "brawler_painted.010",
+        "brawler_crystal.005"
+      ],
+      "origin": "ground, module centre; tree rooted at trunk",
+      "source_front": "+Y",
+      "source_up": "+Z",
+      "engine_front": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "opaque": true,
+      "material_roughness_range": [
+        0.77,
+        0.84
+      ],
+      "metallic_range": [
+        0.02,
+        0.05
+      ]
+    }
+  ],
+  "qa_images": [
+    "work/art/brawler/env_brawler_contact_sheet.png"
+  ],
+  "validated_constraints": [
+    "pavilion below 10000 triangles",
+    "tree below 5000 triangles",
+    "at most 4 materials per module",
+    "opaque materials",
+    "vertex colours exported",
+    "roughness 0.77 to 0.84",
+    "metallic 0.02 to 0.05"
+  ],
+  "limitations": [
+    "No baked lighting, collision, grass concealment logic or gameplay semantics",
+    "No copied characters, logos or proprietary meshes; geometry is authored by this script"
+  ]
+}

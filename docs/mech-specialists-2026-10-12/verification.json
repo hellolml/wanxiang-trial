@@ -1,0 +1,67 @@
+{
+  "revision": 99,
+  "scope": [
+    "Interceptor armoured tracking optics, protected capacitors and mounted refit mirrors",
+    "Minigun stationary housing, rotating barrel clusters and dual-weapon refit",
+    "Shared layered armour, hydraulics and grounded walking legs"
+  ],
+  "tests": {
+    "passed": 20,
+    "failed": 0,
+    "log": "work/mech-specialists99-tests.log"
+  },
+  "browserErrors": [],
+  "costs": {
+    "interceptor_mech": {
+      "inspection": [
+        13960,
+        17196,
+        22376
+      ],
+      "tactical": [
+        {
+          "triangles": 9628,
+          "drawCalls": 1,
+          "muzzles": 1
+        },
+        {
+          "triangles": 11336,
+          "drawCalls": 1,
+          "muzzles": 2
+        },
+        {
+          "triangles": 12520,
+          "drawCalls": 1,
+          "muzzles": 3
+        }
+      ]
+    },
+    "minigun_mech": {
+      "inspection": [
+        16192,
+        16704,
+        26324
+      ],
+      "tactical": [
+        {
+          "triangles": 10268,
+          "drawCalls": 1,
+          "muzzles": 1
+        },
+        {
+          "triangles": 10524,
+          "drawCalls": 1,
+          "muzzles": 1
+        },
+        {
+          "triangles": 13495,
+          "drawCalls": 1,
+          "muzzles": 2
+        }
+      ]
+    }
+  },
+  "apkRepackaged": false,
+  "physicalAndroidTested": false,
+  "fullRosterComplete": false
+}

@@ -1,0 +1,108 @@
+{
+  "approved_reference": "art/concepts/polish-v0.11/02-heroes-artifacts.png",
+  "assets": [
+    {
+      "id": "char_pan",
+      "source": "art/source/polish/char_pan.blend",
+      "export": "art/export/polish/char_pan.glb",
+      "game": "game/assets/models/polish/char_pan.glb",
+      "triangles": 54772,
+      "materials": 5,
+      "texture_strategy": "embedded sRGB palette PNG; no COLOR_0 dependency",
+      "dimensions_source_xyz": [
+        1.6151387691497803,
+        0.8099870681762695,
+        2.2488441467285156
+      ],
+      "bones": 20,
+      "source_forward": "+Y",
+      "godot_forward": "-Z",
+      "origin": "feet center",
+      "animations": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "run",
+          "seconds": 0.8,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "seconds": 0.6,
+          "loop": false
+        },
+        {
+          "name": "block_enter",
+          "seconds": 0.26666666666666666,
+          "loop": false
+        },
+        {
+          "name": "block_loop",
+          "seconds": 1.3333333333333333,
+          "loop": true
+        },
+        {
+          "name": "block_hit",
+          "seconds": 0.26666666666666666,
+          "loop": false
+        },
+        {
+          "name": "block_exit",
+          "seconds": 0.26666666666666666,
+          "loop": false
+        },
+        {
+          "name": "dash",
+          "seconds": 0.5,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "seconds": 0.4,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "seconds": 1.2,
+          "loop": false
+        }
+      ],
+      "exported_animation_names": [
+        "attack",
+        "block_enter",
+        "block_exit",
+        "block_hit",
+        "block_loop",
+        "dash",
+        "death",
+        "hurt",
+        "idle",
+        "run"
+      ]
+    },
+    {
+      "id": "shield_pan",
+      "source": "art/source/polish/shield_pan.blend",
+      "export": "art/export/polish/shield_pan.glb",
+      "game": "game/assets/models/polish/shield_pan.glb",
+      "triangles": 6992,
+      "materials": 3,
+      "texture_strategy": "embedded sRGB palette PNG; no COLOR_0 dependency",
+      "dimensions_source_xyz": [
+        0.7394424676895142,
+        0.4155159592628479,
+        1.5477250814437866
+      ],
+      "bones": 0,
+      "source_forward": "+Y",
+      "godot_forward": "-Z",
+      "origin": "grip",
+      "animations": [],
+      "exported_animation_names": []
+    }
+  ],
+  "note": "First modeled interpretation; same 20-bone/10-animation contract, gradient atlas and layered geometry."
+}

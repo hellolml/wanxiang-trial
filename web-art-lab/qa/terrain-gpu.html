@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>地形 GPU 对照 · 开发验收</title>
+ <style>body{margin:0;padding:20px;background:#182c2a;color:#e6eee7;font:14px/1.6 system-ui,sans-serif}main{max-width:1100px;margin:auto}h1{font-size:21px;margin:0}p{color:#bed0c8}button,select{font:inherit;background:#304a40;color:inherit;border:1px solid #779487;border-radius:5px;padding:10px;margin:4px}button:disabled{opacity:.45}#stage{width:844px;height:390px;max-width:100%;background:#244039;overflow:hidden;margin:16px 0}canvas{display:block;width:100%;height:100%}pre{background:#11221d;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:500px;overflow:auto}#status{color:#e6d6a0}a{color:#b9dfce}</style>
+</head>
+<body><main>
+ <h1>青玉河谷 · 地形 GPU 对照</h1>
+ <p>开发验收工具，不进入发布包。真实地形、材质和手机均衡渲染配置；只隔离地形，不含单位、模拟或迷雾。桌面结果不代表手机 FPS、温升或耗电。</p>
+ <label>预览镜头 <select id="camera"><option value="home">总部近景</option><option value="bridge">桥岸</option><option value="sea">海岛</option><option value="overview">全图</option></select></label>
+ <label>对照组 <select id="test-set"><option value="gated">零贡献着色跳过</option><option value="layout">共享计算与64米分块</option></select></label>
+ <button id="run" disabled>运行三组对照（约5分钟）</button>
+ <button id="stop" disabled>停止采样</button>
+ <a href="../">返回游戏</a>
+ <p id="status" role="status">创建两套实际地形并预热材质…</p>
+ <div id="stage"></div>
+ <p>全部使用96米基线对照，可选择零贡献着色跳过，或共享计算/64米分块试验。固定水面时刻及绘制尺寸；相同镜头、像素、灯光和阴影节奏。异步 GPU 查询，结果无效时不填0；切后台会取消。像素检查是单次验收读回，不计入性能。</p>
+ <pre id="result">尚无结果</pre>
+</main><script type="module" src="./terrain-gpu.js"></script></body>
+</html>

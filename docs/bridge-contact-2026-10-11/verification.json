@@ -1,0 +1,16 @@
+{
+  "revision": 90,
+  "fix": "Re-evaluate land-contact heights after bevel displacement and corner trimming, using the actual ramp at the new X/Z point.",
+  "evidence": {
+    "previousContactExcessMeters": "0.20 to 0.54",
+    "contactRegression": "2 and 32 seat maps; rendered ray hits and scenery heights match ground within 1 mm at sampled contacts",
+    "testsPassed": 19,
+    "build": "passed",
+    "runtimeErrors": [],
+    "screenshots": [
+      "bridgehead.png",
+      "east-bank.png"
+    ]
+  },
+  "remaining": "Complete reference-quality map and roster art are still unfinished. This change is not included in Android v0.64."
+}

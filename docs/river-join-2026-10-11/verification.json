@@ -1,0 +1,13 @@
+{
+  "revision": 92,
+  "testsPassed": 40,
+  "testsFailed": 0,
+  "apkVersion": "0.65.0",
+  "notes": [
+    "Exact boundary roots replace linear shoreline approximations",
+    "All 82 and 90 dry shore navigation cells checked for two and 32 seats",
+    "Raised bridge ramp normals retained; normalized upward faces verified",
+    "Whole map draw and triangle budget regression passed"
+  ],
+  "remaining": "The complete map and unit roster still need further refinement to reach the B reference."
+}

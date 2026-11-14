@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>单位骨骼着色对照 · 开发验收</title>
+<style>body{margin:0;padding:20px;background:#182c2a;color:#e6eee7;font:14px/1.6 system-ui,sans-serif}main{max-width:1100px;margin:auto}h1{font-size:21px;margin:0}p{color:#bed0c8}button{font:inherit;background:#304a40;color:inherit;border:1px solid #779487;border-radius:5px;padding:10px;margin:4px}button:disabled{opacity:.45}#stage{width:844px;height:390px;max-width:100%;background:#244039;overflow:hidden;margin:16px 0}canvas{display:block;width:100%;height:100%}pre{background:#11221d;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:500px;overflow:auto}#status{color:#e6d6a0}a{color:#b9dfce}</style></head>
+<body><main><h1>单位骨骼着色 · 同画面对照</h1><p>开发夹具，不进入发布包。真实青玉河谷、20个可控单位、手机均衡画质、实际近景与中景模型；固定移动后的姿态。不是手机 FPS、温升或耗电测量。</p>
+<button id="run" disabled>运行三轮对照（约2分钟）</button><button id="stop" disabled>停止</button><a href="../">返回游戏</a><p id="status" role="status">准备实际模型…</p><div id="stage"></div>
+<p>分别测完整战场与仅单位；统一像素、镜头、材质、光照和12Hz阴影。原四权重算法与单骨骼变体使用相同几何和骨骼。同步读取最终后处理画面只用于像素核对，不计入时间；GPU 查询无效不会记作0，切后台取消。</p><pre id="result">尚无结果</pre></main><script type="module" src="./rigid-skinning.js"></script></body></html>

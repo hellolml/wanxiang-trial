@@ -1,0 +1,144 @@
+{
+  "generator": "tools/blender/build_brawler_character.py",
+  "blender_version": "5.2.1 LTS",
+  "design": "Original PAN; chunky cartoon shape language with approximately 3.2 head proportions",
+  "head_including_hair_m": 0.68,
+  "palette": "cyan blue jacket, cream insert, coral collar, deep blue pants, gold-rim turquoise shield",
+  "assets": [
+    {
+      "id": "char_pan",
+      "source": "art/source/brawler/char_pan.blend",
+      "export": "art/export/brawler/char_pan.glb",
+      "game": "game/assets/models/brawler/char_pan.glb",
+      "triangles": 42316,
+      "materials": 5,
+      "texture_strategy": "embedded sRGB palette PNG; no COLOR_0 dependency",
+      "dimensions_source_xyz": [
+        1.592381238937378,
+        0.5406824946403503,
+        2.129563093185425
+      ],
+      "bones": 20,
+      "source_forward": "+Y",
+      "godot_forward": "-Z",
+      "origin": "feet center",
+      "animations": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "run",
+          "seconds": 0.8,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "seconds": 0.6,
+          "loop": false
+        },
+        {
+          "name": "block_enter",
+          "seconds": 0.26666666666666666,
+          "loop": false
+        },
+        {
+          "name": "block_loop",
+          "seconds": 1.3333333333333333,
+          "loop": true
+        },
+        {
+          "name": "block_hit",
+          "seconds": 0.26666666666666666,
+          "loop": false
+        },
+        {
+          "name": "block_exit",
+          "seconds": 0.26666666666666666,
+          "loop": false
+        },
+        {
+          "name": "dash",
+          "seconds": 0.5,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "seconds": 0.4,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "seconds": 1.2,
+          "loop": false
+        }
+      ],
+      "exported_animation_names": [
+        "attack",
+        "block_enter",
+        "block_exit",
+        "block_hit",
+        "block_loop",
+        "dash",
+        "death",
+        "hurt",
+        "idle",
+        "run"
+      ]
+    },
+    {
+      "id": "shield_pan",
+      "source": "art/source/brawler/shield_pan.blend",
+      "export": "art/export/brawler/shield_pan.glb",
+      "game": "game/assets/models/brawler/shield_pan.glb",
+      "triangles": 1812,
+      "materials": 3,
+      "texture_strategy": "embedded sRGB palette PNG; no COLOR_0 dependency",
+      "dimensions_source_xyz": [
+        0.6331053972244263,
+        0.28460901975631714,
+        1.1538212299346924
+      ],
+      "bones": 0,
+      "source_forward": "+Y",
+      "godot_forward": "-Z",
+      "origin": "grip",
+      "animations": [],
+      "exported_animation_names": []
+    }
+  ],
+  "notes": [
+    "Five large hair locks; white eyes, black pupils, thick brows; enlarged closed gloves and thick boots.",
+    "All primitives have the same Palette UV layer; packed sRGB texture avoids vertex-color renderer differences.",
+    "Torso and knee blending; shield articulation follows its grip; in-place animation without root displacement."
+  ],
+  "qa": {
+    "rendered_views": [
+      "char_three_quarter.png",
+      "char_front.png",
+      "char_side.png",
+      "char_face.png",
+      "char_block_loop.png",
+      "char_run.png",
+      "char_death.png",
+      "char_portrait.png"
+    ],
+    "portrait": {
+      "pixels": [
+        1024,
+        1024
+      ],
+      "source": "direct Blender render of the final model",
+      "background": "solid deep indigo"
+    },
+    "death_clearance": {
+      "frames_checked": 37,
+      "minimum_world_z_m": 0.0009999703615903854
+    },
+    "pose_samples": "Five key samples per animation; shield glove alignment and dash clearance corrected.",
+    "godot_rig_check": "Godot 4.7.2 deferred GLTFDocument loading: 20 bones and 10 nonempty playable clips.",
+    "palette_check": "All GLB material surfaces reference packed base-color PNG textures and TEXCOORD_0.",
+    "copies_match": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "version": "0.50.0",
+  "tests": {
+    "passed": 655,
+    "failed": 0
+  },
+  "browserPreview": "Android branch at 896x414; not a physical handset",
+  "checked": [
+    "lobby buttons equal top and height",
+    "gallery base navigation returns lobby",
+    "fresh skirmish/practice defaults to jade-valley",
+    "Android create form visible and reachable by scrolling",
+    "default valley starts successfully with zero console errors"
+  ],
+  "networkLimitation": "Android creates rooms on a reachable external authoritative server; does not run the server locally",
+  "apk": "/Users/mingliaoli/code/wanxiang-trial/builds/android/WanxiangLegion-v0.50-android-universal.apk",
+  "sha256": "d121778f0a1c182b4f10f2cfb02bf9bc17a521da6cb854f477531e89a319adad",
+  "packagedFrontendFiles": 46
+}

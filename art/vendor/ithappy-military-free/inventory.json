@@ -1,0 +1,244 @@
+{
+  "assetCount": 34,
+  "trianglesTotal": 25641,
+  "assets": [
+    {
+      "file": "Machine_gun_004.glb",
+      "bytes": 273228,
+      "triangles": 426,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Machine_gun_005.glb",
+      "bytes": 269156,
+      "triangles": 376,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Generator_004.glb",
+      "bytes": 290996,
+      "triangles": 808,
+      "nodes": 3,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Barrier_008.glb",
+      "bytes": 251392,
+      "triangles": 60,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Box_003.glb",
+      "bytes": 284472,
+      "triangles": 604,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Tent_010.glb",
+      "bytes": 284248,
+      "triangles": 804,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Barrier_009.glb",
+      "bytes": 251400,
+      "triangles": 60,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Door_003.glb",
+      "bytes": 253704,
+      "triangles": 66,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Cactus_001.glb",
+      "bytes": 252752,
+      "triangles": 56,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Mortar_001.glb",
+      "bytes": 282092,
+      "triangles": 726,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Tire_001.glb",
+      "bytes": 252312,
+      "triangles": 112,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Box_005.glb",
+      "bytes": 3239984,
+      "triangles": 200,
+      "nodes": 1,
+      "embeddedImages": 2
+    },
+    {
+      "file": "Tent_002.glb",
+      "bytes": 3276964,
+      "triangles": 1322,
+      "nodes": 1,
+      "embeddedImages": 2
+    },
+    {
+      "file": "Cactus_002.glb",
+      "bytes": 258964,
+      "triangles": 152,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Conditioner_002.glb",
+      "bytes": 293248,
+      "triangles": 930,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Grass_003.glb",
+      "bytes": 277636,
+      "triangles": 448,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Helicopter_001.glb",
+      "bytes": 362116,
+      "triangles": 2264,
+      "nodes": 3,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Grass_008.glb",
+      "bytes": 315320,
+      "triangles": 968,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Target_002.glb",
+      "bytes": 254060,
+      "triangles": 82,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Target_001.glb",
+      "bytes": 258356,
+      "triangles": 200,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Protection_001.glb",
+      "bytes": 255408,
+      "triangles": 156,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Table_002.glb",
+      "bytes": 286892,
+      "triangles": 900,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Radiostation_001.glb",
+      "bytes": 3309156,
+      "triangles": 1398,
+      "nodes": 1,
+      "embeddedImages": 2
+    },
+    {
+      "file": "Hummer_003.glb",
+      "bytes": 385656,
+      "triangles": 2748,
+      "nodes": 5,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Barrier_015.glb",
+      "bytes": 253668,
+      "triangles": 123,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Box_022.glb",
+      "bytes": 3238192,
+      "triangles": 195,
+      "nodes": 1,
+      "embeddedImages": 2
+    },
+    {
+      "file": "Hedgehog_001.glb",
+      "bytes": 254460,
+      "triangles": 84,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Barrier_004.glb",
+      "bytes": 253644,
+      "triangles": 119,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Tires_001.glb",
+      "bytes": 255668,
+      "triangles": 238,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Tank_006.glb",
+      "bytes": 3208692,
+      "triangles": 4638,
+      "nodes": 21,
+      "embeddedImages": 2
+    },
+    {
+      "file": "Barrier_007.glb",
+      "bytes": 294588,
+      "triangles": 1320,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Barrier_006.glb",
+      "bytes": 302812,
+      "triangles": 1560,
+      "nodes": 1,
+      "embeddedImages": 1
+    },
+    {
+      "file": "Tower_003.glb",
+      "bytes": 3309336,
+      "triangles": 1314,
+      "nodes": 1,
+      "embeddedImages": 2
+    },
+    {
+      "file": "Barrel_005.glb",
+      "bytes": 256212,
+      "triangles": 184,
+      "nodes": 1,
+      "embeddedImages": 1
+    }
+  ]
+}

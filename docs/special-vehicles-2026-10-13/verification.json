@@ -1,0 +1,74 @@
+{
+  "revision": 104,
+  "scope": [
+    "cryo",
+    "base_vehicle"
+  ],
+  "tests": {
+    "passed": 19,
+    "failed": 0,
+    "log": "work/special104-tests.log"
+  },
+  "build": "passed",
+  "browserErrors": [],
+  "visualReview": "Both models inspected at Mk I–III in landscape game gallery",
+  "animationChecks": [
+    "cryo muzzle follows pressure recoil",
+    "base vehicle mast unfolds with actual deployJob progress",
+    "four support pads contact ground at full deployment",
+    "tactical rigid animation packing"
+  ],
+  "costs": {
+    "cryo": {
+      "inspection": [
+        9287,
+        9863,
+        11171
+      ],
+      "tactical": [
+        {
+          "triangles": 7907,
+          "drawCalls": 1,
+          "muzzles": 1
+        },
+        {
+          "triangles": 8483,
+          "drawCalls": 1,
+          "muzzles": 1
+        },
+        {
+          "triangles": 9143,
+          "drawCalls": 1,
+          "muzzles": 1
+        }
+      ]
+    },
+    "base_vehicle": {
+      "inspection": [
+        18419,
+        18851,
+        19319
+      ],
+      "tactical": [
+        {
+          "triangles": 8295,
+          "drawCalls": 1,
+          "muzzles": 0
+        },
+        {
+          "triangles": 8727,
+          "drawCalls": 1,
+          "muzzles": 0
+        },
+        {
+          "triangles": 9195,
+          "drawCalls": 1,
+          "muzzles": 0
+        }
+      ]
+    }
+  },
+  "physicalAndroidTested": false,
+  "apkRepackaged": false,
+  "fullRosterComplete": false
+}

@@ -1,0 +1,26 @@
+{
+  "revision": 89,
+  "change": "Remove meadow-coincident woodland cliff tops outside river banks; allow 2 cm relief interpolation tolerance. Keep elevated shoulders and existing underlying meadow.",
+  "tests": {
+    "woodlandCliffReliefCompound": 18,
+    "navigationAndWoodlandEarlier": 4,
+    "build": "passed"
+  },
+  "runtime": {
+    "viewport": "1280x720",
+    "map": "jade-valley",
+    "fog": false,
+    "consoleErrors": [],
+    "screenshots": [
+      "before.png",
+      "after.png",
+      "bridgehead.png"
+    ]
+  },
+  "limitations": [
+    "Reference art standard not reached.",
+    "Some woodland tonal boundaries remain where the rock surface is genuinely raised.",
+    "Bridgehead image exposes a thin dark triangular shape near the northern railing approach; investigate next.",
+    "Not included in previously delivered Android v0.64."
+  ]
+}

@@ -1,0 +1,93 @@
+<div id="realm-combos-design">
+  <div class="viz-controls">
+    <label class="form-label" for="realm-combos-choice">联动设计示意
+      <select class="form-select" id="realm-combos-choice">
+        <option value="guard">① 盾卫 · 雷网反击</option>
+        <option value="ranger">② 游侠 · 霜箭返航</option>
+        <option value="dancer">③ 影舞 · 磁引焦影</option>
+      </select>
+    </label>
+  </div>
+  <div class="realm-chain" id="realm-combos-chain" role="list" aria-label="技能与模块的触发顺序" aria-live="polite">
+    <div class="realm-step" role="listitem"><span class="text-small text-muted">技能</span><div>架盾，阻挡投射物</div></div>
+    <span class="realm-arrow" aria-hidden="true">→</span>
+    <div class="realm-step" role="listitem"><span class="text-small text-muted">模块 · 蓄雷钉</span><div>阻挡后存储电荷，最多 3 层</div></div>
+    <span class="realm-arrow" aria-hidden="true">→</span>
+    <div class="realm-step" role="listitem"><span class="text-small text-muted">主动释放</span><div>松开架盾，释放 1 条电弧</div></div>
+    <span class="realm-arrow" aria-hidden="true">→</span>
+    <div class="realm-step" role="listitem"><span class="text-small text-muted">模块 · 导体图腾</span><div>电弧沿自己的图腾跳跃</div></div>
+  </div>
+  <div class="text-small text-muted" id="realm-combos-detail">结果：把防守转成可布置的雷网；最多跳跃 2 次，不重复命中。</div>
+</div>
+<style>
+  #realm-combos-design { min-width: 0; }
+  #realm-combos-design .realm-chain { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; margin: 20px 0; }
+  #realm-combos-design .realm-step { min-width: 0; overflow-wrap: anywhere; }
+  #realm-combos-design .realm-arrow { color: var(--muted-foreground); }
+  @media (max-width: 560px) {
+    #realm-combos-design .realm-chain { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    #realm-combos-design .realm-arrow { justify-self: start; transform: rotate(90deg); }
+  }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('realm-combos-design');
+  const choice = root.querySelector('#realm-combos-choice');
+  const chain = root.querySelector('#realm-combos-chain');
+  const detail = root.querySelector('#realm-combos-detail');
+  const builds = {
+    guard: {
+      steps: [
+        ['技能', '架盾，阻挡投射物'],
+        ['模块 · 蓄雷钉', '阻挡后存储电荷，最多 3 层'],
+        ['主动释放', '松开架盾，释放 1 条电弧'],
+        ['模块 · 导体图腾', '电弧沿自己的图腾跳跃']
+      ],
+      detail: '结果：把防守转成可布置的雷网；最多跳跃 2 次，不重复命中。'
+    },
+    ranger: {
+      steps: [
+        ['技能', '射出一枚箭'],
+        ['模块 · 折返羽', '箭返回，每目标去、回各最多 1 击'],
+        ['模块 · 霜芯', '箭命中时附着减速'],
+        ['模块 · 返航', '归途拾取沿路己方可拾取的经验碎片']
+      ],
+      detail: '结果：回收碎片的路线，也成为可以走位躲开的减速射线。'
+    },
+    dancer: {
+      steps: [
+        ['技能', '冲刺，留下残影'],
+        ['模块 · 焦影', '残影延迟爆炸'],
+        ['模块 · 磁核', '爆炸前短暂吸附附近敌人'],
+        ['形成的效果', '残影成为可躲避的爆点']
+      ],
+      detail: '结果：用冲刺路径布置爆点；同一目标有吸附抗性窗口。'
+    }
+  };
+  const render = () => {
+    const build = builds[choice.value];
+    chain.replaceChildren();
+    build.steps.forEach(([label, text], index) => {
+      if (index > 0) {
+        const arrow = document.createElement('span');
+        arrow.className = 'realm-arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '→';
+        chain.append(arrow);
+      }
+      const step = document.createElement('div');
+      step.className = 'realm-step';
+      step.setAttribute('role', 'listitem');
+      const labelNode = document.createElement('span');
+      labelNode.className = 'text-small text-muted';
+      labelNode.textContent = label;
+      const textNode = document.createElement('div');
+      textNode.textContent = text;
+      step.append(labelNode, textNode);
+      chain.append(step);
+    });
+    detail.textContent = build.detail;
+  };
+  choice.addEventListener('change', render);
+})();
+</script>

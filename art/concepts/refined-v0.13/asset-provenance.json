@@ -1,0 +1,26 @@
+{
+  "date": "2026-09-15",
+  "fallback_used": false,
+  "notes": "Prompt briefs summarize the requests; generated originals are retained unchanged. Runtime crops use AtlasTexture.",
+  "generated_assets": [
+    {
+      "file": "game/assets/ui/polish-v013/lobby-background.png",
+      "tool": "built-in image_gen.imagegen",
+      "source_reference": "art/concepts/refined-v0.13/reference-lobby.png",
+      "prompt_brief": "以用户提供的东方庭门大厅为参考，生成无文字、无按钮的游戏大厅背景；左侧白石青瓦庭门、青玉机关、日光与远山；右侧约 36% 及底部约 12% 为深海军蓝留白，供实际 UI 覆盖。",
+      "original_output": "/Users/mingliaoli/.codex/generated_images/01a093bd-1a76-7102-999a-4914eba85eaa/exec-4fdd58dc-b656-4b99-8251-3ad1d88a8739.png",
+      "usage": "2D lobby art below native Godot controls; not a realtime 3D environment"
+    },
+    {
+      "file": "game/assets/ui/polish-v013/hero-portraits.png",
+      "tool": "built-in image_gen.imagegen",
+      "source_reference": "art/concepts/refined-v0.13/reference-heroes.png",
+      "prompt_brief": "将已确认的磐、弦、灯三名 Q 版角色制作成无文字的全身立绘素材，保留深蓝、象牙白、珊瑚红、古铜与青玉的服饰配色；磐带青玉大盾，弦带弓箭和围巾，灯带护目镜头盔、工具与反应器；浅象牙背景，人物分列，完整身体。",
+      "original_output": "/Users/mingliaoli/.codex/generated_images/01a093bd-1a76-7102-999a-4914eba85eaa/exec-c738fdb2-e84e-45cf-b474-f177c710b1f7.png",
+      "usage": "2D character art and portrait atlas; separate from actual 3D model tab"
+    }
+  ],
+  "model_assets": "art/export/refined/*-manifest.json",
+  "model_icons": "26 transparent native Godot renders of actual GLB assets, tools/render_refined_icons.gd",
+  "title_font": "Noto Serif SC 600 glyph subset from Google Fonts; assets/fonts/OFL-NotoSerifCJK.txt; full CJK sans fallback retained"
+}

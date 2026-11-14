@@ -1,0 +1,85 @@
+{
+  "id": "char_deng",
+  "source": "art/source/heroes-v015/char_deng.blend",
+  "export": "art/export/heroes-v015/char_deng.glb",
+  "game": "game/assets/models/heroes-v015/char_deng.glb",
+  "triangles": 147888,
+  "materials": 7,
+  "texture_strategy": "Dedicated 1024 face albedo and normal; separate 2048 body albedo and normal; all four images embedded in GLB.",
+  "dimensions_source_xyz": [
+    1.2778187990188599,
+    0.6667199730873108,
+    2.1825287342071533
+  ],
+  "bones": 20,
+  "source_forward": "+Y",
+  "godot_forward": "-Z",
+  "origin": "feet center",
+  "animations": [
+    {
+      "name": "idle",
+      "seconds": 2.0,
+      "loop": true
+    },
+    {
+      "name": "run",
+      "seconds": 0.8,
+      "loop": true
+    },
+    {
+      "name": "attack",
+      "seconds": 0.6,
+      "loop": false
+    },
+    {
+      "name": "block_enter",
+      "seconds": 0.26666666666666666,
+      "loop": false
+    },
+    {
+      "name": "block_loop",
+      "seconds": 1.3333333333333333,
+      "loop": true
+    },
+    {
+      "name": "block_hit",
+      "seconds": 0.26666666666666666,
+      "loop": false
+    },
+    {
+      "name": "block_exit",
+      "seconds": 0.26666666666666666,
+      "loop": false
+    },
+    {
+      "name": "dash",
+      "seconds": 0.5,
+      "loop": false
+    },
+    {
+      "name": "hurt",
+      "seconds": 0.4,
+      "loop": false
+    },
+    {
+      "name": "death",
+      "seconds": 1.2,
+      "loop": false
+    }
+  ],
+  "exported_animation_names": [
+    "attack",
+    "block_enter",
+    "block_exit",
+    "block_hit",
+    "block_loop",
+    "dash",
+    "death",
+    "hurt",
+    "idle",
+    "run"
+  ],
+  "face_texture_provenance": "art/source/heroes-v015/face-texture-provenance.md",
+  "build_version": "0.15",
+  "glb_sha256": "c90892dd89bd66278d5d7c8b96cb3a09b46bdb50c5fb64486a8df4426b75b48e"
+}

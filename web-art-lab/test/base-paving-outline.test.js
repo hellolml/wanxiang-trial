@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {basePavingOutline,basePavingRects} from '../src/rts/base-paving.js';import {createMapWorld} from '../src/rts/maps.js';
+test('connected base curb omits internal factory and oil-lane boundaries',()=>{
+ const world={...createMapWorld('jade-valley',2),layoutRevision:12},base=world.spawnLocations[0],segments=basePavingOutline(world,base);assert.ok(segments.length>8);let total=0;for(const {a,b} of segments){assert.ok([a.x,a.z,b.x,b.z].every(Number.isFinite));total+=Math.hypot(b.x-a.x,b.z-a.z);const p={x:(a.x+b.x)/2,z:(a.z+b.z)/2};for(const r of basePavingRects(world,base))assert.ok(!(p.x>r.minX+r.cut&&p.x<r.maxX-r.cut&&p.z>r.minZ+r.cut&&p.z<r.maxZ-r.cut),'curb crosses a paved interior');}assert.ok(total>45&&total<90);assert.ok(!segments.some(({a,b})=>Math.abs(a.x-base.x+2.5)<1e-7&&Math.abs(b.x-base.x+2.5)<1e-7&&Math.min(a.z,b.z)>base.z+9.4));
+});

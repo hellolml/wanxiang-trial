@@ -1,0 +1,35 @@
+{
+  "artRevision": 80,
+  "unit": "battleship",
+  "scope": "新舰体、分层舰桥、独立主炮及升级设备；保持军绿色与局部阵营标识",
+  "tests": {
+    "passed": 47,
+    "failed": 0,
+    "log": "work/battleship80-regression.log"
+  },
+  "buildLog": "work/battleship80-build.log",
+  "modelTriangles": [
+    14941,
+    15641,
+    17433
+  ],
+  "battleDraws": [
+    1,
+    1,
+    1
+  ],
+  "weaponMuzzles": [
+    2,
+    2,
+    3
+  ],
+  "runtimeInspection": {
+    "mk1": "mk1.png",
+    "mk3": "mk3.png",
+    "weaponPreviewClicked": true,
+    "consoleErrors": []
+  },
+  "includedInAndroidV062": false,
+  "referenceFidelityComplete": false,
+  "remaining": "仍需统一其他旧兵种并继续打磨地图整体美术；当前不宣称达到参考图标准"
+}

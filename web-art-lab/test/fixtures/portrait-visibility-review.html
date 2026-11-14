@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>兵种图标可见性验收</title>
+<style>
+body{font:16px system-ui;background:#142b32;color:#ecf3ed;padding:24px}button{padding:12px;margin:8px}section{display:flex;gap:16px;margin:24px 0}section[hidden]{display:none!important}section.scroll{display:block;height:190px;width:230px;overflow:auto}figure{margin:0;background:#27424a;padding:12px}img{display:block;width:192px;height:144px}output{display:block;margin:18px 0}
+</style>
+<h1>兵种图标可见性验收</h1>
+<p>隐藏面板不应生成 PNG；显示后使用游戏自身模型生成，关闭后保留缓存。</p>
+<button id="show">显示面板</button><button id="hide">隐藏面板</button><button id="replace">替换为海军图标</button>
+<button id="scroll">滚动检查</button>
+<output id="state">已加载 PNG：0</output>
+<section id="panel" hidden></section>
+<script type="module">
+import {createUnitPortraits,unitPortraitMarkup} from '../../src/rts/unit-portraits.js';
+const panel=document.querySelector('#panel'),state=document.querySelector('#state'),portraits=createUnitPortraits();
+let loaded=0;
+function populate(kinds){panel.innerHTML=kinds.map(id=>`<figure>${unitPortraitMarkup(id)}<figcaption>${id}</figcaption></figure>`).join('');portraits.hydrate(panel);}
+panel.addEventListener('load',event=>{if(event.target.getAttribute('src')?.startsWith('data:image/png'))state.textContent=`已加载 PNG：${++loaded}`;},true);
+document.querySelector('#show').onclick=()=>{panel.hidden=false;};
+document.querySelector('#hide').onclick=()=>{panel.hidden=true;};
+document.querySelector('#replace').onclick=()=>{panel.hidden=true;populate(['frigate','patrol','submarine']);};
+document.querySelector('#scroll').onclick=()=>{panel.className='scroll';panel.hidden=false;populate(['interceptor','artillery','builder']);};
+populate(['tank','hq','carrier']);
+window.addEventListener('pagehide',()=>portraits.dispose(),{once:true});
+</script>
+</html>

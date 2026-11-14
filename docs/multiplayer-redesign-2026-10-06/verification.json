@@ -1,0 +1,32 @@
+{
+  "features": [
+    "public room directory",
+    "private invitations and optional PBKDF2 passwords",
+    "host map/fog/lock editing",
+    "mixed humans and AI, teams and 32 seats",
+    "Android LAN authoritative worker and native HTTP hosting",
+    "Android UDP LAN discovery",
+    "desktop LAN discovery advertising"
+  ],
+  "validation": {
+    "full_regression_passed": 663,
+    "frontend_build": "passed",
+    "android_native_compile": "passed",
+    "browser": "2 humans + 3 AI; public discovery, join, ready and battle start verified",
+    "landscape_preview": [
+      896,
+      414
+    ]
+  },
+  "limits": [
+    "Internet lobby/relay not deployed",
+    "Two physical Android devices not yet tested",
+    "Android host must remain in foreground",
+    "Existing v0.53 APK unchanged; new source not packaged"
+  ],
+  "screenshots": [
+    "desktop-room.png",
+    "mobile-room.png",
+    "mobile-browser.png"
+  ]
+}

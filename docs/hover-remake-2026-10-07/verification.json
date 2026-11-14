@@ -1,0 +1,23 @@
+{
+  "scope": "hover air-cushion tank remake, all three tiers, neutral olive military material with separate team identification",
+  "modelSource": "web-art-lab/src/art/military-hover.js",
+  "tests": {
+    "passed": 13,
+    "log": "work/hover52-tests.log",
+    "includes": "50 units / 3 levels army finish and LOD, packing, muzzle/recoil, moving propellers, finite geometry and tier bounds, upgrades and purchase portraits"
+  },
+  "costsLog": "work/hover52-costs.log",
+  "buildLog": "work/hover52-build.log",
+  "runtime": {
+    "gallery": "hover",
+    "levelsViewed": [
+      1,
+      3
+    ],
+    "firingPreview": true,
+    "movementPreview": true,
+    "consoleErrors": []
+  },
+  "fullReferenceQualityAchieved": false,
+  "androidPackage": "v0.56 predates this model, rock and vegetation revision"
+}

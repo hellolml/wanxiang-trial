@@ -1,0 +1,3 @@
+Generated with built-in image_gen, editing jade-tank-v042.png.
+Prompt: Simplify jade tank Android launcher icon. Smaller centered complete tank with balanced negative space, normal elevated three-quarter perspective, proportionate turret and slim barrel. Smooth teal enamel armor, few major beveled plates, restrained brass accents, recognizable tracks, quiet navy background and gentle studio light. No cracks, rivets, microtexture, ornament or glowing halo; no text, border or rounded corners.
+Output: jade-tank-v043.png. Android raster 512px; adaptive inset 3%.

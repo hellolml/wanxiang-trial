@@ -1,0 +1,34 @@
+{
+  "artRevision": 81,
+  "unit": "landing_craft",
+  "scope": "浅吃水宽船身、真实开放载运甲板、艏门与三级双侧坡道、军绿色涂装及局部阵营标识",
+  "tests": {
+    "passed": 46,
+    "failed": 0,
+    "log": "work/landing-craft81-regression.log"
+  },
+  "buildLog": "work/landing-craft81-build.log",
+  "modelTriangles": [
+    15708,
+    16680,
+    17024
+  ],
+  "battleDraws": [
+    1,
+    1,
+    1
+  ],
+  "transportCapacity": [
+    8,
+    10,
+    12
+  ],
+  "runtimeInspection": {
+    "mk3Closed": "mk3-closed.png",
+    "mk3Unloading": "mk3-unloading.png",
+    "galleryLoadingPreview": true
+  },
+  "includedInAndroidV062": false,
+  "referenceFidelityComplete": false,
+  "remaining": "航空母舰等旧模型仍需重制，地图整体精细程度仍需继续打磨"
+}

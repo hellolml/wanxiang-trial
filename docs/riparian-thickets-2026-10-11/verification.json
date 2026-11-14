@@ -1,0 +1,51 @@
+{
+  "revision": 77,
+  "changes": [
+    "larger clustered riparian and woodland shrubs",
+    "broader leaves with taller layered crowns and darker lower foliage"
+  ],
+  "counts": {
+    "2": {
+      "total": 320,
+      "banks": 258
+    },
+    "8": {
+      "total": 206,
+      "banks": 155
+    },
+    "32": {
+      "total": 96,
+      "banks": 67
+    }
+  },
+  "trianglesPerShrub": 320,
+  "testsPassed": 14,
+  "sceneCostCheckedSeats": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    16,
+    32
+  ],
+  "sceneBudget": {
+    "trianglesBelow": 1800000,
+    "drawsAtMost": 50
+  },
+  "navigationAndResourceClearanceVerified": true,
+  "paidTankFactoryExitAndBridgeCrossingVerified": [
+    2,
+    8
+  ],
+  "buildPassed": true,
+  "runtimeConsoleErrors": [],
+  "screenshots": [
+    "base.png",
+    "bank.png"
+  ],
+  "referenceFidelityComplete": false,
+  "includedInV061Apk": false
+}

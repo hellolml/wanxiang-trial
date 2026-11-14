@@ -1,0 +1,20 @@
+{
+  "title": "潜流战线",
+  "bpm": 96,
+  "duration": 80.0,
+  "peak": 0.20853732415959544,
+  "rms": 0.05382733357848084,
+  "style": "Restrained orchestral-style tactical underscore, soft ensemble, low pulse, sparse brushed march. Original offline synthesis; no third-party recordings.",
+  "sections": [
+    "部署",
+    "推进",
+    "潜伏",
+    "交锋"
+  ],
+  "revision": "sparse percussion",
+  "percussionHits": 14,
+  "drumFreeSectionSeconds": [
+    40,
+    60
+  ]
+}

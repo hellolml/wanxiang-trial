@@ -1,0 +1,238 @@
+/* Shared command centre. Battle HUD intentionally keeps its reference layout. */
+body.legion-shell{--command-text:#f0efdc;--command-muted:#a8bbb7;--command-jade:#78c9af;--command-edge:#a9cabc30;--command-surface:#172d36f2;--accent:#78c9af}
+body.legion-shell button:focus-visible,body.legion-shell select:focus-visible{outline:2px solid var(--command-jade);outline-offset:3px}
+body.legion-shell #command-lobby{background:linear-gradient(90deg,#091c2510 30%,#10253160 72%,#102531a0),linear-gradient(0deg,#10253180,transparent 30%),url('/art/command-base-plains-b-v3.png'),url('/art/command-base.png');background-position:center;background-size:cover;color:var(--command-text);overflow:hidden}
+body.legion-shell .lobby-masthead{top:max(20px,env(safe-area-inset-top));left:max(30px,env(safe-area-inset-left));right:max(30px,env(safe-area-inset-right))}
+body.legion-shell .lobby-brand>div{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:28px;letter-spacing:2px}
+body.legion-shell .lobby-brand svg{width:42px;stroke:var(--command-jade)}
+body.legion-shell .lobby-brand small{font-size:9px;color:var(--command-jade);letter-spacing:3px}
+body.legion-shell .commander-id{font-size:12px;color:var(--command-text)}
+body.legion-shell .commander-id button{min-height:36px;background:#162e37b0;border:1px solid var(--command-edge);border-radius:6px}
+body.legion-shell .lobby-scene-title{top:auto;bottom:105px;left:4%;padding:0;text-shadow:0 2px 8px #142a33}
+body.legion-shell .lobby-scene-title h2{font:500 22px/1.3 "PingFang SC",sans-serif;margin:6px 0}
+body.legion-shell .lobby-scene-title p{display:none}
+body.legion-shell .lobby-scene-title .lobby-kicker{display:none}
+body.legion-shell .lobby-copy{left:auto;right:3%;top:50%;transform:translateY(-52%);width:31%;max-width:480px;padding:26px;background:linear-gradient(130deg,#152e38f5,#152e38d6);border:1px solid var(--command-edge);border-radius:12px;box-shadow:0 12px 40px #10222b30}
+body.legion-shell .lobby-kicker{font-size:11px;letter-spacing:2px;color:var(--command-jade)}
+body.legion-shell .lobby-copy h1{font:650 clamp(24px,2.5vw,40px)/1.3 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:1px;color:var(--command-text);margin:16px 0 10px;text-shadow:none;white-space:nowrap}
+body.legion-shell .lobby-tagline{font-size:12px;line-height:1.8;letter-spacing:0;color:var(--command-muted);margin:0 0 26px}
+.lobby-entry-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body.legion-shell .lobby-entry-actions button{min-width:0;min-height:65px;margin:0;padding:10px 12px;border-radius:7px;clip-path:none;box-shadow:none;font:600 16px/1.3 "PingFang SC",sans-serif;letter-spacing:0;display:flex;align-items:center;justify-content:center;gap:10px}
+body.legion-shell .lobby-entry-actions .lobby-primary{grid-column:auto;grid-row:auto;width:100%;background:#d3b176;border:1px solid #ead3a3;color:#283135}
+body.legion-shell .lobby-entry-actions .lobby-primary span{font-size:inherit;color:inherit}
+body.legion-shell .lobby-entry-actions .lobby-online{background:#18303b80;border:1px solid #a2c0b85c;color:var(--command-text)}
+body.legion-shell .lobby-entry-actions small{display:block;margin-top:5px;font-size:9px;font-weight:400;letter-spacing:0;color:inherit;opacity:.8}
+body.legion-shell .lobby-entry-actions .hud-icon{width:26px;height:26px;flex:none;fill:currentColor;stroke:currentColor}
+body.legion-shell .lobby-missions{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0 0}
+body.legion-shell .lobby-missions button{position:relative;min-height:85px;text-align:left;padding:15px 17px;overflow:hidden;background:linear-gradient(90deg,#132d36ed,#132d3640),url('/art/command-base-plains-b-v3.png') 25% 55%/cover;border:1px solid #a2c0b845;border-radius:7px;color:var(--command-text)}
+body.legion-shell .lobby-missions button:last-child{background-position:60% 40%}
+body.legion-shell .lobby-missions b{font:600 18px "PingFang SC",sans-serif;margin:0 0 7px;letter-spacing:1px}
+body.legion-shell .lobby-missions span{display:block;font-size:10px;color:#c1d0c9}
+body.legion-shell .lobby-legacy{font-size:10px;margin-top:8px;padding:5px 0;color:var(--command-muted)}
+body.legion-shell .lobby-recent{left:4%;bottom:155px;width:300px;max-width:38%;padding:12px 16px;background:#162d36de;border:1px solid var(--command-edge);border-radius:7px}
+body.legion-shell .lobby-recent .lobby-kicker{font-size:9px}
+body.legion-shell .lobby-resume{position:static;margin:8px 0 0;width:100%;background:none;border:0;font-size:14px;min-height:36px;padding:4px 0;text-align:left;letter-spacing:0}
+body.legion-shell .lobby-records-link{display:block;font-size:11px;min-height:30px;padding:4px 0;color:var(--command-muted)}
+body.legion-shell .lobby-art-note{bottom:83px;right:3%;font-size:9px}
+body.legion-shell .lobby-navigation{height:70px;padding:0 10%;gap:15px;background:#142b35f3;border-top:1px solid var(--command-edge)}
+body.legion-shell .lobby-navigation button{display:flex;align-items:center;justify-content:center;gap:12px;font-size:14px;letter-spacing:1px;border-bottom:2px solid transparent;color:var(--command-muted);background:none}
+body.legion-shell .lobby-navigation button::before{display:none}
+body.legion-shell .lobby-navigation button[aria-current],body.legion-shell .lobby-navigation button:hover{color:var(--command-jade);border-bottom-color:var(--command-jade);background:none}
+body.legion-shell .lobby-navigation .hud-icon{width:25px;height:25px;fill:currentColor;stroke:currentColor}
+
+/* Catalogue and technology: persistent columns, independent scroll regions. */
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) #app{height:100dvh;min-height:0;overflow:hidden;background:#102630}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .header{height:66px;min-height:0;margin:0;padding:0 26px;border-bottom:1px solid var(--command-edge);background:#142b35;gap:18px;flex-wrap:nowrap}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .brand>span{font:650 22px "PingFang SC",sans-serif;gap:12px;letter-spacing:1px;color:var(--command-text)}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .brand-sub{font-size:10px;letter-spacing:0;white-space:nowrap;color:var(--command-muted);padding-left:12px;border-color:var(--command-edge)}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .mode-tabs{height:100%;min-width:0;display:flex;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;margin-left:auto;order:0;width:auto}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .mode-tabs button{font-size:12px;min-width:max-content;padding:0 12px;border:0;border-bottom:2px solid transparent;color:var(--command-muted);background:none;letter-spacing:0}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .mode-tabs button[aria-pressed=true]{color:var(--command-jade);border-bottom-color:var(--command-jade);background:#78c9af0d}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) #desktop-return{font-size:11px;min-height:34px;padding:5px 12px;border-radius:5px;border:1px solid var(--command-edge);background:transparent;color:var(--command-text);white-space:nowrap}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .training-menu{display:none}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .layout{display:grid;grid-template-columns:240px minmax(0,1fr) 300px;flex:1;min-height:0;margin:0;padding:16px 20px;gap:16px;overflow:hidden}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .roster,body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .inspector{position:static!important;display:block!important;transform:none!important;width:auto!important;height:100%!important;max-height:none!important;min-height:0;overflow:auto!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#789b9170 transparent;background:var(--command-surface);color:var(--command-text);border:1px solid var(--command-edge);border-radius:7px;box-shadow:none;padding:18px 15px}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .stage{height:auto;min-height:0;border:1px solid var(--command-edge);border-radius:7px;margin:0;background:#152d35}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .roster-heading{font-size:14px;letter-spacing:1px;color:var(--command-text);margin:0 0 15px}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .search{background:#1028316b;border:1px solid var(--command-edge);border-radius:5px;margin:0 0 14px}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .search input{color:var(--command-text);font-size:12px}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) :is(.categories,.arsenal-filters){display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) :is(.categories,.arsenal-filters) button{padding:7px 8px;font-size:11px;min-height:32px;border:1px solid transparent;border-radius:4px;background:transparent;color:var(--command-muted)}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) :is(.categories,.arsenal-filters) button[aria-pressed=true]{background:#78c9af16;color:var(--command-jade);border-color:#78c9af42}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .branch-filters{display:grid;grid-template-columns:1fr 78px;gap:6px;margin-bottom:14px}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) select{width:100%;min-height:32px;background:#152c35;border:1px solid var(--command-edge);border-radius:4px;font-size:10px;color:var(--command-text);padding:6px}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) :is(.roster-list,#arsenal-list){display:flex;flex-direction:column;overflow:visible;max-height:none;height:auto;gap:4px}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) :is(.unit-card,.arsenal-card){flex:none;min-width:0;display:flex;align-items:center;gap:10px;min-height:60px;width:100%;padding:10px 8px;background:transparent;color:var(--command-text);border:1px solid transparent;border-radius:5px;box-shadow:none}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) :is(.unit-card,.arsenal-card)[aria-pressed=true]{background:#78c9af16;border-color:#78c9af66;color:var(--command-jade)}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) :is(.unit-card,.arsenal-card) b{font:600 13px "PingFang SC",sans-serif;letter-spacing:0;color:inherit}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) :is(.unit-card,.arsenal-card) small{font-size:10px;color:var(--command-muted)}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) :is(.unit-card,.arsenal-card) em{font-size:10px;margin-left:auto;color:var(--command-muted)}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .inspector h1{font:650 27px/1.3 "PingFang SC",sans-serif;letter-spacing:1px;color:var(--command-text);margin:10px 0}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .inspector :is(.intro,.role-info p,.model-note,.arsenal-requirement){font-size:11px;line-height:1.8;color:var(--command-muted)}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .inspector :is(.stats,.arsenal-numbers){border:0;background:none;margin:18px 0;padding:0;gap:14px}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .inspector :is(.stats strong,.arsenal-numbers b){font:500 24px "PingFang SC",sans-serif;color:var(--command-text)}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .inspector .segmented button{background:transparent;color:var(--command-muted);border:0;border-bottom:1px solid var(--command-edge);font-size:11px;min-height:34px;border-radius:0}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .inspector .segmented button[aria-pressed=true]{color:var(--command-jade);border-bottom-color:var(--command-jade);background:#78c9af10}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) :is(#comparison,#model-note,.prototype-note,.roster-hint){display:none}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .inspector :is(.primary,.secondary){font-size:12px;min-height:36px;padding:8px 12px;border-radius:5px;clip-path:none;box-shadow:none}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .inspector .primary{background:#73bda5;color:#112c2d;border:1px solid #92cdb7}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .inspector .secondary{background:transparent;border:1px solid var(--command-edge);color:var(--command-text)}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) :is(.stage-top,.scene-label){color:var(--command-text)}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .stage-top{left:18px;top:16px;right:18px;font-size:10px;letter-spacing:1px}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .scene-label{left:18px;bottom:18px;max-width:65%}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .scene-label>span{font-size:28px;color:var(--command-jade)}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) #app>footer{height:30px;min-height:30px;padding:0 25px;background:#142b35;color:var(--command-muted);border:0;font-size:9px}
+body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) #mobile-library-bar{display:none!important}
+
+/* Functional overlays are full command pages, with a fixed heading and body scroll. */
+body.legion-shell :is(#session-dialog,#legion-settings,#deployment-dialog){width:min(1180px,calc(100vw - 48px));height:min(760px,calc(100dvh - 40px));max-width:none;max-height:calc(100dvh - 40px);padding:0;border:1px solid var(--command-edge);border-radius:10px;background:#152c36f5;color:var(--command-text);box-shadow:0 14px 50px #122b3540;overflow:hidden}
+body.legion-shell :is(#session-dialog,#legion-settings,#deployment-dialog)[open]{display:flex;flex-direction:column}
+body.legion-shell :is(#session-dialog,#legion-settings,#deployment-dialog)::backdrop{background:#10263055;backdrop-filter:blur(4px)}
+body.legion-shell :is(#session-dialog,#legion-settings,#deployment-dialog)>header{position:static;flex:none;min-height:68px;padding:14px 24px;background:#192f38;border-bottom:1px solid var(--command-edge);color:var(--command-text)}
+body.legion-shell :is(#session-dialog,#legion-settings,#deployment-dialog)>header h2{font:600 23px "PingFang SC",sans-serif;color:var(--command-text);letter-spacing:1px;margin:4px 0 0}
+body.legion-shell :is(#session-dialog,#legion-settings,#deployment-dialog)>header small{font-size:9px;color:var(--command-jade);letter-spacing:1px}
+body.legion-shell :is(#session-dialog,#legion-settings,#deployment-dialog)>header button{min-height:34px;padding:6px 12px;font-size:11px;border:1px solid var(--command-edge);border-radius:5px;background:transparent;color:var(--command-text)}
+body.legion-shell :is(.session-tabs,.settings-tabs){flex:none;display:flex;gap:24px;padding:0 24px;background:none;border-bottom:1px solid var(--command-edge)}
+body.legion-shell :is(.session-tabs,.settings-tabs) button{min-height:40px;font-size:12px;padding:9px 3px;background:none;border:0;border-bottom:2px solid transparent;color:var(--command-muted);border-radius:0;box-shadow:none}
+body.legion-shell :is(.session-tabs,.settings-tabs) button[aria-pressed=true]{color:var(--command-jade);border-bottom-color:var(--command-jade);background:none}
+body.legion-shell :is(.session-columns,.settings-body){flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px 24px;scrollbar-width:thin;scrollbar-color:#789b9170 transparent}
+body.legion-shell #session-dialog :is(label,p,small),body.legion-shell #legion-settings :is(label,p,small){color:var(--command-muted)}
+body.legion-shell #session-dialog :is(h3,strong,b),body.legion-shell #legion-settings :is(h3,strong,b){color:var(--command-text)}
+body.legion-shell .command-dialog :is(input:not([type=checkbox]):not([type=range]),select){background:#10273190;border:1px solid var(--command-edge);border-radius:4px;padding:8px 10px;min-height:34px;font-size:12px;color:var(--command-text);width:100%}
+body.legion-shell .command-dialog input[type=checkbox]{accent-color:var(--command-jade)}
+body.legion-shell .command-dialog input[type=range]{accent-color:var(--command-jade)}
+body.legion-shell .command-dialog .orders{display:flex;flex-wrap:wrap;gap:8px}
+body.legion-shell .command-dialog :is(.orders button,.secondary){font-size:12px;min-height:34px;padding:7px 12px;border:1px solid var(--command-edge);background:#1b354080;border-radius:5px;color:var(--command-text);box-shadow:none}
+body.legion-shell .command-dialog :is(.orders .primary,#room-create){background:#73bea6;border-color:#92cdb7;color:#102a2b}
+body.legion-shell #lobby-connect{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px 26px;align-items:start}
+body.legion-shell #lobby-connect>label:first-child{grid-column:1/-1;max-width:340px}
+body.legion-shell #room-create-options{grid-column:1;grid-row:2/5;border-right:1px solid var(--command-edge);padding-right:26px}
+body.legion-shell #lobby-connect>label:not(:first-child),body.legion-shell #lobby-connect>.orders{grid-column:2}
+body.legion-shell #lobby-connect:has(#room-create-options[hidden]){grid-template-columns:1fr}
+body.legion-shell #lobby-connect:has(#room-create-options[hidden])>label,body.legion-shell #lobby-connect:has(#room-create-options[hidden])>.orders{grid-column:1}
+body.legion-shell .room-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:10px}
+body.legion-shell #session-dialog label{font-size:11px;line-height:1.6;display:flex;flex-direction:column;gap:6px;margin:0 0 8px}
+body.legion-shell #session-dialog label:has(input[type=checkbox]){flex-direction:row;align-items:center;gap:8px}
+body.legion-shell #session-dialog input[type=checkbox]{width:16px;height:16px;min-height:0;padding:0;flex:none}
+body.legion-shell #session-dialog .base-caption{font-size:10px;line-height:1.6;margin:6px 0 12px}
+body.legion-shell .room-code{display:flex;align-items:center;gap:12px;padding:0;background:none;border:0}
+body.legion-shell .room-code strong{font:600 18px "PingFang SC",sans-serif;letter-spacing:2px}
+body.legion-shell #room-status{font-size:11px;line-height:1.5;margin:8px 0 16px}
+body.legion-shell .room-preparation{display:grid;grid-template-columns:290px minmax(0,1fr);gap:22px}
+body.legion-shell .room-rules{border-right:1px solid var(--command-edge);padding-right:22px;min-width:0}
+body.legion-shell #room-map-preview{margin-bottom:16px}
+body.legion-shell #room-map-preview svg{width:100%;height:140px;background:#213a38;border-radius:5px;display:block}
+body.legion-shell #room-map-preview h3{font-size:15px;margin:10px 0 6px}
+body.legion-shell #room-map-preview small{font-size:10px}
+body.legion-shell .room-team-controls{padding:0;border:0;background:none}
+body.legion-shell .room-team-controls>p{display:none}
+body.legion-shell .room-ai-controls{margin:12px 0 0;padding:12px 0;border-top:1px solid var(--command-edge);border-bottom:0}
+body.legion-shell .room-ai-controls>div:first-child{display:block;font-size:12px}
+body.legion-shell #room-vacancies{display:block;font-size:10px;margin:6px 0 10px}
+body.legion-shell .room-ai-actions{display:flex;flex-wrap:wrap;gap:7px}
+body.legion-shell .room-ai-actions button{font-size:10px;padding:6px 8px;min-height:32px}
+body.legion-shell .room-ai-actions label{width:100%;display:flex;margin:5px 0}
+body.legion-shell .room-seat-panel{min-width:0;display:flex;flex-direction:column}
+body.legion-shell #session-dialog #room-players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-height:380px;overflow:auto;overscroll-behavior:contain;align-content:start;padding:0}
+body.legion-shell .room-squad{min-width:0;padding:12px;border:1px solid var(--command-edge);border-radius:6px;background:#1a333dae}
+body.legion-shell .room-squad h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12px!important;color:var(--command-text)}
+body.legion-shell .room-squad h3 small{margin-left:auto;font-size:9px}
+body.legion-shell .room-squad i{display:inline-block;width:7px;height:7px;background:var(--team);transform:rotate(45deg);flex:none}
+body.legion-shell #session-dialog #room-players .room-participant{display:grid;grid-template-columns:7px minmax(0,1fr) 78px;gap:6px;padding:10px 0;border-top:1px solid var(--command-edge);border-bottom:0;font-size:11px}
+body.legion-shell #session-dialog #room-players select{width:78px;min-height:32px;padding:5px;font-size:10px;margin:0}
+body.legion-shell #session-dialog #room-players .room-participant>span{align-self:center}
+body.legion-shell #session-dialog #room-players .room-participant>small{grid-column:2/4;font-size:9px;text-align:left;color:var(--command-jade)}
+body.legion-shell #session-dialog #room-team-summary{font-size:10px;line-height:1.6;color:var(--command-muted);margin:10px 0}
+body.legion-shell .room-match-actions{position:sticky;bottom:0;padding:10px 0 0;margin-top:auto;background:#152c36f5;justify-content:flex-end;border-top:1px solid var(--command-edge)}
+body.legion-shell #session-dialog .room-match-actions #room-start{background:#d3b176;color:#253032;border-color:#e0c799}
+body.legion-shell .room-transfer{background:none;border-top:1px solid var(--command-edge);font-size:11px;padding:10px 0;margin:10px 0}
+body.legion-shell #save-slots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+body.legion-shell .save-slot{background:#1a333dae;border:1px solid var(--command-edge);border-radius:6px;padding:18px;display:flex;flex-wrap:wrap;gap:12px}
+body.legion-shell .save-slot>span{flex-basis:100%}
+body.legion-shell .save-slot b{font-size:15px;font-weight:600}
+body.legion-shell .save-slot small{display:block;font-size:11px;line-height:1.8;margin-top:8px}
+body.legion-shell .save-slot button{padding:7px 14px;min-height:34px;background:transparent;color:var(--command-jade);border:1px solid var(--command-edge);border-radius:5px}
+body.legion-shell #legion-settings .settings-heading>span{font:500 20px "PingFang SC",sans-serif;color:var(--command-jade)}
+body.legion-shell #legion-settings .quality-options button{background:#1a333d70;border:1px solid var(--command-edge);border-radius:6px;min-height:68px;padding:12px;color:var(--command-text)}
+body.legion-shell #legion-settings .quality-options button[aria-pressed=true]{background:#78c9af13;border-color:#78c9af70}
+body.legion-shell #legion-settings .setting-toggle{border-bottom:1px solid var(--command-edge)}
+body.legion-shell #legion-settings .volume-control{display:grid;grid-template-columns:1fr 50px;gap:10px;max-width:620px;font-size:12px;margin:20px 0}
+body.legion-shell #legion-settings .volume-control input{grid-column:1/-1;width:100%}
+body.legion-shell #deployment-dialog .deployment-body{flex:1;min-height:0;overflow:auto;padding:18px 24px;grid-template-columns:minmax(0,1fr) 255px;gap:18px}
+body.legion-shell #deployment-dialog .deployment-map-card{border-radius:5px;border-color:var(--command-edge);background:#1a333d}
+body.legion-shell #deployment-dialog .deployment-map-card[aria-checked=true]{border-color:var(--command-jade);box-shadow:inset 0 0 0 1px #78c9af40;background:#78c9af16}
+body.legion-shell #deployment-dialog .deployment-map-card[aria-checked=true]::after{background:var(--command-jade);color:#14302c}
+body.legion-shell #deployment-dialog :is(h3,.map-card-copy b){font-family:"PingFang SC",sans-serif;color:var(--command-text)}
+body.legion-shell #deployment-dialog .deployment-mode{padding-bottom:10px;border-color:var(--command-edge)}
+body.legion-shell #deployment-dialog .deployment-footer{position:static;flex:none;bottom:auto;padding:12px 24px;background:#152c36f5;border-color:var(--command-edge);z-index:2}
+body.legion-shell #deployment-dialog .deployment-footer .lobby-primary{width:230px;min-height:40px;font:600 14px "PingFang SC",sans-serif;letter-spacing:0;background:#72c5ad;border:1px solid #98dac5;color:#102a2b;clip-path:none;border-radius:5px;box-shadow:none}
+
+@media(max-width:1100px){body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .layout{grid-template-columns:190px minmax(0,1fr) 240px;gap:10px;padding:10px}body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .header{padding:0 16px;gap:10px}body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .brand-sub{display:none}body.legion-shell .room-preparation{grid-template-columns:240px minmax(0,1fr);gap:14px}body.legion-shell .room-rules{padding-right:14px}body.legion-shell .lobby-copy{width:35%;padding:20px}body.legion-shell .lobby-entry-actions button{font-size:13px;padding:9px 8px;gap:7px}body.legion-shell .lobby-entry-actions small{font-size:8px}}
+@media(orientation:landscape) and (max-height:600px){
+ body.legion-shell .lobby-masthead{top:max(10px,env(safe-area-inset-top));left:max(20px,env(safe-area-inset-left));right:max(20px,env(safe-area-inset-right))}body.legion-shell .lobby-brand>div{font-size:20px}body.legion-shell .lobby-brand svg{width:30px}body.legion-shell .lobby-brand small{display:none}body.legion-shell .commander-id{font-size:10px}body.legion-shell .commander-id button{min-height:30px;padding:4px 9px}
+ body.legion-shell .lobby-copy{top:50%;transform:translateY(-45%);right:3%;width:35%;padding:14px 16px;max-height:calc(100dvh - 108px);overflow:auto}body.legion-shell .lobby-copy>.lobby-kicker{display:block;font-size:9px}body.legion-shell .lobby-copy h1{font:650 24px/1.3 "PingFang SC",sans-serif;letter-spacing:0;margin:9px 0}body.legion-shell .lobby-tagline{display:block;font-size:10px;margin:0 0 12px}body.legion-shell .lobby-entry-actions button{min-height:45px;font-size:12px}body.legion-shell .lobby-entry-actions .hud-icon{width:20px;height:20px}body.legion-shell .lobby-entry-actions small{display:none}body.legion-shell .lobby-missions{grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}body.legion-shell .lobby-missions button{min-height:48px;padding:10px}body.legion-shell .lobby-missions b{font-size:12px;margin:0}body.legion-shell .lobby-missions span{display:none}body.legion-shell .lobby-legacy{font-size:9px;margin-top:3px}body.legion-shell .lobby-navigation{height:45px;padding:0 12%;gap:12px}body.legion-shell .lobby-navigation button{font-size:11px;gap:8px}body.legion-shell .lobby-navigation .hud-icon{width:19px;height:19px}body.legion-shell .lobby-scene-title{bottom:64px;left:3%}body.legion-shell .lobby-scene-title .lobby-kicker{display:none}body.legion-shell .lobby-scene-title h2{font-size:14px}body.legion-shell .lobby-recent{left:3%;bottom:105px;padding:8px 12px;width:240px;max-width:34%}body.legion-shell .lobby-recent .lobby-kicker{display:none}body.legion-shell .lobby-resume{margin:0;font-size:12px;min-height:32px}body.legion-shell .lobby-records-link{font-size:10px;min-height:26px}body.legion-shell .lobby-art-note{bottom:51px;font-size:8px}
+ body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .header{height:48px;min-height:48px;padding:0 12px;gap:10px}body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .brand>span{font-size:17px}body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .brand svg{width:27px}body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .mode-tabs button{font-size:10px;padding:0 8px}body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) #desktop-return{font-size:10px;min-height:30px;padding:5px 8px}body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .layout{grid-template-columns:175px minmax(0,1fr) 220px;padding:8px;gap:8px}body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .roster,body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .inspector{padding:12px 10px}body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .inspector h1{font-size:22px}body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) :is(.categories,.arsenal-filters){gap:3px;margin-bottom:9px}body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) :is(.categories,.arsenal-filters) button{padding:5px;font-size:10px;min-height:28px}body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) :is(.unit-card,.arsenal-card){min-height:48px;padding:7px 4px;gap:7px}body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) #app>footer{height:22px;min-height:22px;font-size:8px;padding:0 12px}body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .stage-top #render-status{display:none}body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .scene-label{bottom:12px;left:12px}body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .scene-label>span{font-size:22px}
+ body.legion-shell :is(#session-dialog,#legion-settings,#deployment-dialog){width:calc(100vw - 24px);height:calc(100dvh - 20px);max-height:calc(100dvh - 20px);border-radius:7px}body.legion-shell :is(#session-dialog,#legion-settings,#deployment-dialog)>header{min-height:44px;padding:8px 16px}body.legion-shell :is(#session-dialog,#legion-settings,#deployment-dialog)>header small{display:none}body.legion-shell :is(#session-dialog,#legion-settings,#deployment-dialog)>header h2{font-size:18px;margin:0}body.legion-shell :is(.session-tabs,.settings-tabs){padding:0 16px;gap:20px}body.legion-shell :is(.session-tabs,.settings-tabs) button{min-height:32px;padding:6px 3px;font-size:11px}body.legion-shell :is(.session-columns,.settings-body){padding:12px 16px}body.legion-shell #session-dialog [data-session-section=rooms]>h3,body.legion-shell #session-dialog [data-session-section=rooms]>p:first-of-type{display:none}body.legion-shell #session-dialog #room-status{font-size:10px;margin:5px 0 10px}body.legion-shell .room-code strong{font-size:14px}body.legion-shell .room-preparation{grid-template-columns:215px minmax(0,1fr);gap:12px}body.legion-shell #room-map-preview svg{height:80px}body.legion-shell #room-map-preview{margin-bottom:10px}body.legion-shell #room-map-preview h3{font-size:13px;margin:6px 0 3px}body.legion-shell .room-ai-controls{margin-top:8px;padding-top:8px}body.legion-shell .room-ai-controls>p{display:none}body.legion-shell .room-ai-controls>div:first-child strong{font-size:11px}body.legion-shell #room-vacancies{font-size:9px;margin:5px 0 8px}body.legion-shell .room-squad{padding:9px}body.legion-shell #session-dialog #room-players .room-participant{padding:7px 0;font-size:10px;grid-template-columns:6px minmax(0,1fr) 65px}body.legion-shell #session-dialog #room-players select{width:65px;min-height:30px;font-size:9px}body.legion-shell .command-dialog :is(.orders button,.secondary){min-height:32px;font-size:10px;padding:6px 10px}body.legion-shell .room-options{gap:8px;margin-bottom:6px}body.legion-shell #lobby-connect{gap:10px 18px}body.legion-shell #room-create-options{padding-right:18px}body.legion-shell #save-slots{gap:9px;margin:12px 0}body.legion-shell .save-slot{padding:12px}body.legion-shell #legion-settings .settings-intro{display:none}body.legion-shell #deployment-dialog .deployment-body{padding:12px 16px;grid-template-columns:minmax(0,1fr) 220px;gap:12px}body.legion-shell #deployment-dialog .deployment-map-grid{grid-template-columns:repeat(3,minmax(0,1fr))}body.legion-shell #deployment-dialog .deployment-footer{bottom:auto;padding:8px 16px}
+}
+@media(max-width:780px) and (orientation:landscape){body.legion-shell:is([data-mode=gallery],[data-mode=arsenal]) .layout{grid-template-columns:150px minmax(0,1fr) 190px}body.legion-shell .room-preparation{grid-template-columns:190px minmax(0,1fr)}body.legion-shell #session-dialog #room-players{grid-template-columns:1fr}body.legion-shell .lobby-copy h1{font-size:20px}body.legion-shell .lobby-entry-actions{gap:5px}}
+@media(prefers-reduced-motion:reduce){body.legion-shell #command-lobby *{transition:none;animation:none}}
+
+body.legion-shell #deployment-dialog .deployment-mode label{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px}
+
+/* Explicit mobile overrides: legacy #lobby-start rules outrank class selectors. */
+body.legion-shell.mobile-client .lobby-copy{display:block}
+body.legion-shell .lobby-entry-actions{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+body.legion-shell.mobile-client .lobby-entry-actions #lobby-start,
+body.legion-shell.mobile-client .lobby-entry-actions .lobby-online{grid-column:auto;grid-row:auto;align-self:stretch;width:100%;font-size:inherit;letter-spacing:0}
+body.legion-shell.mobile-client .lobby-copy>.lobby-missions{grid-column:auto;grid-row:auto}
+body.legion-shell.mobile-client .lobby-entry-actions button>span{white-space:nowrap}
+/* Keep connection setup compact so the room controls are reachable on phones. */
+body.legion-shell #session-dialog .desktop-lan{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px;background:transparent;border:1px solid var(--command-edge);border-radius:6px;margin-bottom:12px}
+body.legion-shell #session-dialog .desktop-lan>label{margin:0}
+body.legion-shell #session-dialog .desktop-lan>.orders{align-self:end;margin:0;display:flex}
+body.legion-shell #session-dialog .desktop-lan>.base-caption{grid-column:1/-1;margin:0}
+body.legion-shell #session-dialog .desktop-lan>#desktop-enable-lan{grid-column:1/-1}
+body.legion-shell.mobile-client #session-dialog .desktop-lan{padding:8px}
+body.legion-shell.mobile-client #session-dialog .desktop-lan>#desktop-lan-info{display:none}
+/* Primary battle and campaign routes; training is an auxiliary action. */
+body.legion-shell .lobby-auxiliary{margin-top:14px;border-top:1px solid var(--command-edge);padding-top:12px}
+body.legion-shell .lobby-auxiliary button{display:flex;align-items:center;gap:10px;min-height:36px;background:none;border:0;color:var(--command-muted);padding:4px 0;font:500 13px "PingFang SC",sans-serif;text-align:left}
+body.legion-shell .lobby-auxiliary .hud-icon{width:21px;height:21px}
+body.legion-shell .lobby-auxiliary small{display:block;font-size:10px;margin-top:3px}
+body.legion-shell .mode-choice-dialog{width:min(1000px,calc(100vw - 40px));max-height:calc(100dvh - 40px);padding:0;color:var(--command-text);background:#152c36f5;border:1px solid var(--command-edge);border-radius:10px;overflow:hidden}
+body.legion-shell .mode-choice-dialog[open]{display:flex;flex-direction:column}
+body.legion-shell .mode-choice-dialog>header{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px;padding:14px 24px;border-bottom:1px solid var(--command-edge);flex:none}
+body.legion-shell .mode-choice-dialog h2{font:600 22px "PingFang SC",sans-serif;margin:0}
+body.legion-shell .mode-choice-dialog>header button{background:none;color:var(--command-muted);border:1px solid var(--command-edge);border-radius:6px;padding:7px 16px;min-height:34px}
+body.legion-shell .mode-choice-body{overflow:auto;min-height:0;padding:20px 24px;overscroll-behavior:contain}
+body.legion-shell .mode-choice-body>p{font-size:12px;color:var(--command-muted);line-height:1.8;margin:0 0 18px}
+body.legion-shell :is(.battle-route-cards,.campaign-route-cards){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+body.legion-shell :is(.battle-route-cards,.campaign-route-cards)>button{border:1px solid var(--command-edge);border-radius:8px;background:#1d3a4470;color:var(--command-text);padding:20px;text-align:left;min-width:0}
+body.legion-shell :is(.battle-route-cards,.campaign-route-cards)>button:hover{background:#78c9af15;border-color:var(--command-jade)}
+body.legion-shell .battle-route-cards .hud-icon{display:block;width:30px;height:30px;color:var(--command-jade);margin-bottom:18px}
+body.legion-shell .battle-route-cards b{display:block;font-size:17px;margin-bottom:8px}
+body.legion-shell .battle-route-cards span{font-size:11px;line-height:1.6;color:var(--command-muted)}
+body.legion-shell .campaign-route-cards small{color:var(--command-jade);font-size:10px}
+body.legion-shell .campaign-route-cards h3{font:600 22px "PingFang SC",sans-serif;margin:14px 0}
+body.legion-shell .campaign-route-cards p,body.legion-shell .campaign-route-cards li{font-size:11px;line-height:1.8;color:var(--command-muted)}
+body.legion-shell .campaign-route-cards ul{padding-left:16px;margin:14px 0}
+body.legion-shell .campaign-route-cards button>span{display:block;color:var(--command-jade);font-size:12px;margin-top:18px}
+body.legion-shell #campaign-resume{margin-top:16px;color:var(--command-jade);background:none;border:0;padding:8px 0}
+@media(orientation:landscape) and (max-height:600px){
+ body.legion-shell .lobby-auxiliary{margin-top:8px;padding-top:6px}
+ body.legion-shell .lobby-auxiliary button{font-size:11px;min-height:30px}
+ body.legion-shell .lobby-auxiliary small{font-size:9px}
+ body.legion-shell .mode-choice-dialog{max-height:calc(100dvh - 20px);width:calc(100vw - 24px)}
+ body.legion-shell .mode-choice-dialog>header{min-height:44px;padding:8px 16px}
+ body.legion-shell .mode-choice-dialog h2{font-size:18px}
+ body.legion-shell .mode-choice-body{padding:12px 16px}
+ body.legion-shell .mode-choice-body>p{font-size:10px;margin-bottom:10px}
+ body.legion-shell :is(.battle-route-cards,.campaign-route-cards){gap:10px}
+ body.legion-shell :is(.battle-route-cards,.campaign-route-cards)>button{padding:12px}
+ body.legion-shell .battle-route-cards .hud-icon{width:24px;height:24px;margin-bottom:10px}
+ body.legion-shell .battle-route-cards b{font-size:14px}
+ body.legion-shell .campaign-route-cards h3{font-size:18px;margin:8px 0}
+ body.legion-shell .campaign-route-cards p,body.legion-shell .campaign-route-cards li{font-size:10px;line-height:1.6}
+}
+
+body.legion-shell .battle-route-cards .hud-icon{fill:currentColor;stroke:currentColor}

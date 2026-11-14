@@ -1,0 +1,13 @@
+const ENTRIES=new Set(['lobby','rts','practice','gallery','rooms','arsenal','saves','settings']);
+export function desktopContext(host=globalThis.window){const value=host?.WanxiangDesktop;return value?.integration===1&&ENTRIES.has(value.entry)&&host?.webkit?.messageHandlers?.wanxiang?.postMessage?{entry:value.entry,version:String(value.version??'0.29'),standalone:value.standalone===true}:null;}
+export function desktopInitialMode(context){return !context||context.entry==='lobby'?'lobby':context?.entry==='arsenal'?'arsenal':['gallery','rooms','saves','settings'].includes(context?.entry)?'gallery':'rts';}
+export function createDesktopBridge({host=globalThis.window,prepareReturn,dispose,onError=()=>{},onReturning=()=>{},timeoutMs=12000}={}){
+ const context=desktopContext(host);if(!context)return null;const channel=host.webkit.messageHandlers.wanxiang,pending=new Map();let sequence=0,returning=null,returned=false,ready=false;
+ host.wanxiangNativeResult=(requestId,result)=>{const item=pending.get(requestId);if(!item)return;pending.delete(requestId);clearTimeout(item.timer);if(result?.ok)item.resolve(result);else item.reject(new Error(result?.reason??'原生操作失败'));};
+ host.wanxiangPrepareReturn=()=>{
+  if(returned)return Promise.resolve(true);if(returning)return returning;
+  returning=(async()=>{onReturning(true);try{await prepareReturn();await dispose();for(const item of pending.values()){clearTimeout(item.timer);item.reject(new Error('已返回大厅'));}pending.clear();channel.postMessage({type:'return'});returned=true;return true;}catch(error){onError(error);return false;}finally{if(!returned)onReturning(false);returning=null;}})();return returning;
+ };
+ function request(type){if(returned)return Promise.reject(new Error('游戏已退出'));const requestId=type+'-'+(++sequence);return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{pending.delete(requestId);reject(new Error('原生操作超时'));},timeoutMs);pending.set(requestId,{resolve,reject,timer});try{channel.postMessage({type,requestId});}catch(error){clearTimeout(timer);pending.delete(requestId);reject(error);}});}
+ return{context,ready(){if(!ready&&!returned){ready=true;channel.postMessage({type:'ready'});}},prepareReturn:host.wanxiangPrepareReturn,heroAdventure(){return request('heroAdventure');},reportRoute(entry){if(!returned)channel.postMessage({type:'route',entry});},enableLAN(){if(returned)return Promise.reject(new Error('已返回大厅'));const requestId=`lan-${++sequence}`;return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{pending.delete(requestId);reject(new Error('开启局域网入口超时'));},timeoutMs);pending.set(requestId,{resolve,reject,timer});try{channel.postMessage({type:'enableLAN',requestId});}catch(error){clearTimeout(timer);pending.delete(requestId);reject(error);}});}};
+}

@@ -1,0 +1,32 @@
+{
+  "counts": [
+    {
+      "seats": 2,
+      "shrubs": 144,
+      "woodlandShrubs": 50,
+      "understory": 3304,
+      "woodlandFronds": 1210
+    },
+    {
+      "seats": 8,
+      "shrubs": 120,
+      "woodlandShrubs": 42,
+      "understory": 4189,
+      "woodlandFronds": 2006
+    },
+    {
+      "seats": 32,
+      "shrubs": 64,
+      "woodlandShrubs": 22,
+      "understory": 3300,
+      "woodlandFronds": 600
+    }
+  ],
+  "testsPassed": 20,
+  "navigationChanged": false,
+  "runtime": "jade-valley training / paused / no fog",
+  "consoleErrors": [],
+  "referenceFidelityComplete": false,
+  "apkIncludesThisChange": false,
+  "remaining": "Woodland edge silhouette and terrain material layering remain less detailed than the reference."
+}

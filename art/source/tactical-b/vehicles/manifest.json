@@ -1,0 +1,185 @@
+{
+  "note": "Modified game models for project editing; not a standalone asset redistribution. Static geometry includes named pivots and sockets. Runtime animation and gameplay remain in military-utility.js.",
+  "models": [
+    {
+      "kind": "scout",
+      "level": 1,
+      "file": "scout-mk1.glb",
+      "triangles": 6196,
+      "bytes": 667992,
+      "bounds": {
+        "min": [
+          -0.9146599769592285,
+          0,
+          -1.440500020980835
+        ],
+        "max": [
+          0.9014899730682373,
+          1.90363889950943,
+          1.4066499471664429
+        ]
+      },
+      "source": "ITHappy Military Free / Hummer_003"
+    },
+    {
+      "kind": "scout",
+      "level": 2,
+      "file": "scout-mk2.glb",
+      "triangles": 8724,
+      "bytes": 934404,
+      "bounds": {
+        "min": [
+          -0.9146599769592285,
+          0,
+          -1.440500020980835
+        ],
+        "max": [
+          0.9014899730682373,
+          1.90363889950943,
+          1.4066499471664429
+        ]
+      },
+      "source": "ITHappy Military Free / Hummer_003"
+    },
+    {
+      "kind": "scout",
+      "level": 3,
+      "file": "scout-mk3.glb",
+      "triangles": 10480,
+      "bytes": 1096852,
+      "bounds": {
+        "min": [
+          -0.9146599769592285,
+          0,
+          -1.440500020980835
+        ],
+        "max": [
+          0.9014899730682373,
+          1.90363889950943,
+          1.4066499471664429
+        ]
+      },
+      "source": "ITHappy Military Free / Hummer_003"
+    },
+    {
+      "kind": "builder",
+      "level": 1,
+      "file": "builder-mk1.glb",
+      "triangles": 11247,
+      "bytes": 1174564,
+      "bounds": {
+        "min": [
+          -0.9146599769592285,
+          0,
+          -1.440500020980835
+        ],
+        "max": [
+          0.9014899730682373,
+          1.909624682068825,
+          1.4066499471664429
+        ]
+      },
+      "source": "ITHappy Military Free / Hummer_003"
+    },
+    {
+      "kind": "builder",
+      "level": 2,
+      "file": "builder-mk2.glb",
+      "triangles": 12703,
+      "bytes": 1303084,
+      "bounds": {
+        "min": [
+          -0.9146599769592285,
+          0,
+          -1.440500020980835
+        ],
+        "max": [
+          0.9014899730682373,
+          1.909624682068825,
+          1.4066499471664429
+        ]
+      },
+      "source": "ITHappy Military Free / Hummer_003"
+    },
+    {
+      "kind": "builder",
+      "level": 3,
+      "file": "builder-mk3.glb",
+      "triangles": 16679,
+      "bytes": 1717948,
+      "bounds": {
+        "min": [
+          -0.9146599769592285,
+          0,
+          -1.440500020980835
+        ],
+        "max": [
+          0.9014899730682373,
+          1.909624682068825,
+          1.4066499471664429
+        ]
+      },
+      "source": "ITHappy Military Free / Hummer_003"
+    },
+    {
+      "kind": "engineer",
+      "level": 1,
+      "file": "engineer-mk1.glb",
+      "triangles": 10515,
+      "bytes": 1090612,
+      "bounds": {
+        "min": [
+          -0.9146599769592285,
+          0,
+          -1.440500020980835
+        ],
+        "max": [
+          0.9014899730682373,
+          1.94500000089407,
+          1.4066499471664429
+        ]
+      },
+      "source": "ITHappy Military Free / Hummer_003"
+    },
+    {
+      "kind": "engineer",
+      "level": 2,
+      "file": "engineer-mk2.glb",
+      "triangles": 11971,
+      "bytes": 1219136,
+      "bounds": {
+        "min": [
+          -0.9146599769592285,
+          0,
+          -1.440500020980835
+        ],
+        "max": [
+          0.9014899730682373,
+          1.94500000089407,
+          1.4066499471664429
+        ]
+      },
+      "source": "ITHappy Military Free / Hummer_003"
+    },
+    {
+      "kind": "engineer",
+      "level": 3,
+      "file": "engineer-mk3.glb",
+      "triangles": 15947,
+      "bytes": 1633996,
+      "bounds": {
+        "min": [
+          -0.9146599769592285,
+          0,
+          -1.440500020980835
+        ],
+        "max": [
+          0.9014899730682373,
+          1.94500000089407,
+          1.4066499471664429
+        ]
+      },
+      "source": "ITHappy Military Free / Hummer_003"
+    }
+  ]
+}

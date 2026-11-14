@@ -1,0 +1,55 @@
+{
+  "unit": "submarine",
+  "artRevision": 59,
+  "changes": [
+    "teardrop pressure hull with tapering stern",
+    "four tailplanes and paired forward dive planes",
+    "independent seven-blade screw within physical shroud",
+    "streamlined conning tower with two periscopes",
+    "hull seams, flush deck inspection panels and forward sonar skin",
+    "tiered auxiliary torpedo tubes, side sonar and anechoic fairings"
+  ],
+  "tests": {
+    "passed": 8,
+    "log": "work/submarine59-tests.log",
+    "coverage": [
+      "3 equipment levels",
+      "2/4/4 torpedo muzzle exits",
+      "screw animation",
+      "root heading and water height preserved",
+      "finite geometry/normals/paint",
+      "outward hull orientation",
+      "packed and tactical army palette",
+      "all roster portrait fitting"
+    ]
+  },
+  "packedTriangles": [
+    9888,
+    11296,
+    14384
+  ],
+  "packedDraws": [
+    1,
+    1,
+    1
+  ],
+  "costTableRegenerated": true,
+  "build": {
+    "passed": true,
+    "log": "work/submarine59-build.log"
+  },
+  "runtime": {
+    "galleryLevels": [
+      1,
+      3
+    ],
+    "firePreview": true,
+    "movementPreview": true,
+    "consoleErrors": []
+  },
+  "limitations": [
+    "actual multiplayer submarine combat not verified this turn",
+    "other naval ships and map art still below reference quality",
+    "not packaged into the previously delivered Android v0.57"
+  ]
+}

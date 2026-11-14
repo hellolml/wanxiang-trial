@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>万象试炼 · 视觉精修提案</title>
+<style>
+:root{--paper:#eeeade;--ink:#16363b;--muted:#5a706e;--rule:#bcc7bd;--jade:#267a75;--gold:#b26d31}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.7}
+button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-underline-offset:5px}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+header,main,footer{max-width:1640px;margin:auto;padding-inline:clamp(24px,4vw,72px)}
+.mast{padding-top:26px;padding-bottom:22px;display:flex;justify-content:space-between;gap:24px;border-bottom:1px solid var(--rule);font-size:13px;letter-spacing:.12em}.brand{font-weight:700}.edition{color:var(--muted)}
+.intro{padding-block:36px 28px;display:flex;align-items:flex-end;gap:30px;justify-content:space-between}.eyebrow{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.16em;margin:0 0 8px}h1{font-size:clamp(30px,3.4vw,50px);line-height:1.24;letter-spacing:-.035em;font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:700;margin:0}.intro p{font-size:14px;max-width:380px;color:var(--muted);margin:0}
+.navigation{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--rule);margin-bottom:24px}.tabs{display:flex;gap:30px}.tabs button{background:none;border:0;padding:16px 0;color:var(--muted);font-size:15px;white-space:nowrap;position:relative}.tabs button[aria-selected="true"]{color:var(--ink);font-weight:700}.tabs button[aria-selected="true"]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--jade)}.tabs span{font-size:11px;margin-right:8px;opacity:.65;font-variant-numeric:tabular-nums}.open-image{font-size:13px;white-space:nowrap}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:30px;align-items:start}figure{margin:0;background:#172f36;border:1px solid #adc0b6;box-shadow:0 10px 28px #183c3d12}figure img{width:100%;height:auto;display:block;min-height:200px;color:#fff}figcaption{display:flex;justify-content:space-between;gap:16px;background:#e2e5d9;padding:11px 16px;font-size:12px;color:#425e5b}.caption-type{color:var(--gold);font-weight:600;white-space:nowrap}
+aside .number{font-size:54px;font-family:Georgia,serif;color:#93aba0;line-height:1;margin-bottom:18px}h2{font-size:23px;line-height:1.4;margin:0 0 12px;font-weight:700}aside p{font-size:14px;color:var(--muted);margin:0 0 16px}ol.notes{list-style:none;padding:0;margin:22px 0 0}.notes li{padding:14px 0;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}.notes strong{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+.next{margin-top:34px;padding-top:24px;border-top:1px solid var(--rule);display:grid;grid-template-columns:260px 1fr;gap:30px}.next h2{font-size:20px}.path{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;font-weight:650;font-size:17px}.path i{color:#8b9f93;font-style:normal;font-weight:400}.next p{font-size:14px;color:var(--muted);margin:12px 0 0}.doclink{display:inline-block;margin-top:16px;font-size:14px}
+footer{margin-top:34px;padding-block:18px 26px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--rule)}
+@media(max-width:1050px){.spread{grid-template-columns:1fr}aside{display:grid;grid-template-columns:70px 1fr;column-gap:18px}aside .number{grid-row:1/3}aside h2{margin-bottom:8px}aside p{margin:0}.notes{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.next{grid-template-columns:1fr;gap:10px}}
+@media(max-width:650px){.intro{display:block;padding-top:28px}.intro p{margin-top:18px;max-width:none}.edition{letter-spacing:0}.navigation{align-items:flex-start;gap:10px}.tabs{gap:17px}.tabs button{font-size:13px}.tabs span{display:none}.open-image{padding-top:17px;font-size:12px}.notes{display:block}figcaption{display:block}.caption-type{display:block;margin-top:4px}.next{margin-top:24px}.path{gap:10px;font-size:15px}footer{display:block}footer span{display:block}.mast{font-size:11px;gap:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+ <div class="mast"><span class="brand">万象试炼 / 美术设计</span><span class="edition">2026.09.14 · 提案 v0.11</span></div>
+ <div class="intro"><div><p class="eyebrow">暖石庭院 · 青玉机关 · 卡通行者</p><h1>视觉精修提案</h1></div><p>先确立统一的造型、材质和界面层级，再用可玩的样板验证。以下三张为概念图，游戏当前仍为 v0.10。</p></div>
+</header>
+<main>
+ <nav class="navigation" aria-label="概念图导航">
+  <div class="tabs" role="tablist" aria-label="视觉方向">
+   <button role="tab" id="tab-0" aria-selected="true" aria-controls="concept-panel" data-index="0"><span>01</span>大厅入口</button>
+   <button role="tab" id="tab-1" aria-selected="false" aria-controls="concept-panel" tabindex="-1" data-index="1"><span>02</span>角色与奇物</button>
+   <button role="tab" id="tab-2" aria-selected="false" aria-controls="concept-panel" tabindex="-1" data-index="2"><span>03</span>战斗场景</button>
+  </div>
+  <a class="open-image" id="full-image" href="01-lobby.png" target="_blank" rel="noopener">查看原图 ↗</a>
+ </nav>
+ <section class="spread" role="tabpanel" id="concept-panel" aria-labelledby="tab-0" tabindex="0">
+  <figure><img id="concept-image" src="01-lobby.png" alt="大厅概念：有前后层次的青玉庭门，右侧集中冒险入口，底部独立导航"><figcaption><span id="caption">01 / 大厅入口 · 以场景建立第一印象</span><span class="caption-type">概念设计 · 非实机</span></figcaption></figure>
+  <aside aria-live="polite"><div class="number" id="number">01</div><div><h2 id="title">让大厅有一个<br>真正的视觉中心</h2><p id="summary">门楼、庭院和远景建立空间深度。行动入口集中在右侧，角色展示进入独立页面。</p></div><ol class="notes" id="notes"><li><strong>一个主要行动</strong>开始冒险最醒目；继续冒险、训练与房间保持清楚主次。</li><li><strong>有层次的材质</strong>暖石材、青瓦、铜边和光影替代平面几何背景。</li><li><strong>完整交互状态</strong>按钮焦点、悬停和按下统一，背景持续不透明，保留防闪屏修复。</li></ol></aside>
+ </section>
+ <section class="next"><div><p class="eyebrow">建议第一批制作</p><h2>先做可玩的精修样板</h2></div><div><div class="path"><span>磐与盾牌</span><i>＋</i><span>前庭局部</span><i>＋</i><span>星环刃</span><i>＋</i><span>战斗 HUD</span></div><p>同时检验近景质感、实际战斗辨识度、技能叠加和移动稳定性。通过后，再扩展其余角色、道具、大厅及完整页面。</p><a class="doclink" href="制作方案.md">阅读完整制作方案 →</a></div></section>
+</main>
+<footer><span>图像生成概念稿；数值、图标及布局最终以实际游戏数据和实机验收为准。</span><span>PC · 2.5D 实时 3D · Q 版卡通</span></footer>
+<script>
+const studies=[
+ {image:'01-lobby.png',alt:'大厅概念：有前后层次的青玉庭门，右侧集中冒险入口，底部独立导航',caption:'大厅入口 · 以场景建立第一印象',title:'让大厅有一个真正的视觉中心',summary:'门楼、庭院和远景建立空间深度。行动入口集中在右侧，角色展示进入独立页面。',notes:[['一个主要行动','开始冒险最醒目；继续冒险、训练与房间保持清楚主次。'],['有层次的材质','暖石材、青瓦、铜边和光影替代平面几何背景。'],['完整交互状态','按钮焦点、悬停和按下统一，背景持续不透明，保留防闪屏修复。']]},
+ {image:'02-heroes-artifacts.png',alt:'三个原创 Q 版角色与五件奇物的精修方向，展示不同轮廓、服装结构和材质',caption:'角色设计已确认 · 奇物仍为提案',title:'精细到结构，清楚到轮廓',summary:'三名角色设计已确认。后续按图保留头身比例、脸型、服装与装备细节；磐稳重、弦轻巧、灯机灵。',notes:[['先整理主形','磐目前已有约 4.2 万三角面，重点放在形体过渡和表情，而非继续整体加密。'],['材质各有质感','皮肤、布料、铜边与青玉核心分别控制反光，并补充沿形体绘制的明暗。'],['道具独立可辨','五件奇物各有结构、拾取与装备表现；升级增加清楚变化，限制持续光效。']]},
+ {image:'03-combat.png',alt:'俯视战斗场景概念：暖石前庭、青瓦建筑、侧庭商人、清楚的技能轨迹与精简 HUD',caption:'战斗场景 · 丰富环境，保留阅读空间',title:'场景更丰富，战斗更清楚',summary:'先在一块前庭局部做完整建筑、地表、绿植和事件地标。正常战斗镜头保证角色与攻击方向可辨认。',notes:[['地表与地标','用三种铺装变化、低矮断墙和各有轮廓的事件点，改善重复空地。'],['信息按需出现','目标两行、技能图标与冷却常驻，详情悬停展开。HUD 字号与面积需要实机测量。'],['特效有先后','前摇、释放、命中与消散分段；敌方预警优先，联动时玩家和敌人依然清晰。']]}
+];
+const tabs=Array.from(document.querySelectorAll('[role="tab"]'));
+function selectStudy(index,focus=false){const s=studies[index],n=String(index+1).padStart(2,'0');tabs.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===index));b.tabIndex=i===index?0:-1;});document.querySelector('#concept-panel').setAttribute('aria-labelledby','tab-'+index);document.querySelector('#concept-image').src=s.image;document.querySelector('#concept-image').alt=s.alt;document.querySelector('#full-image').href=s.image;document.querySelector('#caption').textContent=n+' / '+s.caption;document.querySelector('#number').textContent=n;document.querySelector('#title').textContent=s.title;document.querySelector('#summary').textContent=s.summary;document.querySelector('#notes').replaceChildren(...s.notes.map(([title,text])=>{const li=document.createElement('li'),strong=document.createElement('strong');strong.textContent=title;li.append(strong,document.createTextNode(text));return li;}));if(focus)tabs[index].focus();}
+tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>selectStudy(index));tab.addEventListener('keydown',event=>{let target=index;if(event.key==='ArrowRight')target=(index+1)%tabs.length;else if(event.key==='ArrowLeft')target=(index+tabs.length-1)%tabs.length;else if(event.key==='Home')target=0;else if(event.key==='End')target=tabs.length-1;else return;event.preventDefault();selectStudy(target,true);});});
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "revision": 91,
+  "implemented": "Shore uses the same meadow colour, painted albedo blend weight, habitat ecotone, woodland litter, yard dust and ground micro-relief as the surrounding meadow. Reuses the existing habitat texture; no added meshes or draw calls.",
+  "testsPassed": 13,
+  "build": "passed",
+  "runtimeErrors": [],
+  "screenshot": "shore.png",
+  "remaining": [
+    "Curved shoreline still exposes rectangular navigation-cell ground edges where elevated terrain intersects the fixed low shore mesh.",
+    "Attempted shore uplift covered the road and created steep banks; reverted geometry changes.",
+    "Need replace the shoreline/ground join topology together, preserving unit grounding and roads, rather than hiding one surface with another.",
+    "Full map and roster reference fidelity remains unfinished.",
+    "Not packaged in Android v0.64."
+  ]
+}

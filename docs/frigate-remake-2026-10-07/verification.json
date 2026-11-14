@@ -1,0 +1,55 @@
+{
+  "unit": "frigate",
+  "artRevision": 57,
+  "changes": [
+    "flared shaped escort hull and curved deck",
+    "enclosed glazed bridge and ventilated funnel",
+    "rotating radar with attached antenna supports",
+    "separate air-defence racks and anti-submarine tube mounts",
+    "tiered sonar winch, tracking optics and independent depth-charge rails"
+  ],
+  "tests": {
+    "passed": 8,
+    "log": "work/frigate57-tests.log",
+    "covers": [
+      "all three refit levels",
+      "finite geometry, tint and normal attributes",
+      "external hull orientation",
+      "weapon slot muzzle availability",
+      "radar animation and gun recoil",
+      "root heading preservation",
+      "single packed draw",
+      "all roster palette/identification checks",
+      "all portrait fitting checks"
+    ]
+  },
+  "packedTriangles": [
+    11289,
+    11881,
+    13453
+  ],
+  "packedDraws": [
+    1,
+    1,
+    1
+  ],
+  "build": {
+    "passed": true,
+    "log": "work/frigate57-build.log"
+  },
+  "runtime": {
+    "galleryLevels": [
+      1,
+      3
+    ],
+    "firePreview": true,
+    "movementPreview": true,
+    "consoleErrors": []
+  },
+  "limitations": [
+    "naval combat not verified on a real device this turn",
+    "other naval hulls still use older art",
+    "not included in the already delivered Android v0.57 APK",
+    "full art target remains incomplete"
+  ]
+}

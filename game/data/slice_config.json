@@ -1,0 +1,121 @@
+{
+  "version": "0.10.0-exploration",
+  "rules": {
+    "max_hp": 1000.0,
+    "max_guard": 100.0,
+    "guard_regen_per_second": 32.0,
+    "guard_regen_delay": 0.7,
+    "charge_per_blocked_damage": 1.0,
+    "charge_cap": 60.0,
+    "arc_base_damage": 10.0,
+    "arc_charge_factor": 0.5,
+    "echo_shield_per_conductor": 6.0,
+    "echo_shield_per_root": 12.0,
+    "echo_shield_per_second": 24.0,
+    "shield_max_hp_ratio": 0.3,
+    "shield_duration": 4.0,
+    "event_root_lifetime": 10.0,
+    "chain_range": 3.0,
+    "chain_max_hops": 3,
+    "chain_damage_multiplier": 0.8
+  },
+  "player": {
+    "move_speed": 5.0,
+    "block_move_speed": 2.15,
+    "dash_speed": 14.0,
+    "dash_duration": 0.22,
+    "dash_cooldown": 3.4,
+    "block_angle_degrees": 120.0,
+    "perfect_block_window": 0.35,
+    "attack_damage": 45.0,
+    "attack_range": 2.3,
+    "attack_angle_degrees": 100.0,
+    "attack_cooldown": 0.62,
+    "attack_duration": 0.38,
+    "attack_move_multiplier": 0.5,
+    "block_enter_duration": 0.16,
+    "guard_break_duration": 1.1,
+    "hurt_duration": 0.15,
+    "arc_target_range": 8.0,
+    "dash_damage": 55.0
+  },
+  "combat": {
+    "bot_projectile_damage": 28.0,
+    "bot_projectile_speed": 7.0,
+    "bot_fire_interval": 1.65,
+    "dummy_max_hp": 180.0,
+    "dummy_respawn_delay": 4.0
+  },
+  "totem": {
+    "id": "skill_conductor_totem",
+    "name": "导体图腾",
+    "description": "部署可被摧毁的己方导体。图腾自身不攻击，雷电到达时才参与联动。",
+    "max_count": 2,
+    "max_hp": 60.0,
+    "duration": 12.0,
+    "cooldown": 3.0,
+    "deploy_range": 5.0
+  },
+  "artifacts": [
+    {
+      "id": "artifact_charge_pin",
+      "name": "蓄雷钉",
+      "description": "真实格挡伤害积攒电荷，最多60。松盾向敌人或己方导体放电，造成10＋电荷×0.5伤害；没有目标时保留电荷。",
+      "short_description": "格挡储能 → 松盾放电",
+      "trigger": "damage_blocked",
+      "asset": "res://assets/models/brawler/artifact_charge_pin.glb"
+    },
+    {
+      "id": "artifact_conduction_ring",
+      "name": "导流环",
+      "description": "已有电弧到达导体后，可向3米内未访问节点追加最多3跳，每跳保留80%伤害。命中敌人终止，不会自己产生雷电。",
+      "short_description": "导体接力 → 延长电弧",
+      "trigger": "arc_conductor_visited",
+      "asset": "res://assets/models/brawler/artifact_conduction_ring.glb"
+    },
+    {
+      "id": "artifact_echo_coil",
+      "name": "回响线圈",
+      "description": "自己释放的电弧每经过一个己方导体获得6点临时护盾；每条电弧最多12，每秒共享上限24。护盾4秒到期，不回复格挡耐力。",
+      "short_description": "电弧经过导体 → 临时护盾",
+      "trigger": "arc_conductor_visited",
+      "asset": "res://assets/models/brawler/artifact_echo_coil.glb"
+    },
+    {
+      "id": "artifact_orbit_blades",
+      "name": "星环刃",
+      "description": "自动旋转环绕角色，近身命中造成伤害。升级增加飞刃数量、环绕半径和伤害。",
+      "short_description": "自动环绕 → 切割近敌",
+      "trigger": "orbit_hit",
+      "asset": "res://assets/models/brawler/artifact_orbit_blades.glb"
+    },
+    {
+      "id": "artifact_storm_sprite",
+      "name": "巡雷灵",
+      "description": "环绕角色并自动电击最近可见敌人。蓄雷钉让命中补充电荷，导流环让电击额外跳跃一次。升级提高伤害、频率和射程。",
+      "short_description": "自动索敌 → 电击充能",
+      "trigger": "auto_strike",
+      "asset": "res://assets/models/brawler/artifact_storm_sprite.glb"
+    }
+  ],
+  "skills": {
+    "shield_throw_cooldown": 6.0,
+    "shield_throw_range": 8.0,
+    "shield_throw_speed": 14.0,
+    "shield_throw_damage": 36.0,
+    "shield_throw_charge_factor": 0.25,
+    "shield_throw_hit_radius": 0.72,
+    "shield_throw_lifetime": 3.5,
+    "shield_throw_catch_radius": 0.45,
+    "storm_cooldown": 14.0,
+    "storm_range": 7.0,
+    "storm_radius": 3.0,
+    "storm_duration": 3.0,
+    "storm_damage": 24.0,
+    "storm_charge_factor": 0.15,
+    "storm_first_pulse": 0.4,
+    "storm_pulse_interval": 0.8,
+    "storm_pulses": 3,
+    "skill_cast_lock": 0.3
+  }
+}

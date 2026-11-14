@@ -1,0 +1,32 @@
+{
+  "revision": 95,
+  "models": [
+    "artillery",
+    "rocket",
+    "transport",
+    "command",
+    "jammer",
+    "miner",
+    "heavy_miner"
+  ],
+  "changes": [
+    "Shared curved tyre profiles and outward recessed wheel rims on all six-wheel fleet vehicles",
+    "Cab door reinforcement, side steps and bonnet cooling grille",
+    "Cab roof faction panel lowered onto its real roof surface",
+    "Rocket model preserves inherited chassis provenance",
+    "Actual measured inspection triangle table refreshed for render-budget scheduling"
+  ],
+  "validation": {
+    "testsPassed": 26,
+    "testsFailed": 0,
+    "log": "work/fleet-chassis95-tests.log",
+    "buildPassed": true,
+    "buildLog": "work/fleet-chassis95-build.log",
+    "browserErrors": [],
+    "testedRefitStates": 21,
+    "maximumTacticalTriangles": 11707,
+    "packedDrawCallsPerVehicle": 1,
+    "packedGeometryPositionsComparedWithAnimatedSources": true
+  },
+  "remaining": "This improves the common chassis of seven fleet models. Weapon upper assemblies, the whole map and the rest of the unit roster still need work to reach the B reference. APK v0.65 does not contain revisions 93–95."
+}

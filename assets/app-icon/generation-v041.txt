@@ -1,0 +1,4 @@
+Built-in image_gen edit of jade-tank-v040.png.
+Prompt: Make the Android launcher icon bolder at 48 pixels. Preserve jade teal and gold cartoon tank identity; shorten thick cannon, enlarge turret and tracks, simplify armor details, brighten mint teal armor with warm gold highlights and cyan rim light against nearly black navy. Compact centered three-quarter front silhouette, no text, border, rounded corners or extra objects.
+Output: jade-tank-v041.png
+Adaptive inset reduced from 18% to 8% to enlarge the desktop icon subject.

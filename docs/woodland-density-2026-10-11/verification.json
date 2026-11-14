@@ -1,0 +1,41 @@
+{
+  "revision": 78,
+  "changes": [
+    "whole-card canopy pruning retaining external sector silhouettes and indexed extents",
+    "higher forest population without new geometry batches"
+  ],
+  "sceneMetrics": [
+    {
+      "seats": 2,
+      "trees": 280,
+      "triangles": 1724925,
+      "draws": 50
+    },
+    {
+      "seats": 4,
+      "trees": 260,
+      "triangles": 1763364,
+      "draws": 50
+    },
+    {
+      "seats": 8,
+      "trees": 224,
+      "triangles": 1740636,
+      "draws": 50
+    },
+    {
+      "seats": 32,
+      "trees": 220,
+      "triangles": 1797134,
+      "draws": 48
+    }
+  ],
+  "testsPassed": 14,
+  "buildPassed": true,
+  "runtimeConsoleErrors": [],
+  "screenshots": [
+    "forest.png"
+  ],
+  "referenceFidelityComplete": false,
+  "includedInV061Apk": false
+}

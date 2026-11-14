@@ -1,0 +1,47 @@
+{
+  "scope": "meadow broadleaf rosettes and clustered riparian shrub placement, with reserved river budgets",
+  "counts": [
+    {
+      "seats": 2,
+      "triangles": 1617641,
+      "draws": 50,
+      "patches": 3304,
+      "shrubs": 144,
+      "riverPatches": 1356,
+      "riverShrubs": 111
+    },
+    {
+      "seats": 8,
+      "triangles": 1714458,
+      "draws": 50,
+      "patches": 4183,
+      "shrubs": 120,
+      "riverPatches": 1521,
+      "riverShrubs": 81
+    },
+    {
+      "seats": 32,
+      "triangles": 1779443,
+      "draws": 48,
+      "patches": 3300,
+      "shrubs": 64,
+      "riverPatches": 694,
+      "riverShrubs": 32
+    }
+  ],
+  "tests": {
+    "passed": 13,
+    "log": "work/vegetation51-tests.log",
+    "includes": "road/resource clearance, whole mesh footprints, paid tank production and cross-map movement, saved world topology and 2-32 player scene budgets"
+  },
+  "buildLog": "work/vegetation51-build.log",
+  "runtime": {
+    "map": "jade-valley",
+    "mode": "practice",
+    "players": 2,
+    "fog": false,
+    "consoleErrors": []
+  },
+  "fullReferenceQualityAchieved": false,
+  "androidPackage": "v0.56 predates this vegetation and rock revision"
+}

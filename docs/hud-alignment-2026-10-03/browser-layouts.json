@@ -1,0 +1,202 @@
+[
+  {
+    "size": {
+      "width": 802,
+      "height": 361
+    },
+    "bounds": [
+      {
+        "bottom": 37,
+        "left": 7,
+        "right": 310.5390625,
+        "selector": "#base-hud",
+        "top": 7
+      },
+      {
+        "bottom": 39,
+        "left": 723,
+        "right": 755,
+        "selector": "#base-start",
+        "top": 7
+      },
+      {
+        "bottom": 39,
+        "left": 763,
+        "right": 795,
+        "selector": "#battle-options>summary",
+        "top": 7
+      },
+      {
+        "bottom": 185,
+        "left": 7,
+        "right": 45,
+        "selector": ".mobile-navigation-tools",
+        "top": 53
+      },
+      {
+        "bottom": 320,
+        "left": 7,
+        "right": 155,
+        "selector": "#base-map-panel",
+        "top": 216
+      },
+      {
+        "bottom": 354,
+        "left": 7,
+        "right": 155,
+        "selector": ".battle-zoom",
+        "top": 325
+      }
+    ]
+  },
+  {
+    "size": {
+      "width": 896,
+      "height": 414
+    },
+    "bounds": [
+      {
+        "bottom": 37,
+        "left": 7,
+        "right": 310.5390625,
+        "selector": "#base-hud",
+        "top": 7
+      },
+      {
+        "bottom": 39,
+        "left": 817,
+        "right": 849,
+        "selector": "#base-start",
+        "top": 7
+      },
+      {
+        "bottom": 39,
+        "left": 857,
+        "right": 889,
+        "selector": "#battle-options>summary",
+        "top": 7
+      },
+      {
+        "bottom": 185,
+        "left": 7,
+        "right": 45,
+        "selector": ".mobile-navigation-tools",
+        "top": 53
+      },
+      {
+        "bottom": 373,
+        "left": 7,
+        "right": 155,
+        "selector": "#base-map-panel",
+        "top": 269
+      },
+      {
+        "bottom": 407,
+        "left": 7,
+        "right": 155,
+        "selector": ".battle-zoom",
+        "top": 378
+      }
+    ]
+  },
+  {
+    "size": {
+      "width": 1024,
+      "height": 600
+    },
+    "bounds": [
+      {
+        "bottom": 50,
+        "left": 14,
+        "right": 440.5625,
+        "selector": "#base-hud",
+        "top": 14
+      },
+      {
+        "bottom": 52,
+        "left": 926,
+        "right": 964,
+        "selector": "#base-start",
+        "top": 14
+      },
+      {
+        "bottom": 52,
+        "left": 972,
+        "right": 1010,
+        "selector": "#battle-options>summary",
+        "top": 14
+      },
+      {
+        "bottom": 252,
+        "left": 14,
+        "right": 64,
+        "selector": ".mobile-navigation-tools",
+        "top": 74
+      },
+      {
+        "bottom": 548,
+        "left": 14,
+        "right": 190,
+        "selector": "#base-map-panel",
+        "top": 421.28125
+      },
+      {
+        "bottom": 586,
+        "left": 14,
+        "right": 190,
+        "selector": ".battle-zoom",
+        "top": 554
+      }
+    ]
+  },
+  {
+    "size": {
+      "width": 1280,
+      "height": 720
+    },
+    "bounds": [
+      {
+        "bottom": 50,
+        "left": 14,
+        "right": 440.5625,
+        "selector": "#base-hud",
+        "top": 14
+      },
+      {
+        "bottom": 52,
+        "left": 1182,
+        "right": 1220,
+        "selector": "#base-start",
+        "top": 14
+      },
+      {
+        "bottom": 52,
+        "left": 1228,
+        "right": 1266,
+        "selector": "#battle-options>summary",
+        "top": 14
+      },
+      {
+        "bottom": 252,
+        "left": 14,
+        "right": 64,
+        "selector": ".mobile-navigation-tools",
+        "top": 74
+      },
+      {
+        "bottom": 668,
+        "left": 14,
+        "right": 206,
+        "selector": "#base-map-panel",
+        "top": 529.765625
+      },
+      {
+        "bottom": 706,
+        "left": 14,
+        "right": 206,
+        "selector": ".battle-zoom",
+        "top": 674
+      }
+    ]
+  }
+]

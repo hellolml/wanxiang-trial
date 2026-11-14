@@ -1,0 +1,43 @@
+{
+  "artRevision": 74,
+  "unit": "repair_ship",
+  "tests": {
+    "passed": 17,
+    "failed": 0,
+    "log": "work/repair-ship74-tests.log"
+  },
+  "buildPassed": true,
+  "costs": [
+    {
+      "level": 1,
+      "triangles": 8089,
+      "draws": 1
+    },
+    {
+      "level": 2,
+      "triangles": 10877,
+      "draws": 1
+    },
+    {
+      "level": 3,
+      "triangles": 12109,
+      "draws": 1
+    }
+  ],
+  "runtime": {
+    "galleryLevelsViewed": [
+      1,
+      3
+    ],
+    "consoleErrors": [],
+    "actualBattleRepairNotVisuallyTested": true,
+    "physicalPhoneNotTested": true
+  },
+  "referenceFidelityComplete": false,
+  "packaged": false,
+  "latestAndroidVersion": "0.60",
+  "screenshots": [
+    "mk1.png",
+    "mk3.png"
+  ]
+}

@@ -1,0 +1,48 @@
+; Wanxiang Trial — local playable vertical slice.
+config_version=5
+
+[application]
+config/name="万象试炼 · 万象军团"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/description="2.5D RTS with base building, army command and elemental combinations"
+boot_splash/image="res://assets/ui/legion-v027/command-base.png"
+boot_splash/bg_color=Color(0.031,0.106,0.161,1)
+
+[autoload]
+RTSNetwork="*res://rts/network.gd"
+ThreeRuntime="*res://rts/three_runtime.gd"
+
+[display]
+window/size/mode=2
+window/size/viewport_width=1440
+window/size/viewport_height=900
+window/size/window_width_override=1280
+window/size/window_height_override=800
+window/stretch/mode="canvas_items"
+window/handheld/orientation=4
+
+[input_devices]
+pointing/emulate_mouse_from_touch=true
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.035, 0.063, 0.076, 1)
+anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/msaa_3d.android=0
+lights_and_shadows/directional_shadow/size.android=1024
+lights_and_shadows/positional_shadow/atlas_size.android=1024
+
+[physics]
+common/physics_ticks_per_second=60
+common/physics_interpolation=true
+
+[audio]
+driver/enable_input=false
+
+[debug]
+gdscript/warnings/untyped_declaration=0
+gdscript/warnings/inferred_declaration=0

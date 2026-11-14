@@ -1,0 +1,22 @@
+{
+  "id": "env_bush",
+  "source": "art/source/courtyard-v018/env_bush.blend",
+  "export": "art/export/courtyard-v018/env_bush.glb",
+  "game": "game/assets/models/courtyard-v018/env_bush.glb",
+  "triangles": 6288,
+  "materials": 4,
+  "texture_strategy": "unique UV; procedural color/contact AO and tangent-space normal baked in Blender",
+  "dimensions_source_xyz": [
+    1.7507286071777344,
+    1.3753459453582764,
+    1.127474308013916
+  ],
+  "bones": 0,
+  "source_forward": "+Y",
+  "godot_forward": "-Z",
+  "origin": "ground base; Blender +Z up",
+  "animations": [],
+  "exported_animation_names": [],
+  "revision": "courtyard-v018",
+  "atlas_size": 1024
+}

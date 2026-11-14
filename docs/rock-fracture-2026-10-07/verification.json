@@ -1,0 +1,22 @@
+{
+  "scope": "secondary boulder crease-aware normals and authored Blender river granite fracture planes",
+  "tests": {
+    "passed": 11,
+    "log": "work/rock50-tests.log",
+    "includes": "finite outward normals, UV/index topology, exact rock extents, watertight granite, navigation preservation, 2-32 seat terrain draw/triangle budget"
+  },
+  "buildLog": "work/rock50-build.log",
+  "runtime": {
+    "map": "jade-valley",
+    "seats": 2,
+    "mode": "practice",
+    "fog": false,
+    "pausedForScreenshot": true,
+    "consoleErrors": []
+  },
+  "source": "tools/blender/build_river_granite.py",
+  "geometry": "three variants, 320 triangles each",
+  "fullReferenceQualityAchieved": false,
+  "remaining": "sparse environment composition and plain broad rock surfaces remain below reference; other roster models still need work",
+  "android": "v0.56 APK predates this rock revision"
+}

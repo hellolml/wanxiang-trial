@@ -1,0 +1,20 @@
+{
+  "scope": "Static map geometry only; excludes live units, FX, fog, HUD and GPU timing",
+  "results": [
+    {
+      "seats": 2,
+      "triangles": 1738000,
+      "draws": 49
+    },
+    {
+      "seats": 8,
+      "triangles": 1775404,
+      "draws": 49
+    },
+    {
+      "seats": 32,
+      "triangles": 1791419,
+      "draws": 47
+    }
+  ]
+}

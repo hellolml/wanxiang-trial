@@ -1,0 +1,230 @@
+{
+  "date": "2026-10-11",
+  "revision": 97,
+  "scope": "Prioritize combat units; preserve map revision 96.",
+  "changes": [
+    "Six mech torso and leg assemblies rebuilt with army-green layered armour, joints, hydraulics and grounded feet",
+    "Assault mech autocannons rebuilt with cooling sleeves, recessed muzzles and recoil",
+    "Assault Mk III cooling banks supported by shoulder mounting plates"
+  ],
+  "validation": {
+    "testsPassed": 20,
+    "testsFailed": 0,
+    "build": "passed",
+    "browserConsoleErrors": [],
+    "physicalAndroid": "not tested",
+    "apk": "not repackaged"
+  },
+  "costs": {
+    "assault_mech": {
+      "inspection": [
+        15000,
+        15512,
+        21336
+      ],
+      "tactical": [
+        {
+          "draws": 1,
+          "triangles": 9952,
+          "drawCalls": 1,
+          "beforeDrawCalls": 72,
+          "beforeTriangles": 9952,
+          "bones": 72
+        },
+        {
+          "draws": 1,
+          "triangles": 10208,
+          "drawCalls": 1,
+          "beforeDrawCalls": 76,
+          "beforeTriangles": 10208,
+          "bones": 76
+        },
+        {
+          "draws": 1,
+          "triangles": 11387,
+          "drawCalls": 1,
+          "beforeDrawCalls": 85,
+          "beforeTriangles": 11387,
+          "bones": 85
+        }
+      ]
+    },
+    "flame_mech": {
+      "inspection": [
+        15048,
+        16967,
+        17779
+      ],
+      "tactical": [
+        {
+          "draws": 1,
+          "triangles": 9048,
+          "drawCalls": 1,
+          "beforeDrawCalls": 73,
+          "beforeTriangles": 9048,
+          "bones": 73
+        },
+        {
+          "draws": 1,
+          "triangles": 9504,
+          "drawCalls": 1,
+          "beforeDrawCalls": 79,
+          "beforeTriangles": 9504,
+          "bones": 79
+        },
+        {
+          "draws": 1,
+          "triangles": 9868,
+          "drawCalls": 1,
+          "beforeDrawCalls": 84,
+          "beforeTriangles": 9868,
+          "bones": 84
+        }
+      ]
+    },
+    "aa_mech": {
+      "inspection": [
+        14680,
+        15949,
+        18989
+      ],
+      "tactical": [
+        {
+          "draws": 1,
+          "triangles": 8384,
+          "drawCalls": 1,
+          "beforeDrawCalls": 67,
+          "beforeTriangles": 8384,
+          "bones": 67
+        },
+        {
+          "draws": 1,
+          "triangles": 8853,
+          "drawCalls": 1,
+          "beforeDrawCalls": 71,
+          "beforeTriangles": 8853,
+          "bones": 71
+        },
+        {
+          "draws": 1,
+          "triangles": 9557,
+          "drawCalls": 1,
+          "beforeDrawCalls": 80,
+          "beforeTriangles": 9557,
+          "bones": 80
+        }
+      ]
+    },
+    "plasma_mech": {
+      "inspection": [
+        16568,
+        20152,
+        23536
+      ],
+      "tactical": [
+        {
+          "draws": 1,
+          "triangles": 9768,
+          "drawCalls": 1,
+          "beforeDrawCalls": 75,
+          "beforeTriangles": 9768,
+          "bones": 75
+        },
+        {
+          "draws": 1,
+          "triangles": 12328,
+          "drawCalls": 1,
+          "beforeDrawCalls": 81,
+          "beforeTriangles": 12328,
+          "bones": 81
+        },
+        {
+          "draws": 1,
+          "triangles": 12736,
+          "drawCalls": 1,
+          "beforeDrawCalls": 84,
+          "beforeTriangles": 12736,
+          "bones": 84
+        }
+      ]
+    },
+    "siege_mech": {
+      "inspection": [
+        19493,
+        21805,
+        26433
+      ],
+      "tactical": [
+        {
+          "draws": 1,
+          "triangles": 13047,
+          "drawCalls": 1,
+          "beforeDrawCalls": 111,
+          "beforeTriangles": 13047,
+          "bones": 111
+        },
+        {
+          "draws": 1,
+          "triangles": 13951,
+          "drawCalls": 1,
+          "beforeDrawCalls": 121,
+          "beforeTriangles": 13951,
+          "bones": 121
+        },
+        {
+          "draws": 1,
+          "triangles": 14483,
+          "drawCalls": 1,
+          "beforeDrawCalls": 129,
+          "beforeTriangles": 14483,
+          "bones": 129
+        }
+      ]
+    },
+    "repair_mech": {
+      "inspection": [
+        14820,
+        16876,
+        20419
+      ],
+      "tactical": [
+        {
+          "draws": 1,
+          "triangles": 8852,
+          "drawCalls": 1,
+          "beforeDrawCalls": 68,
+          "beforeTriangles": 8852,
+          "bones": 68
+        },
+        {
+          "draws": 1,
+          "triangles": 9436,
+          "drawCalls": 1,
+          "beforeDrawCalls": 76,
+          "beforeTriangles": 9436,
+          "bones": 76
+        },
+        {
+          "draws": 1,
+          "triangles": 11089,
+          "drawCalls": 1,
+          "beforeDrawCalls": 85,
+          "beforeTriangles": 11089,
+          "bones": 85
+        }
+      ]
+    }
+  },
+  "remaining": [
+    "Other mech weapon assemblies still require individual redesign",
+    "Remaining combat roster has not reached the reference fidelity"
+  ],
+  "screenshots": [
+    "assault-before.png",
+    "assault-after.png",
+    "assault-closeup.png",
+    "assault-mk3.png",
+    "flame-after.png",
+    "siege-after.png"
+  ]
+}

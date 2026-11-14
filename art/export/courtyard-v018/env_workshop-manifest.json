@@ -1,0 +1,22 @@
+{
+  "id": "env_workshop",
+  "source": "art/source/courtyard-v018/env_workshop.blend",
+  "export": "art/export/courtyard-v018/env_workshop.glb",
+  "game": "game/assets/models/courtyard-v018/env_workshop.glb",
+  "triangles": 31628,
+  "materials": 7,
+  "texture_strategy": "unique UV; procedural color/contact AO and tangent-space normal baked in Blender",
+  "dimensions_source_xyz": [
+    5.039999961853027,
+    3.119999885559082,
+    3.304999828338623
+  ],
+  "bones": 0,
+  "source_forward": "+Y",
+  "godot_forward": "-Z",
+  "origin": "ground base; Blender +Z up",
+  "animations": [],
+  "exported_animation_names": [],
+  "revision": "courtyard-v018",
+  "atlas_size": 2048
+}

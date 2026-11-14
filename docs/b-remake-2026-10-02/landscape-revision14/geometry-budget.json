@@ -1,0 +1,32 @@
+[
+  {
+    "seats": 2,
+    "layoutRevision": 10,
+    "woodlandCells": 149,
+    "lowFoliagePatches": 3260,
+    "minPatchesWithin30mOfEachBase": 667,
+    "terrainTriangles": 1477844,
+    "terrainMeshBatches": 48,
+    "scope": "Terrain scenery only; excludes units, fog, effects and UI"
+  },
+  {
+    "seats": 8,
+    "layoutRevision": 10,
+    "woodlandCells": 648,
+    "lowFoliagePatches": 4200,
+    "minPatchesWithin30mOfEachBase": 322,
+    "terrainTriangles": 1458004,
+    "terrainMeshBatches": 46,
+    "scope": "Terrain scenery only; excludes units, fog, effects and UI"
+  },
+  {
+    "seats": 32,
+    "layoutRevision": 10,
+    "woodlandCells": 140,
+    "lowFoliagePatches": 3300,
+    "minPatchesWithin30mOfEachBase": 78,
+    "terrainTriangles": 1787498,
+    "terrainMeshBatches": 48,
+    "scope": "Terrain scenery only; excludes units, fog, effects and UI"
+  }
+]

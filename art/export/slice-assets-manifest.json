@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "generator": "tools/blender/build_slice_assets.py",
+  "blender_version": "5.2.1 LTS",
+  "unit": "metre",
+  "authored_front": "+Y",
+  "gltf_front": "-Z",
+  "root_motion": false,
+  "material_strategy": "Two shared vertex-color PBR materials, one emissive; no texture dependency",
+  "godot_import_script": "game/assets/models/wanxiang_post_import.gd",
+  "known_limitations": [
+    "Stylized prototype geometry; rigid bone weighting; no finger or cloth simulation",
+    "GLB stores animation clips; loop mode is set by game AnimationPlayer integration",
+    "Game owns collisions, sockets for effects, hit timing, movement and all damage logic",
+    "No performance claim before in-engine multi-entity profiling"
+  ],
+  "icons": [
+    "game/assets/icons/icon_artifact_charge_pin.png",
+    "game/assets/icons/icon_artifact_conduction_ring.png",
+    "game/assets/icons/icon_artifact_echo_coil.png",
+    "game/assets/icons/icon_skill_attack.png",
+    "game/assets/icons/icon_skill_block.png",
+    "game/assets/icons/icon_skill_dash.png",
+    "game/assets/icons/icon_skill_totem.png",
+    "game/assets/icons/portrait_pan.png"
+  ],
+  "assets": [
+    {
+      "id": "artifact_charge_pin",
+      "source": "art/source/slice/artifact_charge_pin.blend",
+      "export": "art/export/artifact_charge_pin.glb",
+      "game_file": "game/assets/models/artifact_charge_pin.glb",
+      "triangles": 518,
+      "material_slots": 2,
+      "dimensions_blender_xyz_m": [
+        0.4272,
+        0.4272,
+        1.0
+      ],
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "origin": "ground center",
+      "animations": [],
+      "exported_animation_names": [],
+      "bones": 0,
+      "vertex_weights": null
+    },
+    {
+      "id": "artifact_conduction_ring",
+      "source": "art/source/slice/artifact_conduction_ring.blend",
+      "export": "art/export/artifact_conduction_ring.glb",
+      "game_file": "game/assets/models/artifact_conduction_ring.glb",
+      "triangles": 900,
+      "material_slots": 2,
+      "dimensions_blender_xyz_m": [
+        0.74,
+        0.1813,
+        0.74
+      ],
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "origin": "ground center",
+      "animations": [],
+      "exported_animation_names": [],
+      "bones": 0,
+      "vertex_weights": null
+    },
+    {
+      "id": "artifact_echo_coil",
+      "source": "art/source/slice/artifact_echo_coil.blend",
+      "export": "art/export/artifact_echo_coil.glb",
+      "game_file": "game/assets/models/artifact_echo_coil.glb",
+      "triangles": 952,
+      "material_slots": 2,
+      "dimensions_blender_xyz_m": [
+        0.4299,
+        0.4302,
+        0.9
+      ],
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "origin": "ground center",
+      "animations": [],
+      "exported_animation_names": [],
+      "bones": 0,
+      "vertex_weights": null
+    },
+    {
+      "id": "skill_conductor_totem",
+      "source": "art/source/slice/skill_conductor_totem.blend",
+      "export": "art/export/skill_conductor_totem.glb",
+      "game_file": "game/assets/models/skill_conductor_totem.glb",
+      "triangles": 756,
+      "material_slots": 2,
+      "dimensions_blender_xyz_m": [
+        0.74,
+        0.74,
+        1.337
+      ],
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "origin": "ground center",
+      "animations": [],
+      "exported_animation_names": [],
+      "bones": 0,
+      "vertex_weights": null
+    },
+    {
+      "id": "char_pan",
+      "source": "art/source/slice/char_pan.blend",
+      "export": "art/export/char_pan.glb",
+      "game_file": "game/assets/models/char_pan.glb",
+      "triangles": 2276,
+      "material_slots": 2,
+      "dimensions_blender_xyz_m": [
+        1.67,
+        0.8223,
+        2.015
+      ],
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "origin": "ground center",
+      "animations": [
+        {
+          "name": "idle",
+          "duration_seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "run",
+          "duration_seconds": 0.8,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "duration_seconds": 0.6,
+          "loop": false
+        },
+        {
+          "name": "block_enter",
+          "duration_seconds": 0.26666666666666666,
+          "loop": false
+        },
+        {
+          "name": "block_loop",
+          "duration_seconds": 1.3333333333333333,
+          "loop": true
+        },
+        {
+          "name": "block_hit",
+          "duration_seconds": 0.26666666666666666,
+          "loop": false
+        },
+        {
+          "name": "block_exit",
+          "duration_seconds": 0.26666666666666666,
+          "loop": false
+        },
+        {
+          "name": "dash",
+          "duration_seconds": 0.5,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "duration_seconds": 0.4,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "duration_seconds": 1.2,
+          "loop": false
+        }
+      ],
+      "exported_animation_names": [
+        "attack",
+        "block_enter",
+        "block_exit",
+        "block_hit",
+        "block_loop",
+        "dash",
+        "death",
+        "hurt",
+        "idle",
+        "run"
+      ],
+      "bones": 20,
+      "vertex_weights": "rigid one bone per vertex"
+    },
+    {
+      "id": "shield_pan",
+      "source": "art/source/slice/shield_pan.blend",
+      "export": "art/export/shield_pan.glb",
+      "game_file": "game/assets/models/shield_pan.glb",
+      "triangles": 284,
+      "material_slots": 2,
+      "dimensions_blender_xyz_m": [
+        0.72,
+        0.3718,
+        1.21
+      ],
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "origin": "shield grip",
+      "animations": [],
+      "exported_animation_names": [],
+      "bones": 0,
+      "vertex_weights": null
+    },
+    {
+      "id": "floor_plain",
+      "source": "art/source/slice/floor_plain.blend",
+      "export": "art/export/floor_plain.glb",
+      "game_file": "game/assets/models/floor_plain.glb",
+      "triangles": 220,
+      "material_slots": 1,
+      "dimensions_blender_xyz_m": [
+        2.0,
+        2.0,
+        0.24
+      ],
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "origin": "top surface center",
+      "animations": [],
+      "exported_animation_names": [],
+      "bones": 0,
+      "vertex_weights": null
+    },
+    {
+      "id": "floor_marked",
+      "source": "art/source/slice/floor_marked.blend",
+      "export": "art/export/floor_marked.glb",
+      "game_file": "game/assets/models/floor_marked.glb",
+      "triangles": 792,
+      "material_slots": 1,
+      "dimensions_blender_xyz_m": [
+        2.0,
+        2.0,
+        0.2739
+      ],
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "origin": "top surface center",
+      "animations": [],
+      "exported_animation_names": [],
+      "bones": 0,
+      "vertex_weights": null
+    },
+    {
+      "id": "wall_straight",
+      "source": "art/source/slice/wall_straight.blend",
+      "export": "art/export/wall_straight.glb",
+      "game_file": "game/assets/models/wall_straight.glb",
+      "triangles": 352,
+      "material_slots": 1,
+      "dimensions_blender_xyz_m": [
+        2.0,
+        0.65,
+        1.155
+      ],
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "origin": "ground center",
+      "animations": [],
+      "exported_animation_names": [],
+      "bones": 0,
+      "vertex_weights": null
+    },
+    {
+      "id": "wall_corner",
+      "source": "art/source/slice/wall_corner.blend",
+      "export": "art/export/wall_corner.glb",
+      "game_file": "game/assets/models/wall_corner.glb",
+      "triangles": 144,
+      "material_slots": 1,
+      "dimensions_blender_xyz_m": [
+        0.76,
+        0.76,
+        1.455
+      ],
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "origin": "ground center",
+      "animations": [],
+      "exported_animation_names": [],
+      "bones": 0,
+      "vertex_weights": null
+    },
+    {
+      "id": "cover_low",
+      "source": "art/source/slice/cover_low.blend",
+      "export": "art/export/cover_low.glb",
+      "game_file": "game/assets/models/cover_low.glb",
+      "triangles": 220,
+      "material_slots": 1,
+      "dimensions_blender_xyz_m": [
+        1.3,
+        0.73,
+        0.7
+      ],
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "origin": "ground center",
+      "animations": [],
+      "exported_animation_names": [],
+      "bones": 0,
+      "vertex_weights": null
+    },
+    {
+      "id": "rock",
+      "source": "art/source/slice/rock.blend",
+      "export": "art/export/rock.glb",
+      "game_file": "game/assets/models/rock.glb",
+      "triangles": 60,
+      "material_slots": 1,
+      "dimensions_blender_xyz_m": [
+        1.4349,
+        1.0208,
+        1.08
+      ],
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "origin": "ground center",
+      "animations": [],
+      "exported_animation_names": [],
+      "bones": 0,
+      "vertex_weights": null
+    },
+    {
+      "id": "pillar",
+      "source": "art/source/slice/pillar.blend",
+      "export": "art/export/pillar.glb",
+      "game_file": "game/assets/models/pillar.glb",
+      "triangles": 260,
+      "material_slots": 1,
+      "dimensions_blender_xyz_m": [
+        0.8,
+        0.8,
+        1.93
+      ],
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "origin": "ground center",
+      "animations": [],
+      "exported_animation_names": [],
+      "bones": 0,
+      "vertex_weights": null
+    },
+    {
+      "id": "target_dummy",
+      "source": "art/source/slice/target_dummy.blend",
+      "export": "art/export/target_dummy.glb",
+      "game_file": "game/assets/models/target_dummy.glb",
+      "triangles": 628,
+      "material_slots": 2,
+      "dimensions_blender_xyz_m": [
+        1.1834,
+        0.72,
+        1.5
+      ],
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "origin": "ground center",
+      "animations": [],
+      "exported_animation_names": [],
+      "bones": 0,
+      "vertex_weights": null
+    }
+  ]
+}

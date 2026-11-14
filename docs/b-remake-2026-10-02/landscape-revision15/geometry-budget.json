@@ -1,0 +1,44 @@
+{
+  "scope": "Terrain and all resource geometry only; excludes units, effects, fog, UI. Geometry accounting is not measured FPS.",
+  "records": [
+    {
+      "seats": 2,
+      "scenery": {
+        "triangles": 1586953,
+        "draws": 46
+      },
+      "oilSites": 10,
+      "mineralSites": 2,
+      "resourceTrianglesWhenAllVisible": 40160,
+      "resourceBatches": 4,
+      "oilModelTriangles": 3612,
+      "mineralModelTriangles": 2020
+    },
+    {
+      "seats": 8,
+      "scenery": {
+        "triangles": 1667642,
+        "draws": 46
+      },
+      "oilSites": 22,
+      "mineralSites": 8,
+      "resourceTrianglesWhenAllVisible": 95624,
+      "resourceBatches": 4,
+      "oilModelTriangles": 3612,
+      "mineralModelTriangles": 2020
+    },
+    {
+      "seats": 32,
+      "scenery": {
+        "triangles": 1787498,
+        "draws": 48
+      },
+      "oilSites": 70,
+      "mineralSites": 32,
+      "resourceTrianglesWhenAllVisible": 317480,
+      "resourceBatches": 4,
+      "oilModelTriangles": 3612,
+      "mineralModelTriangles": 2020
+    }
+  ]
+}

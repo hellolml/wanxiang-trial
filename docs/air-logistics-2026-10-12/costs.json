@@ -1,0 +1,74 @@
+{
+  "bomber": {
+    "inspection": [
+      6328,
+      6704,
+      7136
+    ],
+    "tactical": [
+      {
+        "triangles": 4760,
+        "drawCalls": 1,
+        "muzzles": 2
+      },
+      {
+        "triangles": 5104,
+        "drawCalls": 1,
+        "muzzles": 4
+      },
+      {
+        "triangles": 5536,
+        "drawCalls": 1,
+        "muzzles": 4
+      }
+    ]
+  },
+  "recon_drone": {
+    "inspection": [
+      4212,
+      4644,
+      4944
+    ],
+    "tactical": [
+      {
+        "triangles": 3156,
+        "drawCalls": 1,
+        "muzzles": 1
+      },
+      {
+        "triangles": 3588,
+        "drawCalls": 1,
+        "muzzles": 1
+      },
+      {
+        "triangles": 3824,
+        "drawCalls": 1,
+        "muzzles": 1
+      }
+    ]
+  },
+  "air_transport": {
+    "inspection": [
+      8208,
+      8832,
+      9768
+    ],
+    "tactical": [
+      {
+        "triangles": 6520,
+        "drawCalls": 1,
+        "muzzles": 0
+      },
+      {
+        "triangles": 6952,
+        "drawCalls": 1,
+        "muzzles": 0
+      },
+      {
+        "triangles": 7456,
+        "drawCalls": 1,
+        "muzzles": 0
+      }
+    ]
+  }
+}

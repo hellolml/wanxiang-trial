@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "generator": "tools/blender/build_academy_environment.py",
+  "blender_version": "5.2.1 LTS",
+  "unit": "metre",
+  "source_front": "+Y",
+  "engine_front": "-Z",
+  "style": "Tideglass Academy: carved ivory stone, glazed teal barrel tiles, bronze detail, shaped foliage and opaque cut tideglass",
+  "assets": [
+    {
+      "id": "env_pavilion",
+      "source": "art/source/academy/env_pavilion.blend",
+      "export": "art/export/academy/env_pavilion.glb",
+      "game_file": "game/assets/models/academy/env_pavilion.glb",
+      "dimensions_blender_xyz_m": [
+        6.52,
+        5.12,
+        5.5
+      ],
+      "dimensions_godot_xyz_m": [
+        6.52,
+        5.5,
+        5.12
+      ],
+      "triangles": 74644,
+      "vertices": 38066,
+      "material_slots": 4,
+      "materials": [
+        "academy_stone",
+        "academy_metal",
+        "academy_wood",
+        "academy_tile"
+      ],
+      "origin": "ground, horizontal centre",
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "transparent_materials": false
+    },
+    {
+      "id": "env_gate",
+      "source": "art/source/academy/env_gate.blend",
+      "export": "art/export/academy/env_gate.glb",
+      "game_file": "game/assets/models/academy/env_gate.glb",
+      "dimensions_blender_xyz_m": [
+        5.1651,
+        1.18,
+        4.435
+      ],
+      "dimensions_godot_xyz_m": [
+        5.1651,
+        4.435,
+        1.18
+      ],
+      "triangles": 2716,
+      "vertices": 1420,
+      "material_slots": 3,
+      "materials": [
+        "academy_stone.001",
+        "academy_metal.001",
+        "academy_crystal"
+      ],
+      "origin": "ground, horizontal centre",
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "transparent_materials": false
+    },
+    {
+      "id": "env_balustrade",
+      "source": "art/source/academy/env_balustrade.blend",
+      "export": "art/export/academy/env_balustrade.glb",
+      "game_file": "game/assets/models/academy/env_balustrade.glb",
+      "dimensions_blender_xyz_m": [
+        3.02,
+        0.43,
+        1.095
+      ],
+      "dimensions_godot_xyz_m": [
+        3.02,
+        1.095,
+        0.43
+      ],
+      "triangles": 2602,
+      "vertices": 1371,
+      "material_slots": 2,
+      "materials": [
+        "academy_stone.002",
+        "academy_metal.002"
+      ],
+      "origin": "ground, horizontal centre",
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "transparent_materials": false
+    },
+    {
+      "id": "env_planter",
+      "source": "art/source/academy/env_planter.blend",
+      "export": "art/export/academy/env_planter.glb",
+      "game_file": "game/assets/models/academy/env_planter.glb",
+      "dimensions_blender_xyz_m": [
+        3.0,
+        1.2,
+        1.4691
+      ],
+      "dimensions_godot_xyz_m": [
+        3.0,
+        1.4691,
+        1.2
+      ],
+      "triangles": 12244,
+      "vertices": 7830,
+      "material_slots": 4,
+      "materials": [
+        "academy_stone.003",
+        "academy_soil",
+        "academy_metal.003",
+        "academy_plant"
+      ],
+      "origin": "ground, horizontal centre",
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "transparent_materials": false
+    },
+    {
+      "id": "env_tree",
+      "source": "art/source/academy/env_tree.blend",
+      "export": "art/export/academy/env_tree.glb",
+      "game_file": "game/assets/models/academy/env_tree.glb",
+      "dimensions_blender_xyz_m": [
+        5.1603,
+        4.4699,
+        5.465
+      ],
+      "dimensions_godot_xyz_m": [
+        5.1603,
+        5.465,
+        4.4699
+      ],
+      "triangles": 20304,
+      "vertices": 15702,
+      "material_slots": 2,
+      "materials": [
+        "academy_wood.001",
+        "academy_plant.001"
+      ],
+      "origin": "ground, horizontal centre",
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "transparent_materials": false
+    },
+    {
+      "id": "env_obelisk",
+      "source": "art/source/academy/env_obelisk.blend",
+      "export": "art/export/academy/env_obelisk.glb",
+      "game_file": "game/assets/models/academy/env_obelisk.glb",
+      "dimensions_blender_xyz_m": [
+        1.1,
+        1.1,
+        2.676
+      ],
+      "dimensions_godot_xyz_m": [
+        1.1,
+        2.676,
+        1.1
+      ],
+      "triangles": 664,
+      "vertices": 364,
+      "material_slots": 3,
+      "materials": [
+        "academy_stone.004",
+        "academy_metal.004",
+        "academy_crystal.001"
+      ],
+      "origin": "ground, horizontal centre",
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "transparent_materials": false
+    },
+    {
+      "id": "env_chest",
+      "source": "art/source/academy/env_chest.blend",
+      "export": "art/export/academy/env_chest.glb",
+      "game_file": "game/assets/models/academy/env_chest.glb",
+      "dimensions_blender_xyz_m": [
+        1.5077,
+        1.0919,
+        0.9379
+      ],
+      "dimensions_godot_xyz_m": [
+        1.5077,
+        0.9379,
+        1.0919
+      ],
+      "triangles": 4864,
+      "vertices": 2502,
+      "material_slots": 3,
+      "materials": [
+        "academy_metal.005",
+        "academy_stone.005",
+        "academy_crystal.002"
+      ],
+      "origin": "ground, horizontal centre",
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "transparent_materials": false
+    },
+    {
+      "id": "env_totem",
+      "source": "art/source/academy/env_totem.blend",
+      "export": "art/export/academy/env_totem.glb",
+      "game_file": "game/assets/models/academy/env_totem.glb",
+      "dimensions_blender_xyz_m": [
+        0.72,
+        0.72,
+        1.59
+      ],
+      "dimensions_godot_xyz_m": [
+        0.72,
+        1.59,
+        0.72
+      ],
+      "triangles": 578,
+      "vertices": 313,
+      "material_slots": 3,
+      "materials": [
+        "academy_metal.006",
+        "academy_stone.006",
+        "academy_crystal.003"
+      ],
+      "origin": "ground, horizontal centre",
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "transparent_materials": false
+    },
+    {
+      "id": "env_lamp",
+      "source": "art/source/academy/env_lamp.blend",
+      "export": "art/export/academy/env_lamp.glb",
+      "game_file": "game/assets/models/academy/env_lamp.glb",
+      "dimensions_blender_xyz_m": [
+        0.5,
+        0.5,
+        1.598
+      ],
+      "dimensions_godot_xyz_m": [
+        0.5,
+        1.598,
+        0.5
+      ],
+      "triangles": 520,
+      "vertices": 282,
+      "material_slots": 4,
+      "materials": [
+        "academy_stone.007",
+        "academy_metal.007",
+        "academy_crystal.004",
+        "academy_tile.001"
+      ],
+      "origin": "ground, horizontal centre",
+      "source_forward": "+Y",
+      "source_up": "+Z",
+      "engine_forward": "-Z",
+      "engine_up": "+Y",
+      "collision": false,
+      "transparent_materials": false
+    }
+  ],
+  "material_strategy": "Per-surface vertex-colour PBR; opaque material primitives; no textures, external files, or alpha sorting",
+  "qa_images": [
+    "work/art/academy/env_kit_contact_sheet.png",
+    "work/art/academy/env_pavilion_detail.png",
+    "work/art/academy/env_props_detail.png"
+  ],
+  "limitations": [
+    "Decorative environment modules; host scene must define collision and gameplay semantics",
+    "Tree leaf geometry is deliberately double-sided; canopy uses shaped volumes plus individual botanical edges",
+    "GLB material count is recorded per asset; full-scene batching and frame-time must be checked by game integration"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "env_balustrade",
+  "source": "art/source/courtyard-v018/env_balustrade.blend",
+  "export": "art/export/courtyard-v018/env_balustrade.glb",
+  "game": "game/assets/models/courtyard-v018/env_balustrade.glb",
+  "triangles": 22796,
+  "materials": 5,
+  "texture_strategy": "unique UV; procedural color/contact AO and tangent-space normal baked in Blender",
+  "dimensions_source_xyz": [
+    3.1408274173736572,
+    0.9451944231987,
+    1.4817088842391968
+  ],
+  "bones": 0,
+  "source_forward": "+Y",
+  "godot_forward": "-Z",
+  "origin": "ground base; Blender +Z up",
+  "animations": [],
+  "exported_animation_names": [],
+  "revision": "courtyard-v018",
+  "atlas_size": 1024
+}

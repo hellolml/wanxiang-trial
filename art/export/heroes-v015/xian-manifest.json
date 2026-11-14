@@ -1,0 +1,85 @@
+{
+  "id": "char_xian",
+  "source": "art/source/heroes-v015/char_xian.blend",
+  "export": "art/export/heroes-v015/char_xian.glb",
+  "game": "game/assets/models/heroes-v015/char_xian.glb",
+  "triangles": 149116,
+  "materials": 7,
+  "texture_strategy": "Dedicated 1024 face albedo and normal; separate 2048 body albedo and normal; all four images embedded in GLB.",
+  "dimensions_source_xyz": [
+    1.3028099536895752,
+    0.7713863849639893,
+    2.328748941421509
+  ],
+  "bones": 20,
+  "source_forward": "+Y",
+  "godot_forward": "-Z",
+  "origin": "feet center",
+  "animations": [
+    {
+      "name": "idle",
+      "seconds": 2.0,
+      "loop": true
+    },
+    {
+      "name": "run",
+      "seconds": 0.8,
+      "loop": true
+    },
+    {
+      "name": "attack",
+      "seconds": 0.6,
+      "loop": false
+    },
+    {
+      "name": "block_enter",
+      "seconds": 0.26666666666666666,
+      "loop": false
+    },
+    {
+      "name": "block_loop",
+      "seconds": 1.3333333333333333,
+      "loop": true
+    },
+    {
+      "name": "block_hit",
+      "seconds": 0.26666666666666666,
+      "loop": false
+    },
+    {
+      "name": "block_exit",
+      "seconds": 0.26666666666666666,
+      "loop": false
+    },
+    {
+      "name": "dash",
+      "seconds": 0.5,
+      "loop": false
+    },
+    {
+      "name": "hurt",
+      "seconds": 0.4,
+      "loop": false
+    },
+    {
+      "name": "death",
+      "seconds": 1.2,
+      "loop": false
+    }
+  ],
+  "exported_animation_names": [
+    "attack",
+    "block_enter",
+    "block_exit",
+    "block_hit",
+    "block_loop",
+    "dash",
+    "death",
+    "hurt",
+    "idle",
+    "run"
+  ],
+  "face_texture_provenance": "art/source/heroes-v015/face-texture-provenance.md",
+  "build_version": "0.15",
+  "glb_sha256": "36e753d5f879f8af41b6720687f47fee92a9e9196d9da3ac4e5adcf65144ea45"
+}

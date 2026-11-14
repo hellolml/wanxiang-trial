@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>万象军团 · 32 队 WebGL 压力测试</title>
+  <style>
+    :root{font:14px/1.6 system-ui,sans-serif;color:#e9f2e8;background:#172923;color-scheme:dark}*{box-sizing:border-box}body{margin:0}header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 24px;border-bottom:1px solid #3c5148}h1{font-size:21px;margin:0;letter-spacing:.04em}header p{margin:3px 0 0;color:#afc4b7}a{color:#a9e2cf;text-decoration:none}main{padding:18px 24px;max-width:1700px;margin:auto}.controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-bottom:14px}label{display:grid;gap:4px;color:#bcd0c4}select,button{font:inherit;border:1px solid #5c7669;border-radius:5px;padding:8px 13px;background:#283e33;color:#eef6ed;min-height:41px}button{cursor:pointer}button:disabled,select:disabled{opacity:.45;cursor:default}button.primary{background:#bee4c9;color:#172b20;border-color:#bee4c9;font-weight:650}button:hover:not(:disabled){border-color:#d9e6ad}#benchmark-stage{position:relative;height:clamp(360px,58vh,700px);background:#c4d0ba;border:1px solid #526d60;border-radius:6px;overflow:hidden}canvas{width:100%;height:100%;display:block}#benchmark-live{position:absolute;left:14px;top:12px;margin:0;padding:7px 11px;max-width:calc(100% - 28px);background:#172923df;color:#eff8ed;font:12px/1.6 ui-monospace,monospace;border-radius:3px;pointer-events:none;white-space:pre-wrap}.status{display:flex;justify-content:space-between;gap:14px;align-items:center;margin:12px 0}#benchmark-status{color:#c7e3cf;font-weight:600}progress{width:200px;height:9px;accent-color:#cbe8a6}.notes{font-size:13px;color:#abc1b3;margin:12px 0 16px}.notes b{color:#dbe8dc}details{background:#20352a;border:1px solid #3c5647;border-radius:5px}summary{cursor:pointer;padding:10px 14px;font-weight:600}pre{font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow:auto;white-space:pre-wrap;word-break:break-word;margin:0;padding:0 14px 16px;max-height:560px}#benchmark-error{color:#ffb6a6;white-space:pre-wrap}@media(max-width:700px){header{padding:14px;align-items:start}header p{font-size:12px}main{padding:14px}h1{font-size:17px}.controls{gap:8px}select,button{padding:8px}.status{display:block}progress{width:100%}#benchmark-stage{height:50vh;min-height:320px}}
+  </style>
+</head>
+<body>
+  <header><div><h1>32 队 × 60 部队 · WebGL 压力测试</h1><p>QA 夹具 · 原布局基线（非新地图帧率） · 真实 BaseBattle + 战略 BattleView · 32 座总部</p></div><a href="./">返回游戏 ↗</a></header>
+  <main>
+    <div class="controls">
+      <label>场景<select id="benchmark-mode"><option value="idle">驻守 · 分散满编</option><option value="combat">交火 · 相邻两队接战</option><option value="advance">推进 · 导航后接战</option></select></label>
+      <label>镜头<select id="benchmark-camera"><option value="local">局部 · 最多 70 个完整模型</option><option value="overview">全图 · 战略实例显示</option></select></label>
+      <label>模拟方式<select id="benchmark-execution"><option value="worker">独立工作线程</option><option value="main">主线程对照</option></select></label>
+      <button id="benchmark-run" class="primary">运行 15 秒采样</button>
+      <button id="benchmark-suite">连续运行全部 6 场</button>
+      <button id="benchmark-stop" disabled>停止</button>
+      <button id="benchmark-download" disabled>下载 JSON</button>
+    </div>
+    <div id="benchmark-stage"><p id="benchmark-live">正在创建真实地图和部队…</p></div>
+    <div class="status"><span id="benchmark-status" role="status">初始化…</span><progress id="benchmark-progress" value="0" max="15" aria-label="采样进度"></progress></div>
+    <p class="notes"><b>这不是 32 个网络客户端测试。</b>每场重建相同兵种组成的 1,920 支部队和 32 座总部；直接布阵仅用于 QA。使用真实移动、碰撞、视野、武器和伤害规则，不补血、不补兵。默认与游戏一样使用独立模拟线程，主线程对照可复现旧架构。静态预热 2 秒后，以固定 20 Hz 模拟采样 15 秒；慢帧保留积压并报告，切到后台或调整窗口会中止采样。帧率包含主线程与实际 WebGL 渲染；GPU 独立计时取决于浏览器扩展支持。</p>
+    <p id="benchmark-error" role="alert" hidden></p>
+    <details open><summary>性能结果 · 可复制 JSON</summary><pre id="benchmark-result" data-status="initializing">{ "status": "initializing" }</pre></details>
+  </main>
+  <script type="module" src="/src/benchmark.js"></script>
+</body>
+</html>

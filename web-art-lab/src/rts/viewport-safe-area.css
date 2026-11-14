@@ -1,0 +1,14 @@
+/* Browser cutouts are applied per edge. The Android shell already crops its
+   WebView with native WindowInsets, so its CSS viewport is entirely usable. */
+:root {
+ --screen-safe-left:env(safe-area-inset-left,0px);
+ --screen-safe-right:env(safe-area-inset-right,0px);
+ --screen-safe-top:env(safe-area-inset-top,0px);
+ --screen-safe-bottom:env(safe-area-inset-bottom,0px);
+}
+body[data-safe-area-owner=native] {
+ --screen-safe-left:0px;
+ --screen-safe-right:0px;
+ --screen-safe-top:0px;
+ --screen-safe-bottom:0px;
+}

@@ -1,0 +1,118 @@
+{
+  "revision": 98,
+  "date": "2026-10-12",
+  "scope": [
+    "Flame projectors and Mk III auxiliary projector",
+    "Armoured fuel reservoirs and upgrade tanks",
+    "Plasma acceleration coils and protective rails",
+    "Siege barrel, recoil cylinders and muzzle brake",
+    "Air-defence launch tubes including refits"
+  ],
+  "tests": {
+    "passed": 20,
+    "failed": 0,
+    "log": "work/mech-weapons98-tests.log"
+  },
+  "browserConsoleErrors": [],
+  "costs": {
+    "flame_mech": {
+      "inspection": [
+        19336,
+        21255,
+        25799
+      ],
+      "tactical": [
+        {
+          "triangles": 11760,
+          "drawCalls": 1,
+          "muzzles": 2
+        },
+        {
+          "triangles": 12216,
+          "drawCalls": 1,
+          "muzzles": 2
+        },
+        {
+          "triangles": 14888,
+          "drawCalls": 1,
+          "muzzles": 3
+        }
+      ]
+    },
+    "aa_mech": {
+      "inspection": [
+        17558,
+        20678,
+        23718
+      ],
+      "tactical": [
+        {
+          "triangles": 10566,
+          "drawCalls": 1,
+          "muzzles": 8
+        },
+        {
+          "triangles": 12670,
+          "drawCalls": 1,
+          "muzzles": 12
+        },
+        {
+          "triangles": 13374,
+          "drawCalls": 1,
+          "muzzles": 14
+        }
+      ]
+    },
+    "plasma_mech": {
+      "inspection": [
+        20520,
+        24104,
+        27488
+      ],
+      "tactical": [
+        {
+          "triangles": 12584,
+          "drawCalls": 1,
+          "muzzles": 2
+        },
+        {
+          "triangles": 15144,
+          "drawCalls": 1,
+          "muzzles": 2
+        },
+        {
+          "triangles": 15552,
+          "drawCalls": 1,
+          "muzzles": 2
+        }
+      ]
+    },
+    "siege_mech": {
+      "inspection": [
+        20907,
+        23219,
+        27847
+      ],
+      "tactical": [
+        {
+          "triangles": 14524,
+          "drawCalls": 1,
+          "muzzles": 1
+        },
+        {
+          "triangles": 15428,
+          "drawCalls": 1,
+          "muzzles": 1
+        },
+        {
+          "triangles": 15960,
+          "drawCalls": 1,
+          "muzzles": 1
+        }
+      ]
+    }
+  },
+  "physicalAndroidTested": false,
+  "apkRepackaged": false,
+  "remaining": "Further roster detailing and closer reference fidelity still needed"
+}

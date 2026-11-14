@@ -1,0 +1,4 @@
+Generated and refined with built-in image_gen.
+Asset: olive-tank-v048.png; Android derivative: res/drawable-nodpi/launcher_tank.png, 512px.
+Design: matte olive/sage tank, charcoal tracks, ivory identification stripe, warm small headlamps, dark forest-green background. No text or gold decoration. Reduced subject scale and added negative space for launcher masking.
+Adaptive icon inset: 8%; background #101B14.

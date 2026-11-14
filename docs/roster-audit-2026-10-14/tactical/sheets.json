@@ -1,0 +1,225 @@
+{
+  "kind": "offline actual-game-model render",
+  "pages": [
+    {
+      "file": "roster-01.png",
+      "units": [
+        "builder",
+        "scout",
+        "tank"
+      ],
+      "marks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "file": "roster-02.png",
+      "units": [
+        "artillery",
+        "antiair",
+        "flamer"
+      ],
+      "marks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "file": "roster-03.png",
+      "units": [
+        "engineer",
+        "miner",
+        "interceptor"
+      ],
+      "marks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "file": "roster-04.png",
+      "units": [
+        "gunship",
+        "bomber",
+        "tesla"
+      ],
+      "marks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "file": "roster-05.png",
+      "units": [
+        "bastion",
+        "heavy_tank",
+        "destroyer"
+      ],
+      "marks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "file": "roster-06.png",
+      "units": [
+        "rocket",
+        "laser",
+        "hover"
+      ],
+      "marks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "file": "roster-07.png",
+      "units": [
+        "shield_tank",
+        "light_gunship",
+        "heavy_interceptor"
+      ],
+      "marks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "file": "roster-08.png",
+      "units": [
+        "beam_gunship",
+        "emp_bomber",
+        "assault_mech"
+      ],
+      "marks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "file": "roster-09.png",
+      "units": [
+        "flame_mech",
+        "aa_mech",
+        "plasma_mech"
+      ],
+      "marks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "file": "roster-10.png",
+      "units": [
+        "siege_mech",
+        "repair_mech",
+        "heavy_miner"
+      ],
+      "marks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "file": "roster-11.png",
+      "units": [
+        "command",
+        "patrol",
+        "missile_ship"
+      ],
+      "marks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "file": "roster-12.png",
+      "units": [
+        "frigate",
+        "submarine",
+        "battleship"
+      ],
+      "marks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "file": "roster-13.png",
+      "units": [
+        "repair_ship",
+        "cryo",
+        "jammer"
+      ],
+      "marks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "file": "roster-14.png",
+      "units": [
+        "amphibious_builder",
+        "base_vehicle",
+        "transport"
+      ],
+      "marks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "file": "roster-15.png",
+      "units": [
+        "recon_drone",
+        "air_transport",
+        "interceptor_mech"
+      ],
+      "marks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "file": "roster-16.png",
+      "units": [
+        "minigun_mech",
+        "mobile_fortress",
+        "landing_craft"
+      ],
+      "marks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "file": "roster-17.png",
+      "units": [
+        "sonar_boat",
+        "carrier"
+      ],
+      "marks": [
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

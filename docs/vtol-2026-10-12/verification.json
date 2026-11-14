@@ -1,0 +1,69 @@
+{
+  "revision": 102,
+  "scope": [
+    "Armoured twin-duct gunship fuselage, framed canopy, recoil guns and ammunition feed",
+    "Air-defence beam gunship weapon rails, energy core and protected capacitors",
+    "Open stationary ducts, counter-rotating fans clear of the inner wall and supporting pylons",
+    "Individual Mk I–III equipment and independent faction paint"
+  ],
+  "tests": {
+    "passed": 19,
+    "failed": 0,
+    "log": "work/vtol102-tests.log"
+  },
+  "build": "passed",
+  "browserErrors": [],
+  "costs": {
+    "gunship": {
+      "inspection": [
+        13752,
+        14400,
+        15324
+      ],
+      "tactical": [
+        {
+          "triangles": 7428,
+          "drawCalls": 1,
+          "muzzles": 2
+        },
+        {
+          "triangles": 8076,
+          "drawCalls": 1,
+          "muzzles": 2
+        },
+        {
+          "triangles": 8984,
+          "drawCalls": 1,
+          "muzzles": 2
+        }
+      ]
+    },
+    "beam_gunship": {
+      "inspection": [
+        15524,
+        16924,
+        17848
+      ],
+      "tactical": [
+        {
+          "triangles": 8440,
+          "drawCalls": 1,
+          "muzzles": 2
+        },
+        {
+          "triangles": 9296,
+          "drawCalls": 1,
+          "muzzles": 2
+        },
+        {
+          "triangles": 10204,
+          "drawCalls": 1,
+          "muzzles": 2
+        }
+      ]
+    }
+  },
+  "physicalAndroidTested": false,
+  "apkRepackaged": false,
+  "fullRosterComplete": false
+}

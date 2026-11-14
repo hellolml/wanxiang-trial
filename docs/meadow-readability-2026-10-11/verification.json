@@ -1,0 +1,76 @@
+{
+  "revision": 96,
+  "changes": [
+    "Broader bent grass blades within unchanged seven-blade geometry count",
+    "Deeper grass palette shared by dry land, riverbanks and woodland verges",
+    "Reserved wild meadow placement around all three river crossings within existing total limits"
+  ],
+  "validation": {
+    "regressionLog": "work/meadow96-tests.log",
+    "regressionTestsPassed": 19,
+    "distributionLog": "work/meadow96-distribution-tests.log",
+    "distributionTestsPassed": 4,
+    "buildLog": "work/meadow96-build.log",
+    "browserErrors": [],
+    "viewports": [
+      [
+        1280,
+        720
+      ],
+      [
+        896,
+        414
+      ]
+    ],
+    "physicalAndroidTested": false
+  },
+  "sampling": [
+    {
+      "seats": 2,
+      "tufts": 2200,
+      "triangles": 44871,
+      "crossingTufts": [
+        71,
+        140,
+        146
+      ]
+    },
+    {
+      "seats": 4,
+      "tufts": 2200,
+      "triangles": 44866,
+      "crossingTufts": [
+        98,
+        191,
+        68
+      ]
+    },
+    {
+      "seats": 8,
+      "tufts": 2200,
+      "triangles": 44897,
+      "crossingTufts": [
+        123,
+        94,
+        138
+      ]
+    },
+    {
+      "seats": 32,
+      "tufts": 420,
+      "triangles": 8575,
+      "crossingTufts": [
+        35,
+        18,
+        15
+      ]
+    }
+  ],
+  "screenshots": [
+    "base-before.png",
+    "base-after.png",
+    "crossing-after.png",
+    "mobile-crossing-after.png"
+  ],
+  "remaining": "Overall map composition, buildings and full roster are still below the B reference standard. Revision 96 is not in the v0.66 APK."
+}

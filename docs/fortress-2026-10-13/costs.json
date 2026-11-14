@@ -1,0 +1,50 @@
+{
+  "bastion": {
+    "inspection": [
+      23236,
+      24452,
+      25708
+    ],
+    "tactical": [
+      {
+        "triangles": 13220,
+        "drawCalls": 1,
+        "muzzles": 2
+      },
+      {
+        "triangles": 13572,
+        "drawCalls": 1,
+        "muzzles": 2
+      },
+      {
+        "triangles": 13968,
+        "drawCalls": 1,
+        "muzzles": 2
+      }
+    ]
+  },
+  "mobile_fortress": {
+    "inspection": [
+      27488,
+      28424,
+      28732
+    ],
+    "tactical": [
+      {
+        "triangles": 9620,
+        "drawCalls": 1,
+        "muzzles": 1
+      },
+      {
+        "triangles": 9980,
+        "drawCalls": 1,
+        "muzzles": 1
+      },
+      {
+        "triangles": 10164,
+        "drawCalls": 1,
+        "muzzles": 1
+      }
+    ]
+  }
+}

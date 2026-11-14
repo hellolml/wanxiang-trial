@@ -1,0 +1,40 @@
+{
+  "changes": [
+    "metre-based road-margin field for continuous verge fade",
+    "irregular dust abrasion at shoulders with derivative anti-aliasing",
+    "warm packed-earth road palette",
+    "less yellow meadow dry-grass palette shared by shore and shelves"
+  ],
+  "tests": {
+    "passed": 17,
+    "log": "work/ground60-tests.log",
+    "coverage": [
+      "normal/crowded road margin finiteness",
+      "stored terrain/road topology unchanged",
+      "headquarters/factory/resource clearance",
+      "factory exit and bridge navigation",
+      "meadow blade footprint clearance",
+      "river shore appearance boundaries"
+    ]
+  },
+  "build": {
+    "passed": true,
+    "log": "work/ground60-build.log"
+  },
+  "runtime": {
+    "map": "jade-valley",
+    "training": true,
+    "fog": false,
+    "paused": true,
+    "consoleErrors": [],
+    "screenshots": [
+      "base.png",
+      "woodland-road.png"
+    ]
+  },
+  "nextVisualPriority": "woodland plateau edges still form high straight vertical cuts; need a new eroded silhouette and planted toe",
+  "limitations": [
+    "full terrain/model reference fidelity remains incomplete",
+    "not included in previously delivered Android v0.57 APK"
+  ]
+}

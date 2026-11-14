@@ -1,0 +1,312 @@
+/* Android command deck. Every rule is opt-in: desktop retains its full HUD. */
+.mobile-client{--touch-bottom:max(6px,var(--screen-safe-bottom,0px));--touch-left:max(8px,var(--screen-safe-left,0px));--touch-right:max(8px,var(--screen-safe-right,0px));overscroll-behavior:none;-webkit-text-size-adjust:100%;height:100svh;overflow:hidden}
+.mobile-client button,.mobile-client select,.mobile-client summary,.mobile-client input:not([type=checkbox]):not([type=radio]){min-height:42px;touch-action:manipulation}
+.mobile-client button,.mobile-client summary{user-select:none;-webkit-user-select:none}
+.mobile-client input,.mobile-client select{font-size:14px!important;max-width:100%}
+.mobile-client kbd{display:none!important}
+.mobile-client #app{height:100svh;min-height:0;overflow:hidden}
+.mobile-client #app>footer{display:none!important}
+.mobile-client #mobile-battle-bar,.mobile-client #mobile-library-bar{position:fixed;bottom:var(--touch-bottom);z-index:15;display:flex;justify-content:center;gap:5px;left:50%;transform:translateX(-50%);padding:4px;background:#0a1e31ee;border:1px solid #879eae77;box-shadow:0 3px 16px #0005;border-top-color:#d6bc7e99;max-width:calc(100vw - var(--touch-left) - var(--touch-right))}
+.mobile-client #mobile-battle-bar button,.mobile-client #mobile-library-bar button{min-height:44px;min-width:58px;padding:4px 11px;border:1px solid #4e728899;background:#17374b;color:#d5e8e6;font-size:12px;white-space:nowrap}
+.mobile-client #mobile-battle-bar svg{display:inline-block;width:18px;height:18px;margin-right:5px;fill:none;stroke:#cbb983;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;vertical-align:-4px}
+.mobile-client #mobile-battle-bar button[aria-expanded=true],.mobile-client #mobile-battle-bar button[aria-pressed=true],.mobile-client #mobile-library-bar button[aria-expanded=true]{background:#356e6b;border-color:#9edbcc;color:#fff0c6}
+.mobile-client:not(.rts-active) #mobile-battle-bar,.mobile-client.rts-active #mobile-library-bar,.mobile-client.lobby-active #mobile-library-bar,.mobile-client:not(.rts-active) #mobile-placement,.mobile-client:not(.rts-active) #mobile-touch-help{display:none!important}
+.mobile-client #mobile-touch-help{position:fixed;z-index:14;right:var(--touch-right);bottom:72px;width:220px;padding:9px 12px;color:#cbdeda;background:#0e2a3ddd;border-left:2px solid #bda96e;font-size:11px;line-height:1.65}
+.mobile-client #mobile-touch-help button{display:block;margin:5px 0 0 auto;color:#ead599;background:#203f4d;border:1px solid #829887;padding:6px 14px;font-size:11px}
+.mobile-client #mobile-touch-help[hidden],.mobile-client #mobile-placement[hidden]{display:none!important}
+.mobile-client[data-mobile-drawer] #mobile-touch-help,.mobile-client[data-mobile-drawer] #mobile-placement{display:none!important}
+.mobile-client #mobile-placement{position:fixed;z-index:14;left:50%;bottom:71px;transform:translateX(-50%);padding:6px 7px 6px 12px;display:flex;gap:12px;align-items:center;max-width:70vw;white-space:nowrap;border:1px solid #99c6aa;background:#133748f5;color:#e0e8d6;font-size:11px}
+.mobile-client #mobile-placement button{border:1px solid #d4ba78;background:#cbb174;color:#1b2934;font-size:11px;padding:7px 12px}
+
+/* Battlefield: compact top rail, optional drawers, open center. */
+body.mobile-client.rts-active .layout.rts-layout{height:100%;min-height:0;--dock-gap:8px;--dock-bottom:70px}
+body.mobile-client.rts-active .rts-layout .roster,body.mobile-client.rts-active .rts-layout .inspector,body.mobile-client.rts-active .rts-layout #base-map-panel{display:none!important}
+body.mobile-client.rts-active[data-mobile-drawer=build] .rts-layout .roster{display:block!important;left:var(--touch-left);right:auto;top:73px;bottom:70px;width:min(370px,calc(100vw - 28px));height:auto;padding:10px;overflow:hidden;z-index:13}
+body.mobile-client.rts-active[data-mobile-drawer=command] .rts-layout .inspector{display:block!important;right:var(--touch-right);left:auto;top:72px;bottom:70px;width:min(335px,calc(100vw - 28px));height:auto;z-index:13;overflow:hidden}
+body.mobile-client.rts-active[data-mobile-drawer=map] .rts-layout #base-map-panel{display:block!important;left:var(--touch-left);bottom:70px;width:260px;height:min(235px,calc(100svh - 150px));z-index:13}
+body.mobile-client.rts-active .rts-layout #base-hud{left:var(--touch-left);top:7px;right:auto;min-width:0;width:350px;height:48px;padding:6px 12px;gap:18px;box-shadow:none}
+body.mobile-client.rts-active .rts-layout #base-hud small{font-size:9px;margin-bottom:2px;letter-spacing:0}
+body.mobile-client.rts-active .rts-layout #base-hud strong{font-size:18px;letter-spacing:0}
+body.mobile-client.rts-active .rts-layout #base-hud .base-time{display:block;margin-left:auto}
+body.mobile-client.rts-active .rts-layout #base-hud .base-time strong{font-size:14px}
+body.mobile-client.rts-active .rts-layout #base-status{max-width:100px}
+body.mobile-client.rts-active .rts-layout #base-objective{top:58px;left:var(--touch-left);width:auto;max-width:390px;padding:3px 9px;background:#102a398c;border-left-width:1px}
+body.mobile-client.rts-active .rts-layout #base-objective b,body.mobile-client.rts-active .rts-layout #base-objective #objective-help,body.mobile-client.rts-active .rts-layout #base-objective #hq-health{display:none}
+body.mobile-client.rts-active .rts-layout #objective-chapter{font-size:9px;letter-spacing:0}
+body.mobile-client.rts-active .rts-layout #base-toolbar{top:7px;right:var(--touch-right);gap:5px;z-index:17}
+body.mobile-client.rts-active .rts-layout #base-toolbar>button,body.mobile-client.rts-active .rts-layout #battle-options>summary{font-size:11px;padding:7px 12px;min-height:44px;display:flex;align-items:center;justify-content:center}
+body.mobile-client.rts-active .rts-layout #battle-options .battle-options-popover{width:280px;top:50px;padding:12px;max-height:calc(100svh - 76px);overflow:auto;overscroll-behavior:contain}
+body.mobile-client.rts-active .rts-layout .battle-options-popover>button{font-size:12px;min-height:43px}
+body.mobile-client.rts-active .rts-layout #base-build-menu{overflow:auto;overscroll-behavior:contain}
+body.mobile-client.rts-active .rts-layout .dock-heading{height:32px;flex-shrink:0}
+body.mobile-client.rts-active .rts-layout #base-inventory>summary{display:flex;align-items:center;padding:0 7px;min-height:40px}
+body.mobile-client.rts-active .rts-layout .build-tabs{position:sticky;top:0;flex-shrink:0;z-index:2;background:#11283a;gap:4px;margin:8px 0}
+body.mobile-client.rts-active .rts-layout .build-tabs button{padding:6px 2px;font-size:11px;letter-spacing:0;min-height:43px}
+body.mobile-client.rts-active .rts-layout #build-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;flex:none;overflow:visible;gap:6px}
+body.mobile-client.rts-active .rts-layout .build-card{width:100%;height:94px;min-width:0;padding:8px;gap:5px}
+body.mobile-client.rts-active .rts-layout .building-symbol{display:grid;flex-shrink:0}
+body.mobile-client.rts-active .rts-layout .build-card b{font-size:11px}
+body.mobile-client.rts-active .rts-layout .build-card small{font-size:9px;max-width:90px;line-height:1.4}
+body.mobile-client.rts-active .rts-layout .inventory-popover{position:fixed;z-index:21;left:var(--touch-left);right:auto;top:75px;bottom:70px;width:310px;overflow:auto}
+body.mobile-client.rts-active .rts-layout #base-owned{max-height:none}
+body.mobile-client.rts-active .rts-layout #base-owned button{min-height:44px;font-size:12px}
+body.mobile-client.rts-active .rts-layout #blueprint-actions{position:static;margin-top:8px;padding:10px}
+body.mobile-client.rts-active .rts-layout #rts-selection{padding:9px 12px 7px}
+body.mobile-client.rts-active .rts-layout #rts-selection h1{font-size:17px}
+body.mobile-client.rts-active .rts-layout #rts-selection .rts-description{font-size:10px}
+body.mobile-client.rts-active .rts-layout #rts-command-scroll{padding:0 10px 10px;overscroll-behavior:contain}
+body.mobile-client.rts-active .rts-layout .production-grid button{font-size:12px;min-height:74px;padding:9px}
+body.mobile-client.rts-active .rts-layout .production-grid small{font-size:9px}
+body.mobile-client.rts-active .rts-layout .upgrade-button,body.mobile-client.rts-active .rts-layout .tactical-action{font-size:12px;min-height:44px}
+body.mobile-client.rts-active .rts-layout #production-queue button{font-size:11px;min-height:42px}
+body.mobile-client.rts-active .rts-layout .rts-bottom{padding:5px}
+body.mobile-client.rts-active .rts-layout .rts-bottom button{min-height:42px;font-size:12px}
+body.mobile-client.rts-active .rts-layout .minimap-heading{height:26px;font-size:11px}
+body.mobile-client.rts-active .rts-layout #base-minimap{height:calc(100% - 70px);touch-action:none}
+body.mobile-client.rts-active .rts-layout .map-actions{height:44px}
+body.mobile-client.rts-active .rts-layout #base-map-panel button{min-height:43px;font-size:12px}
+body.mobile-client.rts-active .rts-layout #battle-controls-hint{display:none!important}
+body.mobile-client.rts-active .rts-layout #order-prompt{left:50%;right:auto;bottom:74px;transform:translateX(-50%);max-width:70vw;width:max-content;padding:7px 11px;font-size:11px}
+body.mobile-client.rts-active .rts-layout #toast,.mobile-client.legion-shell>#toast{bottom:80px;max-width:72vw;font-size:12px;padding:8px 14px}
+
+/* Library and technology share the same two optional drawers around the model. */
+body.mobile-client:not(.rts-active) .header{height:50px;min-height:50px;flex-wrap:nowrap;padding:0 var(--touch-right) 0 var(--touch-left);gap:8px}
+body.mobile-client:not(.rts-active) .header .brand svg{width:24px}
+body.mobile-client:not(.rts-active) .header .brand>span{font-size:20px;letter-spacing:0}
+body.mobile-client .header .brand-sub{display:none}
+body.mobile-client:not(.rts-active) .header .mode-tabs{order:0;width:auto;min-width:0;margin-left:auto;overflow-x:auto;overflow-y:hidden;height:50px;gap:1px}
+body.mobile-client:not(.rts-active) .header .mode-tabs button{min-width:70px;min-height:48px;flex-shrink:0;font-size:11px;padding:0 7px;letter-spacing:0}
+body.mobile-client:not(.rts-active) .header .training-menu{margin:0}
+body.mobile-client:not(.rts-active) .header .training-menu summary{padding:11px 8px;font-size:10px}
+body.mobile-client:not(.rts-active) .header #desktop-return{padding:7px 10px;font-size:11px;min-height:42px}
+body.mobile-client:not(.rts-active) .layout{display:block;position:relative;margin:0;min-height:0;flex:1;overflow:hidden}
+body.mobile-client:not(.rts-active) .layout>.stage{position:absolute;inset:0;width:100%;height:100%;border:0}
+body.mobile-client:not(.rts-active) .layout>.roster,body.mobile-client:not(.rts-active) .layout>.inspector{display:none!important;position:absolute;top:0;bottom:69px;z-index:12;width:300px;max-width:45vw;overflow:auto;padding:13px;background:#102b3aef;overscroll-behavior:contain}
+body.mobile-client:not(.rts-active)[data-mobile-drawer=library] .layout>.roster{display:block!important;left:0}
+body.mobile-client:not(.rts-active)[data-mobile-drawer=details] .layout>.inspector{display:block!important;right:0}
+body.mobile-client .roster .search{display:flex;margin-top:8px}
+body.mobile-client .roster .roster-heading{display:flex;font-size:12px}
+body.mobile-client .roster .roster-list{display:block;overflow:visible;max-height:none}
+body.mobile-client .roster .unit-card{width:100%;min-height:55px;padding:8px}
+body.mobile-client .roster .unit-card b{font-size:13px}
+body.mobile-client .roster .categories{display:flex;flex-wrap:wrap;gap:4px}
+body.mobile-client .roster .categories button{min-height:40px;font-size:11px;padding:7px}
+body.mobile-client .roster .branch-filters{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+body.mobile-client .roster .branch-filters select{width:100%;font-size:11px!important}
+body.mobile-client .roster #arsenal-list{display:block}
+body.mobile-client .roster .arsenal-filters{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+body.mobile-client .roster .arsenal-filters button{white-space:normal;font-size:11px;padding:5px}
+body.mobile-client .arsenal-card{min-height:58px}
+body.mobile-client .swatches button{width:44px;height:44px;min-width:44px}
+body.mobile-client:not(.rts-active) .scene-label{bottom:78px;left:16px;max-width:70%;color:#d3e5df}
+body.mobile-client:not(.rts-active) .scene-label>span{font-size:25px}
+body.mobile-client:not(.rts-active) .scene-label small{font-size:10px;color:#a9bfc3}
+body.mobile-client:not(.rts-active) .stage-top{top:10px;left:15px;font-size:10px}
+body.mobile-client:not(.rts-active) .closeup{left:auto;right:15px;bottom:124px;transform:none;font-size:11px;min-height:42px}
+body.mobile-client:not(.rts-active) .view-tools{right:15px;bottom:77px}
+body.mobile-client .view-tools button{width:42px;height:42px}
+
+/* The mobile lobby keeps the illustration and moves its calls to action into a compact grid. */
+body.mobile-client #command-lobby{background-position:64% center;overflow:auto;padding-bottom:70px}
+body.mobile-client .lobby-masthead{left:var(--touch-left);right:var(--touch-right);top:9px}
+body.mobile-client .lobby-brand{gap:8px}
+body.mobile-client .lobby-brand svg{width:32px}
+body.mobile-client .lobby-brand>div{font-size:21px;letter-spacing:3px}
+body.mobile-client .lobby-brand small{font-size:8px;letter-spacing:2px;margin-top:3px}
+body.mobile-client .commander-id{font-size:11px;gap:8px}
+body.mobile-client .commander-id button{min-height:42px;padding:6px 15px;margin-left:7px}
+body.mobile-client .lobby-copy{left:5%;top:76px;width:410px;max-width:65vw;display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;padding-bottom:14px}
+body.mobile-client .lobby-kicker,body.mobile-client .lobby-copy h1,body.mobile-client .lobby-rule,body.mobile-client .lobby-tagline,body.mobile-client .lobby-description,body.mobile-client .lobby-facts{grid-column:1/-1}
+body.mobile-client .lobby-kicker{font-size:10px;letter-spacing:3px}
+body.mobile-client .lobby-copy h1{font-size:39px;margin:0 0 2px;letter-spacing:6px}
+body.mobile-client .lobby-rule{margin-bottom:3px}
+body.mobile-client .lobby-tagline{font-size:14px;margin:0}
+body.mobile-client .lobby-description{font-size:10px;margin:0}
+body.mobile-client .lobby-facts{margin:2px 0 4px;gap:20px;font-size:10px}
+body.mobile-client .lobby-facts b{font-size:14px}
+body.mobile-client #lobby-start{grid-column:1/-1;min-height:46px;font-size:21px;letter-spacing:3px}
+body.mobile-client #lobby-resume{grid-column:1/-1;position:static;width:100%;min-height:42px;margin:0;font-size:12px;padding:8px}
+body.mobile-client .lobby-missions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0}
+body.mobile-client .lobby-missions button{padding:9px 13px;min-height:45px}
+body.mobile-client .lobby-missions small,body.mobile-client .lobby-missions span{display:none}
+body.mobile-client .lobby-missions b{font-size:16px;margin:0}
+body.mobile-client .lobby-navigation{position:fixed;height:54px;bottom:0;left:0;right:0;padding:0 var(--touch-right) var(--touch-bottom) var(--touch-left);z-index:5;background:#071b2bea;overflow-x:auto;justify-content:stretch}
+body.mobile-client .lobby-navigation button{min-width:102px;min-height:46px;font-size:12px;letter-spacing:1px;flex:1}
+body.mobile-client .lobby-navigation button+button::before{top:15px;height:20px}
+body.mobile-client .lobby-art-note{right:15px;bottom:65px;font-size:9px}
+
+/* Native dialogs have one scroll area. Headers stay reachable even on short phones. */
+body.mobile-client.legion-shell .command-dialog{width:min(850px,96vw);max-width:96vw;max-height:calc(100svh - 18px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain}
+body.mobile-client.legion-shell .command-dialog::backdrop{backdrop-filter:none;background:#06121dc9}
+body.mobile-client.legion-shell .command-dialog>header{position:sticky;top:0;z-index:6;padding:9px 16px;min-height:61px;background:#173747}
+body.mobile-client.legion-shell .command-dialog h2{font-size:20px;letter-spacing:2px;margin-top:3px}
+body.mobile-client.legion-shell .command-dialog header small{font-size:9px;letter-spacing:1px}
+body.mobile-client.legion-shell .command-dialog header button{font-size:12px;min-width:65px;padding:7px 15px}
+body.mobile-client.legion-shell .session-tabs{padding:0 16px;gap:24px}
+body.mobile-client.legion-shell .session-tabs button{padding:10px 4px;min-height:43px}
+body.mobile-client.legion-shell .session-columns,body.mobile-client .settings-body{padding:14px 18px 22px}
+body.mobile-client.legion-shell .session-columns h3{font-size:15px}
+body.mobile-client.legion-shell .session-columns p{font-size:11px}
+body.mobile-client.legion-shell .session-columns input,body.mobile-client.legion-shell .session-columns select{padding:9px}
+body.mobile-client .room-options{flex-wrap:wrap;gap:12px}
+body.mobile-client .room-options label{min-width:145px}
+body.mobile-client .desktop-lan{margin:10px 0 15px}
+body.mobile-client.legion-shell .save-slot{padding:12px 0;gap:8px}
+body.mobile-client.legion-shell .save-slot>span{min-width:0}
+body.mobile-client.legion-shell .save-slot small{font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+body.mobile-client.legion-shell .save-slot button{font-size:12px;padding:7px 15px}
+body.mobile-client .setting-toggle{min-height:48px;padding:13px 0}
+body.mobile-client .setting-toggle input{width:28px;height:28px}
+body.mobile-client .settings-intro{font-size:11px;margin-bottom:12px}
+body.mobile-client .settings-body section{padding:14px 0}
+body.mobile-client .settings-heading{margin-bottom:12px}
+body.mobile-client .settings-heading p{margin-top:4px}
+body.mobile-client .quality-options button{padding:10px 12px;min-height:75px}
+body.mobile-client .quality-options small{font-size:10px;margin-top:5px}
+body.mobile-client .volume-control input{min-height:42px}
+body.mobile-client.legion-shell #deployment-dialog{width:min(950px,96vw)}
+body.mobile-client #deployment-dialog .deployment-body{grid-template-columns:minmax(0,1fr) 220px;gap:12px 16px;padding:13px 16px}
+body.mobile-client .deployment-map-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+body.mobile-client .deployment-map-card svg{height:77px}
+body.mobile-client .deployment-map-card .map-card-copy{padding:7px}
+body.mobile-client .map-card-copy b{font-size:13px;letter-spacing:0}
+body.mobile-client .map-card-copy small{font-size:9px;gap:3px;flex-wrap:wrap}
+body.mobile-client .deployment-map-card[aria-checked=true]::after{right:4px;top:4px;font-size:9px}
+body.mobile-client .deployment-options{display:block;border-left:1px solid #38525d;padding-left:14px}
+body.mobile-client .deployment-map-detail h3{font-size:19px;margin:5px 0}
+body.mobile-client .deployment-map-detail p{font-size:10px;margin:6px 0;line-height:1.6}
+body.mobile-client #deployment-dialog .deployment-opponents-label{margin:10px 0 8px;gap:6px}
+body.mobile-client #deployment-dialog .deployment-opponents-label select{font-size:12px!important;min-height:43px;padding:7px}
+body.mobile-client #deployment-dialog .deployment-fog{min-height:61px;padding:8px}
+body.mobile-client .deployment-fog small{font-size:10px;line-height:1.5}
+body.mobile-client .deployment-legend{gap:8px;font-size:9px}
+body.mobile-client .deployment-tip{display:none}
+body.mobile-client #deployment-dialog .deployment-footer{padding:10px 0 2px;gap:8px 14px}
+body.mobile-client .deployment-footer .lobby-primary{width:280px;min-height:45px;font-size:16px}
+body.mobile-client .deployment-footer #deployment-existing{min-width:180px;font-size:10px}
+@media(max-height:470px){
+ body.mobile-client .lobby-copy{top:69px;left:4%;width:475px;grid-template-columns:1fr 1fr;gap:6px 10px}
+ body.mobile-client .lobby-copy h1{font-size:34px;grid-column:1;grid-row:2;margin:0}
+ body.mobile-client .lobby-kicker{grid-column:1;grid-row:1}
+ body.mobile-client .lobby-rule{grid-column:1;grid-row:3}
+ body.mobile-client .lobby-tagline{grid-column:1;grid-row:4;font-size:12px}
+ body.mobile-client .lobby-description{grid-column:1;grid-row:5;font-size:9px}
+ body.mobile-client .lobby-facts{grid-column:1;grid-row:6;gap:10px;font-size:9px;align-items:center}
+ body.mobile-client #lobby-start{grid-column:2;grid-row:2/4;min-height:48px;font-size:19px;gap:12px;align-self:start}
+ body.mobile-client #lobby-resume{grid-column:2;grid-row:4/6;min-height:43px;align-self:start}
+ body.mobile-client .lobby-missions{grid-column:1/-1;grid-row:7;max-width:100%;margin-top:8px}
+ body.mobile-client .lobby-navigation{height:52px}
+ body.mobile-client .lobby-art-note{bottom:60px}
+ body.mobile-client #mobile-touch-help{bottom:72px;width:205px;padding:7px 10px}
+ body.mobile-client .deployment-section-heading small{display:none}
+ body.mobile-client .deployment-map-card svg{height:64px}
+ body.mobile-client .deployment-map-card .map-card-copy{padding:5px 6px}
+ body.mobile-client .map-card-copy b{font-size:12px}
+ body.mobile-client .deployment-map-detail p{line-height:1.5}
+}
+@media(max-width:650px){
+ body.mobile-client .header .brand{display:none}
+ body.mobile-client .header .training-menu{display:none}
+ body.mobile-client .lobby-copy{max-width:84vw;width:430px}
+ body.mobile-client .commander-id{font-size:0}
+ body.mobile-client .commander-id button{font-size:11px}
+ body.mobile-client .lobby-art-note{display:none}
+ body.mobile-client.rts-active .rts-layout #base-hud{width:285px;gap:10px;padding:6px 9px}
+ body.mobile-client.rts-active .rts-layout #base-toolbar #battle-lobby{display:none}
+ body.mobile-client.rts-active .rts-layout #base-toolbar>button,body.mobile-client.rts-active .rts-layout #battle-options>summary{padding:7px 9px}
+ body.mobile-client #mobile-battle-bar button{min-width:47px;padding:5px 8px;font-size:11px}
+ body.mobile-client #mobile-battle-bar svg{display:none}
+ body.mobile-client #deployment-dialog .deployment-body{grid-template-columns:1fr}
+ body.mobile-client .deployment-options{padding:12px 0 0;border-left:0;border-top:1px solid #38525d}
+ body.mobile-client .deployment-footer .lobby-primary{width:100%}
+ body.mobile-client:not(.rts-active) .layout>.roster,body.mobile-client:not(.rts-active) .layout>.inspector{max-width:73vw}
+ body.mobile-client .quality-options{gap:5px}
+ body.mobile-client .quality-options button{padding:9px 8px}
+}
+
+/* Model export is a desktop authoring feature; mobile preserves visual details. */
+.mobile-client #export{display:none!important}
+.mobile-client .swatches{height:52px;min-height:52px;gap:12px}
+
+/* Shared side controls: reserve the center for the battlefield, not a bottom dock. */
+body.rts-side-controls{--touch-bottom:max(6px,var(--screen-safe-bottom,0px));--touch-left:max(8px,var(--screen-safe-left,0px));--touch-right:max(8px,var(--screen-safe-right,0px));--side-rail-width:104px}
+body.rts-side-controls #mobile-battle-bar{display:contents;position:static;transform:none;background:none;border:0;padding:0;box-shadow:none}
+body.rts-side-controls #mobile-battle-bar[hidden],body.rts-side-controls:not(.rts-active) #mobile-battle-bar,body.rts-side-controls:not(.rts-active) #mobile-controls-toggle,body.rts-side-controls:not(.rts-active) #mobile-order-marker{display:none!important}
+body.rts-side-controls:not(.mobile-client) #mobile-library-bar,body.rts-side-controls:not(.mobile-client) #mobile-touch-help,body.rts-side-controls:not(.mobile-client) .touch-only{display:none!important}
+body.rts-side-controls .mobile-selection-summary,body.rts-side-controls .mobile-navigation-tools{position:fixed;z-index:15;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(2,44px);gap:4px;width:var(--side-rail-width);padding:5px;box-sizing:border-box;border:1px solid #66899b88;border-top-color:#d6bc7eaa;background:linear-gradient(135deg,#122d42ed,#091b2eea);box-shadow:0 4px 18px #03101c44}
+body.rts-side-controls .mobile-selection-summary{right:var(--touch-right)}
+body.rts-side-controls .mobile-navigation-tools{left:var(--touch-left)}
+body.rts-side-controls #mobile-battle-bar button,body.rts-side-controls #mobile-controls-toggle{appearance:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;min-width:44px;min-height:44px;height:44px;margin:0;padding:3px;border:1px solid #6c879b77;border-radius:2px;background:linear-gradient(145deg,#213f52,#142c41);color:#d5e8e6;font:11px "PingFang SC","Noto Sans CJK SC",sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+body.rts-side-controls #mobile-battle-bar button:hover:not(:disabled),body.rts-side-controls #mobile-controls-toggle:hover{border-color:#b1c8ba;background:#28515b}
+body.rts-side-controls #mobile-battle-bar button:focus-visible,body.rts-side-controls #mobile-controls-toggle:focus-visible{outline:2px solid #ecce87;outline-offset:2px}
+body.rts-side-controls #mobile-battle-bar button[aria-expanded=true],body.rts-side-controls #mobile-battle-bar button[aria-pressed=true]{background:#356e6b;border-color:#9edbcc;color:#fff0c6}
+body.rts-side-controls #mobile-battle-bar button:disabled{opacity:.38;cursor:default}
+body.rts-side-controls #mobile-battle-bar svg,body.rts-side-controls #mobile-controls-toggle svg{display:block;width:15px;height:15px;margin:0;fill:none;stroke:#d3bf8e;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+body.rts-side-controls #mobile-home{grid-column:1/-1;flex-direction:row;gap:7px}
+body.rts-side-controls #mobile-battle-bar .camera-zoom{font-size:24px;font-weight:400;color:#f1d69a;line-height:1}
+body.rts-side-controls #mobile-resume:not(:disabled){border-color:#73ada68f;color:#bcf0d8}
+body.rts-side-controls #mobile-cancel:not(:disabled){color:#ecc6a1}
+body.rts-side-controls .mobile-selection-readout{position:fixed;z-index:14;left:50%;bottom:var(--touch-bottom);transform:translateX(-50%);box-sizing:border-box;max-width:calc(100vw - 240px);width:max-content;min-width:200px;line-height:1.4;text-align:center;padding:5px 16px;border:1px solid #7b93846e;border-top-color:#bba66d99;background:#102a3ddd;pointer-events:none}
+body.rts-side-controls #mobile-selection-count{display:block;color:#f6e3b3;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.rts-side-controls #mobile-selection-hint{display:block;margin:2px 0 0;color:#adc9d2;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.rts-side-controls #mobile-controls-toggle{position:fixed;z-index:16;left:var(--touch-left);bottom:var(--touch-bottom);width:48px;border-color:#b59e668c;background:#122d42ed;color:#e9d4a3;font-size:10px;box-shadow:0 3px 12px #03121e44}
+body.rts-side-controls #mobile-controls-toggle[aria-expanded=false]{border-color:#c3b282;color:#f8e6b7}
+body.rts-side-controls[data-battle-controls-hidden=true] #mobile-touch-help{display:none!important}
+body.rts-side-controls #mobile-touch-help{left:50%;right:auto;bottom:calc(var(--touch-bottom) + 53px);transform:translateX(-50%);width:250px;max-width:calc(100vw - 260px);box-sizing:border-box;font-size:11px;padding:8px 11px;background:#0e2a3df2}
+body.rts-side-controls #mobile-touch-help b{color:#f0dbae}
+body.rts-side-controls #mobile-placement{position:fixed;z-index:14;left:50%;bottom:calc(var(--touch-bottom) + 52px);transform:translateX(-50%);padding:5px 7px 5px 11px;display:flex;gap:9px;align-items:center;max-width:calc(100vw - 236px);border:1px solid #99c6aa;background:#133748f5;color:#e0e8d6;font-size:11px}
+body.rts-side-controls #mobile-placement button{min-height:44px;color:#1b2934;background:#cbb174;border:1px solid #d4ba78;font-size:11px;padding:5px 10px}
+body.rts-side-controls #mobile-placement>span{flex:1;min-width:0;white-space:normal;line-height:1.4}
+body.rts-side-controls #mobile-placement b,body.rts-side-controls #mobile-placement small{display:block}
+body.rts-side-controls #mobile-placement b{color:#f6e3b3;font-size:11px}
+body.rts-side-controls #mobile-placement small{margin-top:2px;font-size:11px;overflow-wrap:anywhere}
+body.rts-side-controls #mobile-placement button{flex-shrink:0}
+body.rts-side-controls #mobile-placement button:disabled{opacity:.5;cursor:wait}
+body.rts-side-controls #mobile-placement[data-state=invalid]{border-color:#cf8c76}
+body.rts-side-controls #mobile-placement[data-state=invalid] small{color:#ffd0bc}
+body.rts-side-controls #mobile-placement[data-state=valid] small{color:#b9efd0}
+body.rts-side-controls #mobile-placement[data-state=pending]{border-color:#d4ba78}
+body.rts-side-controls #mobile-placement[data-state=pending] small{color:#f3dda7}
+body.rts-side-controls #mobile-placement[hidden],body.rts-side-controls:not(.rts-active) #mobile-placement,body.rts-side-controls[data-mobile-drawer] #mobile-placement{display:none!important}
+
+/* Reuse the existing authoritative build/production panels as optional drawers. */
+body.rts-side-controls.rts-active .rts-layout .roster,body.rts-side-controls.rts-active .rts-layout .inspector,body.rts-side-controls.rts-active .rts-layout #base-map-panel{display:none!important}
+body.rts-side-controls.rts-active[data-mobile-drawer=build] .rts-layout .roster{display:block!important;left:calc(var(--touch-left) + var(--side-rail-width) + 8px);right:auto;top:84px;bottom:var(--touch-bottom);width:min(344px,calc(100vw - 236px));height:auto;padding:10px;box-sizing:border-box;overflow:hidden;z-index:13}
+body.rts-side-controls.rts-active[data-mobile-drawer=command] .rts-layout .inspector{display:block!important;right:calc(var(--touch-right) + var(--side-rail-width) + 8px);left:auto;top:84px;bottom:var(--touch-bottom);width:min(335px,calc(100vw - 236px));height:auto;box-sizing:border-box;overflow:hidden;z-index:13}
+body.rts-side-controls.rts-active[data-mobile-drawer=map] .rts-layout #base-map-panel{display:block!important;left:calc(var(--touch-left) + var(--side-rail-width) + 8px);right:auto;bottom:var(--touch-bottom);width:min(300px,calc(100vw - 236px));height:min(270px,calc(100svh - 100px));z-index:13}
+body.rts-side-controls.rts-active .rts-layout #base-build-menu{height:100%;overflow:auto;overscroll-behavior:contain}
+body.rts-side-controls.rts-active .rts-layout #build-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;flex:none;overflow:visible;gap:6px}
+body.rts-side-controls.rts-active .rts-layout .build-card{width:100%;height:94px;min-width:0;flex:none;padding:8px;gap:5px}
+body.rts-side-controls.rts-active .rts-layout .build-card small{display:block;font-size:9px;line-height:1.4}
+body.rts-side-controls.rts-active .rts-layout #blueprint-actions{position:static;margin-top:8px;padding:10px}
+body.rts-side-controls.rts-active .rts-layout .inventory-popover{position:fixed;left:calc(var(--touch-left) + var(--side-rail-width) + 8px);right:auto;top:84px;bottom:var(--touch-bottom);width:min(310px,calc(100vw - 252px));overflow:auto;z-index:21}
+body.rts-side-controls.rts-active .rts-layout #rts-inspector{height:100%;min-height:0;overflow:hidden}
+body.rts-side-controls.rts-active .rts-layout #rts-command-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 9px 8px}
+body.rts-side-controls.rts-active .rts-layout .rts-bottom{display:none}
+body.rts-side-controls.rts-active .rts-layout #battle-controls-hint{display:none!important}
+body.rts-side-controls.rts-active .rts-layout #order-prompt{bottom:calc(var(--touch-bottom) + 56px);left:50%;right:auto;transform:translateX(-50%);max-width:calc(100vw - 260px);width:max-content;padding:7px 11px;font-size:11px}
+body.rts-side-controls.rts-active .rts-layout #toast{bottom:calc(var(--touch-bottom) + 104px);z-index:18}
+body.rts-side-controls.rts-active #campaign-objectives{left:calc(var(--touch-left) + var(--side-rail-width) + 8px);top:84px;width:min(310px,calc(100vw - 236px))}
+body.rts-side-controls.rts-active[data-mobile-drawer] #campaign-objectives{display:none!important}
+body.rts-side-controls #selection-box{border:2px solid #cbeabc;background:#67be8c24;pointer-events:none}
+body.rts-side-controls #selection-box::after{content:attr(data-count) ' 个';position:absolute;right:-2px;top:-24px;padding:3px 7px;background:#153a33;color:#f6e7b8;font-size:12px;white-space:nowrap;border:1px solid #96c9a4}
+body.rts-side-controls #selection-box:not([data-count])::after{display:none}
+body.rts-side-controls #mobile-order-marker{position:fixed;z-index:9;box-sizing:border-box;width:20px;height:20px;margin:-10px 0 0 -10px;border:1.5px solid #a9f0be;box-shadow:0 0 0 2px #163b383d;border-radius:50%;pointer-events:none;color:#eaffd6;background:#67d78b18}
+body.rts-side-controls #mobile-order-marker::after{content:'';position:absolute;inset:6px;border:1px solid currentColor;transform:rotate(45deg)}
+body.rts-side-controls #mobile-order-marker[data-kind=attack]{border-color:#ffbb80;color:#ffdeb1;background:#e4793025}
+body.rts-side-controls #mobile-order-marker[data-kind=rally]{border-color:#8fdcff;color:#c6efff;background:#4ab1ce22}
+body.rts-side-controls #mobile-order-marker span{position:absolute;left:50%;top:24px;transform:translateX(-50%);background:#092433de;padding:2px 5px;font-size:10px;white-space:nowrap}
+body.rts-side-controls #mobile-order-marker[data-kind=move] span{display:none}
+body.rts-side-controls #mobile-order-marker[hidden]{display:none!important}
+@media(orientation:landscape) and (max-height:560px){
+ body.rts-side-controls.rts-active .rts-layout #rts-selection{padding:6px 10px}
+ body.rts-side-controls.rts-active .rts-layout #rts-selection h1{font-size:15px}
+ body.rts-side-controls.rts-active .rts-layout #rts-selection .rts-description{display:none}
+ body.rts-side-controls.rts-active .rts-layout #rts-selection .selection-health{padding-top:3px}
+}
+@media(max-width:500px){
+ body.rts-side-controls .mobile-selection-readout{max-width:calc(100vw - 130px);min-width:0;padding:5px 9px}
+ body.rts-side-controls #mobile-touch-help{max-width:calc(100vw - 130px)}
+ body.rts-side-controls.rts-active[data-mobile-drawer=build] .rts-layout .roster,body.rts-side-controls.rts-active[data-mobile-drawer=command] .rts-layout .inspector{width:calc(100vw - 136px)}
+ body.rts-side-controls.rts-active .rts-layout #build-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

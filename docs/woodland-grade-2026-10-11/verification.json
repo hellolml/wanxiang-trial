@@ -1,0 +1,20 @@
+{
+  "changes": [
+    "12 metre grading of raised rock adjoining land or planted groves",
+    "shared geometry and prop grounding",
+    "rock relief disabled under grass cover"
+  ],
+  "tests": "15 woodland/industrial checks passed; 6 cliff/grade checks passed after correcting floating-point tolerance",
+  "performanceGate": "2/4/6/8/32 maps <1.8M triangles and <=50 draws passed",
+  "runtime": "jade-valley training / paused / fog off",
+  "consoleErrors": [],
+  "navigationChanged": false,
+  "buildPassed": true,
+  "apkIncludesThisChange": false,
+  "referenceFidelityComplete": false,
+  "remaining": [
+    "broken rock clusters at grove boundaries",
+    "denser varied planted slopes",
+    "other units still require individual remakes"
+  ]
+}

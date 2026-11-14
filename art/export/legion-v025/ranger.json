@@ -1,0 +1,18 @@
+{
+  "kind": "ranger",
+  "triangles": 21219,
+  "surfaces": 2,
+  "meshes": 1,
+  "bytes": 5781664,
+  "animations": [
+    "attack",
+    "block_loop",
+    "idle",
+    "run"
+  ],
+  "source": "art/source/legion-v025/ranger.blend",
+  "forward": "Blender +Y / Godot -Z; runtime rotates model by PI",
+  "textures": "Infantry: 2048 color/normal/ORM atlas; vehicles: 1024 color/normal/ORM atlas; baked from original materials, two physical surfaces plus separate animated assemblies",
+  "crowd_triangles": 3350,
+  "crowd_bytes": 4972116
+}

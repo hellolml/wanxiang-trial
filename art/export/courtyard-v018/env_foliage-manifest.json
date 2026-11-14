@@ -1,0 +1,22 @@
+{
+  "id": "env_foliage",
+  "source": "art/source/courtyard-v018/env_foliage.blend",
+  "export": "art/export/courtyard-v018/env_foliage.glb",
+  "game": "game/assets/models/courtyard-v018/env_foliage.glb",
+  "triangles": 6980,
+  "materials": 3,
+  "texture_strategy": "unique UV; procedural color/contact AO and tangent-space normal baked in Blender",
+  "dimensions_source_xyz": [
+    2.2969369888305664,
+    1.8170164823532104,
+    0.8039205074310303
+  ],
+  "bones": 0,
+  "source_forward": "+Y",
+  "godot_forward": "-Z",
+  "origin": "ground base; Blender +Z up",
+  "animations": [],
+  "exported_animation_names": [],
+  "revision": "courtyard-v018",
+  "atlas_size": 1024
+}

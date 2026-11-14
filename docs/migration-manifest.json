@@ -1,0 +1,41 @@
+{
+  "date": "2026-09-12",
+  "project": "/Users/mingliaoli/code/wanxiang-trial",
+  "source_workspace": "/Users/mingliaoli/Documents/Codex/2026-09-12/wo-x",
+  "original_files_retained": true,
+  "copied_files": [
+    {
+      "source": "/Users/mingliaoli/Documents/Codex/2026-09-12/wo-x/outputs/wanxiang-production-plan-v0.1.md",
+      "destination": "docs/wanxiang-production-plan-v0.1.md",
+      "sha256": "9bbb1378017e8581aeaf67ae20c6a373172492a4da6fefb7aa47282a7467d8f4"
+    },
+    {
+      "source": "/Users/mingliaoli/Documents/Codex/2026-09-12/wo-x/work/plan-core.md",
+      "destination": "docs/working/plan-core.md",
+      "sha256": "2285e7400e4353880a747c42d1e65587965b9d3836ad144132d46e16cfcbed6f"
+    },
+    {
+      "source": "/Users/mingliaoli/Documents/Codex/2026-09-12/wo-x/work/art-production.md",
+      "destination": "docs/working/art-production.md",
+      "sha256": "3c5898cad8ba7edfaf21d037ac7d895b60fa59871df961b6d8c627c6633a744c"
+    },
+    {
+      "source": "/Users/mingliaoli/Documents/Codex/2026-09-12/wo-x/work/combat-production.md",
+      "destination": "docs/working/combat-production.md",
+      "sha256": "5edc76a27c2da08b3ea8ed172736a9eb8aa396593da47d00f838be78f8587f91"
+    },
+    {
+      "source": "/Users/mingliaoli/Documents/Codex/2026-09-12/wo-x/work/tech-check.md",
+      "destination": "docs/working/tech-check.md",
+      "sha256": "d937809ffd11deb666b7033d106f11da02e1f15e0dd3fd1e5276e474aff2535f"
+    },
+    {
+      "source": "/Users/mingliaoli/.codex/visualizations/2026/09/12/01a093bd-1a76-7102-999a-4914eba85eaa/realm-combos.html",
+      "destination": "docs/design/realm-combos.fragment.html",
+      "sha256": "cc066d65eca1074e59a9ddde3709c2107ffbb26fbe8e6da622cd623cf7a027bf"
+    }
+  ],
+  "adapted_tools": [
+    "tools/assemble_plan.py"
+  ]
+}

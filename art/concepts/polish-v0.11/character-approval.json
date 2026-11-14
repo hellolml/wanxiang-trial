@@ -1,0 +1,27 @@
+{
+  "date": "2026-09-14",
+  "user_feedback": "我觉得图中角色设计符合我的预期",
+  "approved_image": "art/concepts/polish-v0.11/02-heroes-artifacts.png",
+  "sha256": "cdbf44c29332b70b45203a1878de3adee58549e3530d228567798e8c5b636017",
+  "approved_scope": [
+    "char_pan",
+    "char_xian",
+    "char_deng"
+  ],
+  "proportions": "match the approved image, not the prior numeric head-to-body target",
+  "preserve": [
+    "face and expression",
+    "hairstyle",
+    "outfit",
+    "weapons",
+    "equipment layering",
+    "materials"
+  ],
+  "withdrawn_change": "shorten proportions and remove equipment detail",
+  "not_yet_approved": [
+    "artifacts",
+    "lobby",
+    "combat environment",
+    "UI"
+  ]
+}

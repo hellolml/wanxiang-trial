@@ -1,0 +1,16 @@
+{
+  "changes": [
+    "stronger lower panel shading",
+    "exposed bevel lightening",
+    "shared authored and generic painted steel vertex finish"
+  ],
+  "testsPassed": 18,
+  "rosterRegression": "50 units x 3 levels / battle packing / tactical and overview styles",
+  "runtime": "tank Mk I and patrol Mk III gallery",
+  "consoleErrors": [],
+  "geometryAdded": false,
+  "buildPassed": true,
+  "referenceFidelityComplete": false,
+  "realPhoneVerified": false,
+  "apkIncludesThisChange": false
+}

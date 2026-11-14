@@ -1,0 +1,11 @@
+{
+  "kind": "tank",
+  "triangles": 32604,
+  "surfaces": 5,
+  "meshes": 3,
+  "bytes": 2925024,
+  "animations": [],
+  "source": "art/source/legion-v025/tank.blend",
+  "forward": "Blender +Y / Godot -Z; runtime rotates model by PI",
+  "textures": "Infantry: 2048 color/normal/ORM atlas; vehicles: 1024 color/normal/ORM atlas; baked from original materials, two physical surfaces plus separate animated assemblies"
+}

@@ -1,0 +1,47 @@
+{
+  "revision": 71,
+  "costs": [
+    {
+      "kind": "turret",
+      "level": 1,
+      "triangles": 4916,
+      "draws": 1
+    },
+    {
+      "kind": "turret",
+      "level": 2,
+      "triangles": 6092,
+      "draws": 1
+    },
+    {
+      "kind": "turret",
+      "level": 3,
+      "triangles": 9508,
+      "draws": 1
+    },
+    {
+      "kind": "aa_tower",
+      "level": 1,
+      "triangles": 6164,
+      "draws": 1
+    },
+    {
+      "kind": "aa_tower",
+      "level": 2,
+      "triangles": 6956,
+      "draws": 1
+    },
+    {
+      "kind": "aa_tower",
+      "level": 3,
+      "triangles": 12068,
+      "draws": 1
+    }
+  ],
+  "testsPassed": 11,
+  "baseProgression": "passed in prior 21 checks",
+  "build": "pass",
+  "runtime": "ground turret T1; AA tower T1/T3 gallery; console errors empty",
+  "apk": "not in v0.59",
+  "fullReferenceFidelity": "incomplete"
+}

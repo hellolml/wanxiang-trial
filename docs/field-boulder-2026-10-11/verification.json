@@ -1,0 +1,19 @@
+{
+  "revision": 86,
+  "changes": [
+    "现代青玉河谷的场景石块替换为本地 Blender 花岗岩轮廓",
+    "保留原模型的精确包围范围、实例尺度及放置位置"
+  ],
+  "trianglesPerInstance": 288,
+  "previousTrianglesPerInstance": 342,
+  "testsPassed": 15,
+  "testsFailed": 0,
+  "testLog": "work/terrain-boulder86-tests.log",
+  "buildLog": "work/terrain-boulder86-build.log",
+  "runtimeConsoleErrors": [],
+  "screenshot": "base.png",
+  "referenceFidelityComplete": false,
+  "includedInAndroidV063": false,
+  "remainingVisualGap": "岩块轮廓变化、树林与石群组合以及整体场景层次仍不足",
+  "source": "art/source/jade-valley/terrain-boulder.blend"
+}

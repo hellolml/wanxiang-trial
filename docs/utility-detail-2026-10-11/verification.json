@@ -1,0 +1,32 @@
+{
+  "revision": 93,
+  "models": [
+    "scout",
+    "builder",
+    "engineer"
+  ],
+  "changes": [
+    "Curved tyres preserving imported contact footprint and wheel pivots",
+    "Outward-facing recessed military rims on both sides",
+    "Inspection tread and hub bolts rotate with each wheel",
+    "Reinforced door panels, steps, bonnet cooling grille and small equipment hatch",
+    "Single chamfer on manufactured panels reduces inspection geometry cost"
+  ],
+  "validation": {
+    "testsPassed": 16,
+    "testsFailed": 0,
+    "testsLog": "work/utility-detail93-tests.log",
+    "buildPassed": true,
+    "buildLog": "work/utility-detail93-build.log",
+    "browserErrors": [],
+    "packedDrawCallsPerVehicle": 1,
+    "maximumTacticalTriangles": 7847
+  },
+  "screenshots": [
+    "scout-before.png",
+    "scout-after.png",
+    "builder-after.png",
+    "engineer-after.png"
+  ],
+  "remaining": "The whole map and unit roster are still below the B reference. These changes improve three existing utility vehicles only. APK v0.65 was produced before this revision and does not contain it."
+}

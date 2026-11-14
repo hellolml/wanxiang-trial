@@ -1,0 +1,26 @@
+{
+  "asset": "tesla",
+  "artRevision": 49,
+  "scope": "authored four-legged army induction platform and three refit levels",
+  "tests": {
+    "passed": 13,
+    "log": "work/tesla49-tests.log",
+    "coverage": "all roster army palettes and isolated markings, tactical and overview LOD, three upgrade levels and actual muzzle counts, articulated feet, finite geometry under 18000 triangles, portrait queue"
+  },
+  "runtime": {
+    "renderedLevels": [
+      1,
+      3
+    ],
+    "consoleErrors": [],
+    "interaction": "Mk III selected and weapon trial clicked in gallery; combat match not exercised this turn",
+    "screenshots": [
+      "mk1.png",
+      "mk3.png"
+    ]
+  },
+  "build": "passed",
+  "costMeasurement": "71 platforms × 3 states regenerated",
+  "completion": "partial progress; whole scene and roster still below B reference",
+  "android": "not included in released v0.55"
+}
