@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>万象军团 · 沧溟四洲 3D 地图原型预览</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#0f273b;color:#eef6f8;font:13px/1.45 system-ui,-apple-system,sans-serif}
+canvas{display:block;width:100vw;height:100vh}
+.panel{position:fixed;background:rgba(12,30,44,.82);backdrop-filter:blur(10px);border:1px solid rgba(112,216,210,.25);border-radius:12px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+#header{left:16px;top:16px;max-width:360px}
+#header h1{margin:0 0 4px;font-size:18px;letter-spacing:.5px;color:#fff}
+#header p{margin:0;color:#b8d4d8;font-size:12px}
+#controls{right:16px;top:16px;width:276px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.label{font-size:11px;color:#8ebbc4;width:100%;margin-bottom:2px;text-transform:uppercase;letter-spacing:.6px}
+button{cursor:pointer;border:1px solid rgba(122,208,205,.32);background:rgba(24,58,76,.78);color:#e4f4f6;padding:5px 10px;border-radius:7px;font-size:12px;transition:all .15s}
+button:hover{background:rgba(42,102,126,.92);border-color:#6de2d8}
+button.active{background:#1f8a88;border-color:#7ef5ea;color:#fff;font-weight:600}
+#legend{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:11px;color:#c7dfe2;padding-top:4px;border-top:1px solid rgba(255,255,255,.1)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+#status{left:16px;bottom:16px;font-size:12px;color:#d6ecec;padding:9px 14px}
+#controls{max-height:calc(100vh - 67px);overflow-y:auto}
+@media(max-width:730px){
+ #header,#legend,#status{display:none}
+ #controls{inset:auto 8px max(8px,env(safe-area-inset-bottom)) 8px;width:auto;gap:6px;padding:8px}
+ #controls .label{display:none}
+ .row{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain}
+ button{flex:none;white-space:nowrap;min-height:40px}
+ #spawn-buttons button{flex:1;padding-inline:6px}
+}
+</style>
+</head>
+<body>
+<div id="header" class="panel">
+ <h1>沧溟四洲 · 山脉、海岸与群岛</h1>
+ <p>左键旋转　右键平移　滚轮缩放</p>
+</div>
+
+<div id="controls" class="panel">
+ <div>
+  <div class="label">出生点与资源标注</div>
+  <div class="row" id="spawn-buttons">
+   <button data-count="4" class="active">4 人</button>
+   <button data-count="8">8 人</button>
+   <button data-count="16">16 人</button>
+   <button id="toggle-overlay">战术标注：关</button>
+  </div>
+ </div>
+ <div>
+  <div class="label">快速切换视角</div>
+  <div class="row" id="camera-buttons">
+   <button data-cam="overview" class="active">全景战略</button>
+   <button data-cam="center">中央海峡</button>
+   <button data-cam="nw">NW 西北</button>
+   <button data-cam="ne">NE 东北</button>
+   <button data-cam="sw">SW 西南</button>
+   <button data-cam="se">SE 东南</button>
+   <button data-cam="ridge">西北岩脊</button>
+   <button data-cam="snowline">东北雪线</button>
+   <button data-cam="sandstone">西南层岩</button>
+   <button data-cam="spires">东南峭峰</button>
+   <button data-cam="ramp">台地坡口</button>
+   <button data-cam="grove">混交林</button>
+   <button data-cam="quarry">高地矿床</button>
+   <button data-cam="well">井场</button>
+   <button data-cam="yard">基地车道</button>
+   <button data-cam="bridge">北桥</button>
+   <button data-cam="coast">南崖</button>
+   <button data-cam="platform">平台</button>
+   <button data-cam="shoal">浅滩</button>
+   <button data-cam="pier">桥墩</button>
+   <button data-cam="abutment">桥头</button>
+   <button data-cam="islet">中北礁</button>
+   <button data-cam="south">中南礁</button>
+   <button data-cam="landing">驳岸</button>
+   <button data-cam="deposits">采掘区</button>
+   <button data-cam="harbor">灯塔船台</button>
+   <button data-cam="salvage">海峡沉船</button>
+   <button data-cam="span">断桥示意</button>
+   <button data-cam="pass">侧坡岩堆</button>
+   <button data-cam="whale">鲸鱼</button>
+   <button data-cam="dolphins">海豚</button>
+   <button data-cam="snow">北方雪岸</button>
+  </div>
+ </div>
+ <div id="legend">
+  <span><i class="dot" style="background:#38e0d0"></i>阵营出生点</span>
+  <span><i class="dot" style="background:#f59e0b"></i>油井 / 人工岛</span>
+  <span><i class="dot" style="background:#22d3ee"></i>晶体矿簇</span>
+  <span><i class="dot" style="background:#38bdf8"></i>平缓军港湾</span>
+  <span><i class="dot" style="background:#a3e635"></i>T1 高地斜坡</span>
+  <span><i class="dot" style="background:#8f938d"></i>跨海桥与引桥</span>
+ </div>
+</div>
+
+<div id="status" class="panel">正在加载地形与模型…</div>
+<script type="module" src="/src/four-continents-review.js"></script>
+</body>
+</html>

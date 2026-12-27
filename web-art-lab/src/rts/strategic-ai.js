@@ -4,6 +4,10 @@ import {canCaptureFrontline,FRONTLINE_RULES} from './frontline-sites.js';
 import {isVisibleTo,visibilityAt} from './visibility.js';
 import {shorePoint,buildableGround} from './maps.js';
 import {terrainElevation} from './terrain-elevation.js';
+import {harborAt} from './reef-harbors.js';
+import {shipyardSites} from './archipelago-shores.js';
+import {landingZone} from './archipelago-naval.js';
+import {commandArchipelago,archipelagoProduction} from './archipelago-ai.js';
 
 // Difficulty changes decisions and aggression, never prices, income or vision.
 export const AI_DIFFICULTIES=Object.freeze({
@@ -38,7 +42,12 @@ function observe(sim,team,state){
 }
 
 function buildCandidates(sim,team,own,kind,home){
- const anchors=own.filter(u=>finished(u)&&ENTITIES[u.kind].structure);
+ const islands=sim.mapId==='four-continents';
+ if(islands&&kind==='shipyard')return shipyardSites(sim,team,home);
+ if(islands&&kind==='extractor')return sim.oil.filter(o=>
+  (o.homeTeam===team||o.tier==='expansion'&&visibilityAt(sim,team,o)>0)&&
+  !own.some(u=>u.kind==='extractor'&&distance(u,o)<3)).sort((a,b)=>distance(a,home)-distance(b,home));
+ const anchors=own.filter(u=>finished(u)&&ENTITIES[u.kind].structure&&(!islands||distance(u,home)<50));
  if(kind==='extractor')return sim.oil.filter(p=>distance(p,home)<26||visibilityAt(sim,team,p)>0).sort((a,b)=>distance(a,home)-distance(b,home));
  const candidates=[],keys=new Set();
  for(const anchor of anchors)for(const radius of [7,11,15])for(let i=0;i<12;i++){
@@ -49,10 +58,12 @@ function buildCandidates(sim,team,own,kind,home){
   // obviously blocked foundations. These are the same public terrain and own
   // building constraints used by placement; enemy intel is never consulted.
   if(sim.world.terrain){if(!buildableGround(sim.world,p,footprint+.4))continue;const height=terrainElevation(sim.world,p);if(Array.from({length:8},(_,j)=>{const a=j*Math.PI/4;return {x:p.x+Math.cos(a)*footprint,z:p.z+Math.sin(a)*footprint};}).some(q=>Math.abs(terrainElevation(sim.world,q)-height)>.12))continue;}
-  if(own.some(u=>u.hp>0&&ENTITIES[u.kind].structure&&distance(u,p)<ENTITIES[u.kind].radius+footprint+.7))continue;
+  if(own.some(u=>u.hp>0&&ENTITIES[u.kind].structure&&distance(u,p)<ENTITIES[u.kind].radius+footprint+(islands?2.25:.7)))continue;
   if(sim.oil.some(o=>distance(o,p)<footprint+2))continue;
+  if(islands&&(distance(p,sim.bases[team])<footprint+2||sim.nodes.some(n=>distance(n,p)<footprint+2)))continue;
   if(kind==='shipyard'&&!shorePoint(sim.world,p,12))continue;
   candidates.push(p);
+  if(islands&&candidates.length>=12)return candidates;
  }
  if(kind==='shipyard'){const harbor=sim.world.harbors?.find(point=>point.team===team);if(harbor&&!keys.has(`${harbor.x},${harbor.z}`))candidates.push({x:harbor.x,z:harbor.z});}
  return candidates.sort((a,b)=>distance(a,home)-distance(b,home));
@@ -66,7 +77,8 @@ function develop(sim,team,own,hq,state,threat){
  const frontline=own.filter(u=>combat(u)&&!['scout','recon_drone'].includes(u.kind)).length;
  // An economy that reserves every credit for consecutive technology upgrades
  // can never assemble its minimum attack group. Establish the army first.
- const advanceTech=frontline>=7;
+ const islands=sim.mapId==='four-continents';
+ const advanceTech=frontline>=7||islands&&(frontline>=3||sim.time>=135);
  const queued=kind=>own.reduce((sum,u)=>sum+(u.queue??[]).filter(j=>j.kind===kind).length,0);
  const ready=kind=>own.find(u=>u.kind===kind&&finished(u));
  const construct=kind=>{
@@ -86,12 +98,19 @@ function develop(sim,team,own,hq,state,threat){
  for(const site of own.filter(u=>u.buildRemaining>0))if(!sim.constructionStatus(site).assigned)sim.assignBuilder(site.id,team);
  if(count('builder')+queued('builder')<2&&hq.queue.length<2)sim.enqueue(hq.id,'builder',team);
 
+ // Let the first boat and its transport leave before spending every
+ // available credit on a run of base upgrades.
+ const outfitting=islands&&ready('shipyard')&&sim.time<185&&
+  (!count('patrol')&&!queued('patrol')||!count('landing_craft')&&!queued('landing_craft'));
  const plans=[];
  if(count('extractor')<2)plans.push(['build','extractor']);
  if(!count('factory'))plans.push(['build','factory']);
+ if(islands&&sim.time>26&&count('extractor')===2)plans.push(['build','extractor']);
+ if(islands&&sim.time>32&&!count('shipyard'))plans.push(['build','shipyard']);
  if(!count('aa_tower')&&(threat.air>0||sim.time>35))plans.push(['build','aa_tower']);
  if(!count('turret')&&sim.time>55)plans.push(['build','turret']);
  if(!count('airfield')&&sim.time>80)plans.push(['build','airfield']);
+ if(outfitting&&!threat.air)return 0;
  if(hq.level<2&&sim.time>110&&advanceTech)plans.push(['upgrade',hq]);
  if(!count('repair_bay')&&sim.time>135)plans.push(['build','repair_bay']);
  if(hq.level>=2&&!count('lab')&&advanceTech)plans.push(['build','lab']);
@@ -102,9 +121,10 @@ function develop(sim,team,own,hq,state,threat){
  if(hq.level>=3&&lab?.level===2&&advanceTech)plans.push(['upgrade',lab]);
  if(hq.level>=3&&lab?.level>=3&&!count('experimental')&&advanceTech)plans.push(['build','experimental']);
  // Naval production is chosen only on actual sea/river theatres and a legal shore.
- if((sim.world.naval===true||['azure-islands','river-crossing'].includes(sim.mapId))&&sim.time>190&&!count('shipyard'))plans.push(['build','shipyard']);
+ if(!islands&&(sim.world.naval===true||['azure-islands','river-crossing'].includes(sim.mapId))&&sim.time>190&&!count('shipyard'))plans.push(['build','shipyard']);
  for(const u of own)if(finished(u)&&!u.upgrade){
-  if(u.kind==='extractor'&&u.level<2&&sim.time>185&&advanceTech)plans.push(['upgrade',u]);
+  if(u.kind==='extractor'&&u.level<2&&sim.time>(islands?115:185)&&advanceTech)plans.push(['upgrade',u]);
+  if(islands&&u.kind==='repair_bay'&&u.level<2&&sim.time>600&&lab?.level>=3&&sim.wallet[team]>=2500)plans.push(['upgrade',u]);
   if(['factory','airfield','mechworks','shipyard'].includes(u.kind)&&u.level<hq.level&&!(u.queue?.length)&&lab)plans.push(['upgrade',u]);
  }
  let reserve=0;
@@ -122,7 +142,7 @@ function develop(sim,team,own,hq,state,threat){
  }
  // Beyond the home wells, extend construction coverage towards an explored oil
  // pad. Failed geography never stops ordinary production or technology.
- if(sim.time>230&&hq.level>=2&&sim.wallet[team]>1000&&count('extractor')<4){
+ if(!islands&&sim.time>230&&hq.level>=2&&sim.wallet[team]>1000&&count('extractor')<4){
   if(!construct('extractor')&&(state.nextExpansion??0)<=sim.time){
    state.nextExpansion=sim.time+20;
    const known=sim.oil.filter(p=>visibilityAt(sim,team,p)>0&&!own.some(u=>u.kind==='extractor'&&distance(u,p)<3));
@@ -144,7 +164,10 @@ function develop(sim,team,own,hq,state,threat){
 function produce(sim,team,own,state,threat,reserve){
  state.productionCursor??={};
  const count=kind=>own.filter(u=>u.kind===kind).length+own.reduce((sum,u)=>sum+(u.queue??[]).filter(j=>j.kind===kind).length,0);
- for(const factory of own.filter(u=>finished(u)&&isFactory(statsFor(u))&&u.kind!=='hq'&&!u.upgrade&&u.queue.length<2)){
+ const islands=sim.mapId==='four-continents';
+ const available=own.filter(u=>finished(u)&&isFactory(statsFor(u))&&u.kind!=='hq'&&!u.upgrade&&u.queue.length<2);
+ if(islands)available.sort((a,b)=>Number(b.kind==='shipyard')-Number(a.kind==='shipyard'));
+ for(const factory of available){
   // Let the queue drain before a scheduled tier upgrade; continuously filling
   // both slots otherwise starves the legal upgrade command forever.
   if(sim.time>165&&factory.level<sim.tech(team,'hq')&&sim.tech(team,'lab')&&['factory','airfield','mechworks','shipyard'].includes(factory.kind))continue;
@@ -159,8 +182,17 @@ function produce(sim,team,own,state,threat,reserve){
   else if(factory.kind==='mechworks')options=factory.level>1?(threat.air>2?['aa_mech','plasma_mech']:['tesla','plasma_mech','repair_mech']):['assault_mech'];
   else if(factory.kind==='shipyard')options=factory.level>1?['missile_ship','frigate','submarine','repair_ship']:['patrol'];
   else if(factory.kind==='experimental')options=['bastion','mobile_fortress'];
+  if(islands)options=archipelagoProduction(sim,factory,count,threat,options);
   options=options.filter(kind=>kind!=='recon_drone'||count(kind)<2);
   if(!options.length)continue;
+  // A cheap tank or helicopter each decision would indefinitely pre-empt
+  // the first T2 builder and its escort. Keep their budget for one purchase.
+  if(islands&&factory.kind==='shipyard'&&options.length===1&&
+    ['amphibious_builder','frigate'].includes(options[0])&&!count(options[0])&&
+    sim.wallet[team]<reserve+ENTITIES[options[0]].cost){
+   reserve+=ENTITIES[options[0]].cost;
+   continue;
+  }
   const start=(state.productionCursor[factory.id]??0)%options.length;
   for(let i=0;i<options.length;i++){
    const kind=options[(start+i)%options.length];
@@ -224,11 +256,23 @@ function commandArmy(sim,team,own,hq,state,config,visible){
   const domain=statsFor(u).category,kind=domain==='air'?'airfield':domain==='naval'?'shipyard':'repair_bay';
   const repairDomain=domain==='naval'?(statsFor(u).domain??'sea'):domain==='air'?'air':'ground';
   const healers=own.filter(v=>v.id!==u.id&&finished(v)&&statsFor(v).repair&&(!statsFor(v).repairDomains||statsFor(v).repairDomains.includes(repairDomain)));
-  const service=healers.sort((a,b)=>distance(a,u)-distance(b,u))[0]??own.find(v=>finished(v)&&v.kind===kind)??hq;
+  let service=healers.sort((a,b)=>distance(a,u)-distance(b,u))[0]??own.find(v=>finished(v)&&v.kind===kind)??hq;
+  if(sim.mapId==='four-continents'&&domain==='naval'){
+   // A surface ship can share a reef berth, a submarine needs a tender.
+   service=healers.find(v=>v.kind==='repair_ship'&&!v.reclaimJob)??own.find(v=>finished(v)&&v.kind==='shipyard')??hq;
+  }
+  if(sim.mapId==='four-continents'&&repairDomain==='sea'){
+   for(const site of sim.frontlineSites??[]){
+    const dock=harborAt(site);
+    if(dock&&site.owner!==null&&!site.contested&&areAllied(sim,team,site.owner)&&distance(u,dock)<distance(u,service))service=dock;
+   }
+  }
   const destination=sim.project(u.kind,{x:service.x+4,z:service.z+3});
   if(distance(u,destination)>5&&(!u.goal||distance(u.goal,destination)>6))sim.order([u.id],destination,team);
+  else if(sim.mapId==='four-continents'&&domain==='naval'&&distance(u,destination)<=5&&u.orderQueue?.length)sim.stop([u.id],team);
  }
  state.retreating=[...retreat].filter(id=>own.some(u=>u.id===id));
+ if(sim.mapId==='four-continents')return commandArchipelago(sim,team,own,hq,state,config,visible);
  const scoutIds=scout(sim,team,own,state);
  let available=army.filter(u=>!retreat.has(u.id)&&!scoutIds.has(u.id));
  const attackers=visible.filter(u=>statsFor(u).damage>0&&own.some(v=>ENTITIES[v.kind].structure&&distance(v,u)<32));
@@ -268,6 +312,7 @@ export function runStrategicAI(sim,team){
  const own=sim.units.filter(u=>u.team===team&&u.hp>0),hq=own.find(u=>u.kind==='hq');if(!hq)return;
  const visible=observe(sim,team,state);
  const threat={air:0,armor:0};for(const contact of state.intel){const d=ENTITIES[contact.kind];if(d.category==='air')threat.air++;else if(!d.structure&&d.armor==='heavy')threat.armor++;}
+ if(sim.mapId==='four-continents'&&state.intel.some(v=>v.kind==='submarine'))threat.submarines=true;
  state.threat=threat;state.mode='develop';
  const reserve=develop(sim,team,own,hq,state,threat);
  produce(sim,team,own,state,threat,reserve);
@@ -284,6 +329,23 @@ export function validateStrategicAIState(sim){
   if(!sim.teams.includes(Number(team))||!s||s.version!==1||![s.nextDecision,s.decisions,s.nextAttack,s.nextRaid,s.searchCursor].every(finite))throw new Error('存档电脑计时无效');
   if(!Array.isArray(s.intel)||s.intel.length>384||s.intel.some(u=>!u||!p(u)||!Number.isSafeInteger(u.id)||!Object.hasOwn(ENTITIES,u.kind)||!sim.teams.includes(u.team)||!finite(u.lastSeen)||u.lastSeen>sim.time+1e-6))throw new Error('存档电脑情报无效');
   if(!Array.isArray(s.retreating)||s.retreating.length>60||s.retreating.some(id=>!Number.isSafeInteger(id)))throw new Error('存档电脑撤退状态无效');
+  if(s.nextLanding!==undefined&&!finite(s.nextLanding))throw new Error('存档登陆计时无效');
+  const validBeach=job=>Number.isInteger(job.beach)&&!!landingZone(job.beach)&&(job.beach<2?job.objective===undefined:p(job.objective));
+  if(s.lastBeach!==undefined&&(!Number.isInteger(s.lastBeach)||!landingZone(s.lastBeach)))throw new Error('存档登陆位置无效');
+  if(s.beachhead!==undefined){
+   const b=s.beachhead;
+   if(sim.mapId!=='four-continents'||!b||!validBeach(b)||!finite(b.until)||b.until>sim.time+40.001||
+      !Array.isArray(b.ids)||b.ids.length<1||b.ids.length>2||new Set(b.ids).size!==b.ids.length||
+      !b.ids.every(id=>Number.isSafeInteger(id)&&id>0))throw new Error('存档登陆驻守无效');
+  }
+  if(s.landing!==undefined){
+   const j=s.landing,id=n=>Number.isSafeInteger(n)&&n>0;
+   if(!j||sim.mapId!=='four-continents'||!id(j.carrier)||!Array.isArray(j.ids)||j.ids.length<1||j.ids.length>2||
+      !j.ids.every(id)||new Set(j.ids).size!==j.ids.length||!p(j.pier)||!validBeach(j)||
+      ['sailedAt','blockedAt'].some(k=>j[k]!==undefined&&(!finite(j[k])||j[k]>sim.time+1e-6))||
+      ['returning','rerouted'].some(k=>j[k]!==undefined&&typeof j[k]!=='boolean')||
+      !finite(j.started)||j.started>sim.time+1e-6||typeof j.sailing!=='boolean')throw new Error('存档登陆编队无效');
+  }
   for(const field of ['scouts','watch','buildRetry'])if(!s[field]||typeof s[field]!=='object'||Array.isArray(s[field])||Object.keys(s[field]).length>120)throw new Error('存档电脑任务无效');
   for(const field of ['buildCursor','productionCursor'])if(s[field]!==undefined&&(!s[field]||typeof s[field]!=='object'||Array.isArray(s[field])||Object.keys(s[field]).length>120||Object.values(s[field]).some(n=>!finite(n))))throw new Error('存档电脑生产计划无效');
   if(Object.values(s.watch).some(v=>!p(v)||!finite(v.at))||Object.values(s.scouts).some(v=>!p(v.point)||!finite(v.at))||Object.values(s.buildRetry).some(v=>!finite(v)))throw new Error('存档电脑任务坐标无效');

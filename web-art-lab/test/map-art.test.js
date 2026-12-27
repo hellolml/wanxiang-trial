@@ -33,7 +33,7 @@ test('every battlefield keeps map axes straight in home and overview, including 
 
 test('all atlas map previews preserve every pathfinding tile, starting base and oil deposit',()=>{
  assert.equal(new Set(MAPS.map(map=>map.id)).size,MAPS.length);const previews=new Set();
- for(const definition of MAPS)for(const count of [2,8,32]){
+ for(const definition of MAPS)for(const count of [2,8,definition.maxPlayers??32]){
   const world=createMapWorld(definition.id,count),rectangles=terrainRectangles(world),covered=new Uint8Array(world.terrain.length);
   for(const rect of rectangles)for(let z=rect.minZ;z<rect.maxZ;z+=world.cellSize)for(let x=rect.minX;x<rect.maxX;x+=world.cellSize){const col=(x-world.minX)/world.cellSize,row=(z-world.minZ)/world.cellSize,index=row*world.cols+col;assert.equal(world.terrain[index],rect.value);covered[index]++;}
   assert.ok(covered.every(value=>value===1),`${definition.id} exact nonoverlapping coverage`);

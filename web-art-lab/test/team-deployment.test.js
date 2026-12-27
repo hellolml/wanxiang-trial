@@ -5,19 +5,63 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {allianceLabel,allianceColor,resizeDeploymentAlliances,buildDeploymentAllianceIds,areAllied} from '../src/rts/alliances.js';
 import {CAMPAIGNS} from '../src/rts/campaign.js';
-import {DEFAULT_MAP_ID} from '../src/rts/maps.js';
+import {DEFAULT_MAP_ID,mapPlayerLimit} from '../src/rts/maps.js';
 import {serializeBattle,deserializeBattle} from '../src/rts/serialization.js';
 import {SimulationWorkerRuntime} from '../src/rts/simulation-worker-runtime.js';
 import {WorkerViewDecoder} from '../src/rts/worker-view.js';
 const source=readFileSync(new URL('../src/rts/command-lobby.js',import.meta.url),'utf8').replace(/^import .*;\n/gm,'').replace('export function createCommandLobby','function createCommandLobby');
 const plain=value=>JSON.parse(JSON.stringify(value));
 function fixture({campaign=null,resumable=false,yieldFrame=()=>Promise.resolve(),start=()=>true}={}){
- const elements=new Map(),calls=[],routes=[],storage=new Map(),notices=[],defaults={'deployment-mode':'skirmish','deployment-teams':'ffa','deployment-opponents':'1','deployment-difficulty':'normal'};let html='';const get=id=>{if(!elements.has(id))elements.set(id,{value:defaults[id]??'',checked:id==='deployment-fog',hidden:false,disabled:false,open:false,innerHTML:'',textContent:'',dataset:{},attrs:{},parentElement:{hidden:false,parentElement:{hidden:false}},classList:{toggle(){}},setAttribute(name,value){this.attrs[name]=value;},removeAttribute(name){delete this.attrs[name];},querySelectorAll:()=>[],showModal(){this.open=true;},close(){this.open=false;},focus(){}});return elements.get(id);};
- const picker={value:DEFAULT_MAP_ID,players:2,setPlayerCount(n){this.players=n;},select(id){this.value=id;}};
- const context={localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},DEFAULT_MAP_ID,hudIcon,allianceLabel,allianceColor,resizeDeploymentAlliances,buildDeploymentAllianceIds,CAMPAIGNS,isAndroidClient:()=>false,createMapPicker:()=>picker,document:{getElementById:get,body:{insertAdjacentHTML(_where,text){html+=text;},classList:{toggle(){}}}}};vm.createContext(context);vm.runInContext(source,context);const ui=context.createCommandLobby({yieldFrame,onRoute:(...args)=>routes.push(args),getCampaign:()=>campaign,canResume:()=>resumable,onStart:async options=>{calls.push(plain(options));return start(options);},onResume(){},onHero(){},onQuit(){},toast:t=>notices.push(t)});
+ const elements=new Map(),calls=[],routes=[],storage=new Map(),notices=[],defaults={'deployment-mode':'skirmish','deployment-layout':'classic','deployment-teams':'ffa','deployment-opponents':'1','deployment-difficulty':'normal'};let html='';const get=id=>{if(!elements.has(id))elements.set(id,{value:defaults[id]??'',checked:id==='deployment-fog',hidden:false,disabled:false,open:false,innerHTML:'',textContent:'',dataset:{},attrs:{},parentElement:{hidden:false,parentElement:{hidden:false}},classList:{toggle(){}},setAttribute(name,value){this.attrs[name]=value;},removeAttribute(name){delete this.attrs[name];},querySelectorAll:()=>[],showModal(){this.open=true;},close(){this.open=false;},focus(){}});return elements.get(id);};
+ get('deployment-opponents').options=Array.from({length:32},(_,n)=>({value:String(n),disabled:false}));
+ const picker={value:DEFAULT_MAP_ID,players:2,layout:'classic',
+  setPlayerCount(n,layout=this.layout){this.players=n;this.layout=layout;},
+  select(id){this.value=id;this.onChange(id);}
+ };
+ const context={localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},DEFAULT_MAP_ID,mapPlayerLimit,hudIcon,allianceLabel,allianceColor,resizeDeploymentAlliances,buildDeploymentAllianceIds,CAMPAIGNS,isAndroidClient:()=>false,createMapPicker:({onChange})=>{picker.onChange=onChange;return picker;},document:{getElementById:get,body:{insertAdjacentHTML(_where,text){html+=text;},classList:{toggle(){}}}}};vm.createContext(context);vm.runInContext(source,context);const ui=context.createCommandLobby({yieldFrame,onRoute:(...args)=>routes.push(args),getCampaign:()=>campaign,canResume:()=>resumable,onStart:async options=>{calls.push(plain(options));return start(options);},onResume(){},onHero(){},onQuit(){},toast:t=>notices.push(t)});
  const team=(seat,id)=>get('deployment-team-seats').onchange({target:{closest:()=>({dataset:{deploymentTeam:String(seat)},value:String(id)})}});return{get,team,ui,calls,routes,storage,notices,picker,get html(){return html;}};
 }
-function installInWorker(options){const messages=[],runtime=new SimulationWorkerRuntime({post:m=>messages.push(m),now:()=>0,schedule:()=>1,cancel(){}});runtime.handle({type:'reset',generation:1,sequence:1,options:{ai:true,playerCount:options.opponents+1,aiTeams:Array.from({length:options.opponents},(_,i)=>i+1),allianceIds:options.allianceIds,mapId:options.mapId,fogEnabled:options.fogEnabled}});const reply=messages.find(m=>m.type==='reply');assert.equal(reply?.error,undefined);const frame=messages.find(m=>m.type==='snapshot');return{runtime,view:new WorkerViewDecoder().decode(structuredClone(frame.state))};}
+function installInWorker(options){const messages=[],runtime=new SimulationWorkerRuntime({post:m=>messages.push(m),now:()=>0,schedule:()=>1,cancel(){}});runtime.handle({type:'reset',generation:1,sequence:1,options:{ai:true,playerCount:options.opponents+1,aiTeams:Array.from({length:options.opponents},(_,i)=>i+1),allianceIds:options.allianceIds,mapId:options.mapId,deployment:options.deployment,victoryMode:options.victoryMode,fogEnabled:options.fogEnabled}});const reply=messages.find(m=>m.type==='reply');assert.equal(reply?.error,undefined);const frame=messages.find(m=>m.type==='snapshot');return{runtime,view:new WorkerViewDecoder().decode(structuredClone(frame.state))};}
+
+test('east crossing shows same-bank enemies and forwards optional control victory to both worker views',async()=>{
+ const f=fixture();f.get('lobby-start').onclick();f.get('custom-local').onclick();
+ f.picker.select('four-continents');
+ for(const [id,value] of [['layout','encounter'],['opponents','3'],['victory','straits']]){
+  const control=f.get('deployment-'+id);control.value=value;control.onchange();
+ }
+ assert.match(f.get('deployment-bank-hint').textContent,/同岸且互为敌军/);
+ f.get('deployment-teams').value='teams';f.get('deployment-teams').onchange();
+ assert.match(f.get('deployment-bank-hint').textContent,/隔东桥对抗/);
+ await f.get('deployment-confirm').onclick();
+ assert.equal(f.calls[0].victoryMode,'straits');
+ const {runtime,view}=installInWorker(f.calls[0]);
+ assert.deepEqual(view.straitVictory,{alliance:null,seconds:0});
+ assert.deepEqual(runtime.sim.straitVictory,view.straitVictory);
+ f.picker.select('jade-valley');
+ assert.equal(f.get('deployment-victory').value,'hq');
+});
+
+test('changing a full 32-seat lobby to the archipelago updates seats, restores other maps and sends encounter into the worker',async()=>{
+ const f=fixture(),count=f.get('deployment-opponents'),layout=f.get('deployment-layout');
+ f.get('lobby-start').onclick();f.get('custom-local').onclick();
+ count.value='31';count.onchange();
+ f.picker.select('four-continents');
+ assert.equal(f.get('deployment-layout-row').hidden,false);
+ assert.equal(count.value,'15');assert.equal(f.picker.players,16);
+ assert.equal(count.options[15].disabled,false);assert.equal(count.options[16].disabled,true);
+ assert.match(f.get('deployment-feedback').textContent,/16 方/);
+ layout.value='encounter';layout.onchange();
+ assert.equal(count.value,'3');assert.equal(f.picker.players,4);assert.equal(f.picker.layout,'encounter');
+ assert.equal(count.options[3].disabled,false);assert.equal(count.options[4].disabled,true);
+ assert.match(f.get('deployment-team-summary').textContent,/4 席位/);
+ await f.get('deployment-confirm').onclick();
+ const options=f.calls[0];assert.equal(options.deployment,'encounter');assert.equal(options.allianceIds.length,4);
+ const {runtime,view}=installInWorker(options);
+ assert.equal(runtime.sim.world.deployment,'encounter');assert.equal(view.playerCount,4);
+ f.picker.select(DEFAULT_MAP_ID);
+ assert.equal(layout.value,'classic');assert.equal(f.get('deployment-layout-row').hidden,true);
+ assert.equal(count.options[31].disabled,false);assert.equal(f.picker.layout,'classic');
+});
 
 test('deployment paints visible loading feedback before startup, blocks duplicates and retains errors for retry',async()=>{
  let paint;const frame=new Promise(resolve=>{paint=resolve;}),fixtureState=fixture({yieldFrame:()=>frame,start:()=>{throw new Error('加载测试失败');}});fixtureState.get('lobby-practice').onclick();

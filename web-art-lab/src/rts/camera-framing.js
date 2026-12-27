@@ -1,6 +1,7 @@
 import {hasValleyCompound,hasCompactValleyCompound} from './valley-base-layout.js';
 import * as T from 'three';
 import {frontierBounds} from './terrain.js';
+import {continentCameraLift} from './four-continents-surface.js';
 
 const ELEVATION=Math.PI*56/180,HOME_DISTANCE=47;
 const recomposedHome=world=>hasCompactValleyCompound(world)||(world?.layoutRevision>=15&&world.spawnLocations?.length<=4);
@@ -27,6 +28,9 @@ function updateZoomBounds(camera,controls,world){
 // Keep the north-facing RTS view independent of the model viewer's orbit.
 function configure(camera,controls,world){
  controls.enableRotate=false;controls.autoRotate=false;controls.enablePan=true;controls.screenSpacePanning=false;
+ const span=Math.max((world?.maxX??0)-(world?.minX??0),(world?.maxZ??0)-(world?.minZ??0));
+ controls.panSpeed=span>=2000?1.65:1.25;
+ controls.zoomSpeed=span>=2000?1.35:1.1;
  updateZoomBounds(camera,controls,world);
  const {elevation,azimuth}=viewAngles(world);controls.minPolarAngle=Math.PI/2-elevation;controls.maxPolarAngle=Math.PI/2-elevation;
  controls.minAzimuthAngle=azimuth;controls.maxAzimuthAngle=azimuth;
@@ -41,7 +45,7 @@ export function frameRTSHome(camera,controls,world,base){
   const recomposed=recomposedHome(world),compact=hasCompactValleyCompound(world);
   controls.target.set(base.x+(recomposed?3:6),0,base.z+(compact?8:recomposed?11:17.5));
   camera.position.copy(controls.target).add(viewOffset(world,compact?45:recomposed?51:55));
-  camera.lookAt(controls.target);controls.update();clampRTSCamera(camera,controls,w);return;
+  camera.lookAt(controls.target);controls.update();clampRTSCamera(camera,controls,world);return;
  }
  // Frame the headquarters, production lane and first resource deposit together.
  // Use actual building extents, rather than unit centers: the headquarters aerial
@@ -53,7 +57,7 @@ export function frameRTSHome(camera,controls,world,base){
  const homeOffset=bridgehead?-Math.sign(base.x)*14:westOutpost?6.5:-3.5;
  controls.target.set(base.x+homeOffset,0,base.z+7.3);
  camera.position.copy(controls.target).add(viewOffset(world,world?.mapId==='jade-valley'?(bridgehead?55:49):HOME_DISTANCE));
- camera.lookAt(controls.target);controls.update();clampRTSCamera(camera,controls,w);
+ camera.lookAt(controls.target);controls.update();clampRTSCamera(camera,controls,world);
 }
 
 export function frameRTSOverview(camera,controls,world){
@@ -61,11 +65,12 @@ export function frameRTSOverview(camera,controls,world){
  const distance=controls.maxDistance;
  controls.target.set((w.minX+w.maxX)/2,0,(w.minZ+w.maxZ)/2);
  camera.position.copy(controls.target).add(viewOffset(world,distance));
- camera.lookAt(controls.target);controls.update();clampRTSCamera(camera,controls,w);
+ camera.lookAt(controls.target);controls.update();clampRTSCamera(camera,controls,world);
 }
 
 export function groundFootprint(camera){
  camera.updateMatrixWorld();const points=[];
+ plane.constant=-(camera.userData.continentFocusY??0);
  for(const [x,y]of corners){ray.setFromCamera(new T.Vector2(x,y),camera);if(ray.ray.intersectPlane(plane,hit))points.push({x:hit.x,z:hit.z});}
  return points;
 }
@@ -77,6 +82,16 @@ export function clampRTSCamera(camera,controls,world){
   if(distance>0)camera.position.copy(controls.target).add(offset.multiplyScalar(Math.max(controls.minDistance,Math.min(controls.maxDistance,distance))/distance));
   controls.update();zoomClamped=true;
  }
+ if(world?.mapId==='four-continents'){
+  const lift=continentCameraLift(world,camera.position,controls.target,camera.position.distanceTo(controls.target),camera.near);
+  const rise=lift-controls.target.y;
+  if(Math.abs(rise)>1e-6){
+   camera.position.y+=rise;
+   controls.target.y=lift;
+   zoomClamped=true;
+  }
+  camera.userData.continentFocusY=lift;
+ }else camera.userData.continentFocusY=0;
  const footprint=groundFootprint(camera);if(footprint.length!==4)return zoomClamped;
  const minX=Math.min(...footprint.map(p=>p.x)),maxX=Math.max(...footprint.map(p=>p.x)),minZ=Math.min(...footprint.map(p=>p.z)),maxZ=Math.max(...footprint.map(p=>p.z));
  // A narrow scenic apron gives context at the map boundary, without allowing

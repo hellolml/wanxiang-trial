@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "texW": 1536,
+  "texH": 1280,
+  "width": 4096,
+  "depth": 3416,
+  "minX": -2048,
+  "minZ": -1708,
+  "minHeight": -20.0,
+  "maxHeight": 94.5975,
+  "droplets": 240000,
+  "thermalIterations": 14,
+  "aoDirections": 8
+}

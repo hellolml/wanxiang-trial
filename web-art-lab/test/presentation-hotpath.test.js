@@ -14,7 +14,7 @@ const projectile=(id,x=0)=>({id,fx:'missile',x,y:1,z:0,vx:10,vy:0,vz:0,age:.1});
 
 test('the controller gives presentation actual elapsed frame time instead of the simulation-style 50ms clamp',()=>{
  const source=readFileSync(new URL('../src/rts/controller.js',import.meta.url),'utf8'),method=source.slice(source.indexOf('update(dt,elapsed=dt,diagnostics=null){'),source.lastIndexOf('}};')+1),received=[];
- const context={disposed:false,sim:{units:[]},running:false,selected:new Set(),pruneSelection,own:()=>true,battle:{update:(_sim,delta)=>received.push(delta)},pendingEvents:[],getSelected:()=>null,blueprint:null,rangeRing:{visible:false},uiTimer:0,render(){},clampRTSCamera(){},world:()=>({}),camera:{},controls:{}};
+ const context={disposed:false,sim:{units:[]},running:false,panKeys:new Set(),selected:new Set(),pruneSelection,own:()=>true,battle:{update:(_sim,delta)=>received.push(delta)},pendingEvents:[],getSelected:()=>null,blueprint:null,rangeRing:{visible:false},uiTimer:0,render(){},clampRTSCamera(){},world:()=>({}),camera:{},controls:{}};
  const update=vm.runInNewContext(`({${method}}).update`,context);update(.05,.12);update(.05,10);update(.05,NaN);assert.deepEqual(received,[.12,.3,.05]);
 });
 

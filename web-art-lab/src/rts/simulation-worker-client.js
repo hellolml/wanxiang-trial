@@ -27,7 +27,9 @@ export class SimulationWorkerClient {
  setRunning(running){return this.request('run',{running:!!running}).then(result=>({...result,sim:this.sim,metrics:this.metrics}));}
  command(type,payload={},team=0){return this.request('command',{commandType:type,payload,team});}
  save(){return this.request('save').then(result=>result.save);}
- saveRecord(savedAt=Date.now()){return this.request('saveRecord',{savedAt}).then(result=>{if(typeof result.record!=='string'||!result.record.length)throw new Error('工作线程返回无效存档记录');return result.record;});}
+ saveText(){return this.request('saveText').then(result=>result.text);}
+ saveSlot(savedAt=Date.now()){return this.request('saveRecord',{savedAt}).then(result=>{if(typeof result.record!=='string'||!result.record.length)throw new Error('工作线程返回无效存档记录');return result;});}
+ saveRecord(savedAt=Date.now()){return this.saveSlot(savedAt).then(result=>result.record);}
  receive(message){
   if(this.disposed)return;if(message?.generation!==this.generation){if(message?.type==='snapshot')this.worker?.postMessage({type:'snapshotAck',generation:message.generation,id:message.id});return;}
   if(message.type==='fatal'){this.fail(new Error(message.error));return;}

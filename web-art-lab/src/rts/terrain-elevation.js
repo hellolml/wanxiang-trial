@@ -1,6 +1,7 @@
 import {startingCompound} from './valley-base-layout.js';
 import {valleyRelief} from './valley-relief.js';
 import {isValleyFord} from './jade-valley.js';
+import {bridgeSurface,FOUR_CONTINENTS,sampleFourContinents} from './four-continents.js';
 import {TERRAIN,terrainAt} from './maps.js';
 export const BRIDGE_HEIGHT=3.2;
 export const BRIDGE_RAMP_LENGTH=12;
@@ -36,7 +37,20 @@ function vertexHeight(field,column,row){
 }
 
 export function terrainSurfaceElevation(world,point){
- if(!world?.terrain)return 0;const f=heightField(world),x=(point.x-f.minX)/f.cell,z=(point.z-f.minZ)/f.cell;
+ if(!world?.terrain)return 0;
+ if(world.mapId==='four-continents'){
+  const tile=terrainAt(world,point);
+  if(tile==='water')return 0;
+  const deck=bridgeSurface(point.x,point.z,tile==='bridge'?6.5:0);
+  if(deck!==null)return deck;
+  const s=sampleFourContinents(point.x,point.z);
+  if(s.platformMask>0.4)return FOUR_CONTINENTS.plainsHeight;
+  // Flat buildable T0 plains & T1 plateau tops stay strictly level for BaseBattle placement (<=0.12m tolerance)
+  if(s.plateauMask>0.998&&s.ridgeMask<0.12)return FOUR_CONTINENTS.highGroundHeight;
+  if(s.plateauMask<0.004&&s.ridgeMask<0.12&&s.height>0.65)return FOUR_CONTINENTS.plainsHeight;
+  return Math.max(0,s.height);
+ }
+ const f=heightField(world),x=(point.x-f.minX)/f.cell,z=(point.z-f.minZ)/f.cell;
  const col=Math.max(0,Math.min(f.cols-1,Math.floor(x))),row=Math.max(0,Math.min(f.rows-1,Math.floor(z))),dx=Math.max(0,Math.min(1,x-col)),dz=Math.max(0,Math.min(1,z-row)),a=vertexHeight(f,col,row)*(1-dx)+vertexHeight(f,col+1,row)*dx,b=vertexHeight(f,col,row+1)*(1-dx)+vertexHeight(f,col+1,row+1)*dx;let height=a*(1-dz)+b*dz;if(height<=0)return 0;for(const platform of f.platformCells.get(row*f.cols+col)??[]){const distance=Math.hypot(point.x-platform.x,point.z-platform.z);if(distance<=platform.radius)return 0;if(distance<platform.radius+platform.falloff)height*=smoothstep((distance-platform.radius)/platform.falloff);}return height;
 }
 

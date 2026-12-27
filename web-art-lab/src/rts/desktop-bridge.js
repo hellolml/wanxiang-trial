@@ -1,9 +1,10 @@
 const ENTRIES=new Set(['lobby','rts','practice','gallery','rooms','arsenal','saves','settings']);
-export function desktopContext(host=globalThis.window){const value=host?.WanxiangDesktop;return value?.integration===1&&ENTRIES.has(value.entry)&&host?.webkit?.messageHandlers?.wanxiang?.postMessage?{entry:value.entry,version:String(value.version??'0.29'),standalone:value.standalone===true}:null;}
+export function desktopContext(host=globalThis.window){const value=host?.WanxiangDesktop;return value?.integration===1&&ENTRIES.has(value.entry)&&(host?.webkit?.messageHandlers?.wanxiang?.postMessage||host?.WanxiangWindows?.postMessage)?{entry:value.entry,version:String(value.version??'0.29'),standalone:value.standalone===true}:null;}
 export function desktopInitialMode(context){return !context||context.entry==='lobby'?'lobby':context?.entry==='arsenal'?'arsenal':['gallery','rooms','saves','settings'].includes(context?.entry)?'gallery':'rts';}
 export function createDesktopBridge({host=globalThis.window,prepareReturn,dispose,onError=()=>{},onReturning=()=>{},timeoutMs=12000}={}){
- const context=desktopContext(host);if(!context)return null;const channel=host.webkit.messageHandlers.wanxiang,pending=new Map();let sequence=0,returning=null,returned=false,ready=false;
+ const context=desktopContext(host);if(!context)return null;const channel=host.WanxiangWindows??host.webkit.messageHandlers.wanxiang,pending=new Map();let sequence=0,returning=null,returned=false,ready=false;
  host.wanxiangNativeResult=(requestId,result)=>{const item=pending.get(requestId);if(!item)return;pending.delete(requestId);clearTimeout(item.timer);if(result?.ok)item.resolve(result);else item.reject(new Error(result?.reason??'原生操作失败'));};
+ channel.onResult?.((requestId,result)=>host.wanxiangNativeResult(requestId,result));
  host.wanxiangPrepareReturn=()=>{
   if(returned)return Promise.resolve(true);if(returning)return returning;
   returning=(async()=>{onReturning(true);try{await prepareReturn();await dispose();for(const item of pending.values()){clearTimeout(item.timer);item.reject(new Error('已返回大厅'));}pending.clear();channel.postMessage({type:'return'});returned=true;return true;}catch(error){onError(error);return false;}finally{if(!returned)onReturning(false);returning=null;}})();return returning;

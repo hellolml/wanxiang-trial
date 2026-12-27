@@ -23,8 +23,7 @@ try{
  for(const entry of ['rts','lobby','gallery','arsenal','saves','rooms','settings','lobby']){
   document.querySelector('#route').textContent=entry;channel.postMessage({type:'route',entry});await delay(150);await visibleFrame();await report({event:'route',entry});
  }
- const hero=await new Promise((resolve,reject)=>{window.wanxiangNativeResult=(id,result)=>{if(id==='hero-smoke')resolve(result);};channel.postMessage({type:'heroAdventure',requestId:'hero-smoke'});setTimeout(()=>reject(Error('Hero callback timeout')),7000);});if(!hero.ok)throw Error(hero.reason);
- await delay(1700);await visibleFrame();await report({event:'hero-return',visible:!document.hidden});
+ if(window.WanxiangDesktop.heroAdventure!==false)throw Error('Expected heroAdventure=false in legion-only build');
  await window.wanxiangPrepareReturn();
 }catch(error){await report({event:'error',message:error.message});}
 </script>`;

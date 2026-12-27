@@ -1,5 +1,6 @@
 import {zoomDistance,zoomPosition,installZoomScrub} from '../src/rts/zoom-control.js';
 import test from 'node:test';
+import {salvageAt,straitMessage} from '../src/rts/strait-ui.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
@@ -193,8 +194,17 @@ test('idle gesture reset after zoom preserves immediate minimap clicks while rea
 });
 
 test('hidden or inactive battles discard presentation events without retaining a background backlog',()=>{
- const context={pendingEvents:[{type:'old'}],document:{hidden:true},isActive:()=>true};vm.createContext(context);vm.runInContext(source.slice(source.indexOf('function queuePresentationEvents('),source.indexOf(' function ensureBattle(')),context);
+ const context={pendingEvents:[{type:'old'}],document:{hidden:true},isActive:()=>true,straitMessage,sim:{},localTeam:0};vm.createContext(context);vm.runInContext(source.slice(source.indexOf('function queuePresentationEvents('),source.indexOf(' function ensureBattle(')),context);
  for(let i=0;i<100;i++)context.queuePresentationEvents(Array.from({length:1000},()=>({type:'shot'})));assert.equal(context.pendingEvents.length,0);context.document.hidden=false;context.queuePresentationEvents([{type:'current'}]);assert.equal(context.pendingEvents.length,1);assert.equal(context.pendingEvents[0].type,'current');context.isActive=()=>false;context.queuePresentationEvents([{type:'offscreen'}]);assert.equal(context.pendingEvents.length,0);
+});
+
+test('only local road closures notify the player and ordinary events still reach presentation',()=>{
+ const notices=[],context={pendingEvents:[],document:{hidden:false},isActive:()=>true,straitMessage,sim:{},localTeam:0,toast:text=>notices.push(text)};
+ vm.createContext(context);vm.runInContext(source.slice(source.indexOf('function queuePresentationEvents('),source.indexOf(' function ensureBattle(')),context);
+ context.queuePresentationEvents([{type:'routeBlocked',team:1}]);assert.equal(notices.length,0);
+ context.queuePresentationEvents([{type:'routeBlocked',team:0},{type:'routeBlocked',team:0},{type:'shot'}]);
+ assert.equal(notices.length,1);assert.match(notices[0],/道路受阻/);
+ assert.equal(context.pendingEvents.length,1);assert.equal(context.pendingEvents[0].type,'shot');
 });
 
 test('network snapshots while hidden do not redraw the DOM and minimap',()=>{
@@ -211,7 +221,7 @@ test('touching an enemy aircraft locks its identity for pursuit instead of order
 });
 
 function targetFixture(){
- const f=battleFixture();f.context.tacticalStatus=tacticalStatus;
+ const f=battleFixture();f.context.tacticalStatus=tacticalStatus;f.context.salvageAt=salvageAt;
  vm.runInContext(source.slice(source.indexOf('async function applyTargetOrder('),source.indexOf(' async function mobileOrder(')),f.context);return f;
 }
 

@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {normalizeServerOrigin} from '../src/rts/network-client.js';
+import {MAX_IMPORT_BYTES} from '../src/rts/checkpoint.js';
 import {createDownloadURLs} from '../src/rts/download-urls.js';
 
 // Execute the actual UI orchestration with a small DOM/transport harness. No
@@ -15,7 +16,7 @@ const panelSource=readFileSync(new URL('../src/rts/session-panel.js',import.meta
 const controllerSource=readFileSync(new URL('../src/rts/controller.js',import.meta.url),'utf8');
 const restartSource=controllerSource.slice(controllerSource.indexOf('async function restartLocal('),controllerSource.indexOf('async function pauseLocal('));
 
-function panelFixture({desktop=null,deferConnect=false,android=false,snapshot=null,androidSave=true,getSave=null,getSaveRecord=null,nativeHost=null}={}){
+function panelFixture({desktop=null,deferConnect=false,android=false,snapshot=null,androidSave=true,getSave=null,getSaveRecord=null,nativeHost=null,slots=null,restore=()=>{}}={}){
  const elements=new Map(),clients=[],networks=[],notices=[],savedFiles=[],storage=new Map();let leaves=0;
  const element=selector=>{if(!elements.has(selector))elements.set(selector,{value:selector==='#room-capacity'?'2':selector==='#room-ai'?'0':selector==='#room-create-difficulty'?'normal':'',open:false,hidden:false,dataset:{},insertAdjacentHTML(){},textContent:'',innerHTML:'',showModal(){this.open=true;},close(){this.open=false;}});return elements.get(selector);};
  class Client {
@@ -27,8 +28,8 @@ function panelFixture({desktop=null,deferConnect=false,android=false,snapshot=nu
   async leave(){this.roomId=null;this.left=true;}
   disconnect(){this.disconnected=true;}
  }
- const context={createAndroidRoomHost:()=>nativeHost,mapSummary,AI_DIFFICULTIES,allianceLabel,allianceColor,isAndroidClient:()=>false,MAPS,DEFAULT_MAP_ID,getMapDefinition,nextMapId:DEFAULT_MAP_ID,nextFogEnabled:true,document:{body:{insertAdjacentHTML(){}},querySelector:element,querySelectorAll:selector=>selector.startsWith('#lobby-current select')?['#room-start','#room-ready','#room-current-mode','#room-current-shared','#room-current-difficulty','#room-add-ai','#room-remove-ai'].map(element):[]},localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)},NetworkClient:Client,normalizeServerOrigin,createDownloadURLs,URL,Blob,saveAndroidFile:async(blob,name)=>{savedFiles.push({blob,name});return androidSave;},serializeBattle:s=>s,deserializeBattle:s=>s};vm.createContext(context);vm.runInContext(panelSource,context);
- const panel=context.createSessionPanel({getSim:()=>snapshot,getSave:getSave??(async()=>snapshot),getSaveRecord,restore(){},onNetwork:(...args)=>networks.push(args),onLeave:()=>leaves++,toast:s=>notices.push(s),desktop,android});
+ const context={MAX_IMPORT_BYTES,indexedDB:slots,createSaveSlots:factory=>factory,createAndroidRoomHost:()=>nativeHost,mapSummary,AI_DIFFICULTIES,allianceLabel,allianceColor,isAndroidClient:()=>false,MAPS,DEFAULT_MAP_ID,getMapDefinition,nextMapId:DEFAULT_MAP_ID,nextFogEnabled:true,document:{body:{insertAdjacentHTML(){}},querySelector:element,querySelectorAll:selector=>selector.startsWith('#lobby-current select')?['#room-start','#room-ready','#room-current-mode','#room-current-shared','#room-current-difficulty','#room-add-ai','#room-remove-ai'].map(element):[]},localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)},NetworkClient:Client,normalizeServerOrigin,createDownloadURLs,URL,Blob,saveAndroidFile:async(blob,name)=>{savedFiles.push({blob,name});return androidSave;},serializeBattle:s=>s,deserializeBattle:s=>s};vm.createContext(context);vm.runInContext(panelSource,context);
+ const panel=context.createSessionPanel({getSim:()=>snapshot,getSave:getSave??(async()=>snapshot),getSaveRecord,restore,onNetwork:(...args)=>networks.push(args),onLeave:()=>leaves++,toast:s=>notices.push(s),desktop,android});
  return{panel,clients,networks,notices,savedFiles,element,storage,context,get leaves(){return leaves;}};
 }
 
@@ -223,3 +224,33 @@ test('a pending difficulty change retains the edited selection, locks setup and 
  test('closing the panel during Android host startup prevents a late room creation',async()=>{
  let finish;const f=panelFixture({android:true,nativeHost:{start:()=>new Promise(resolve=>{finish=()=>resolve({origin:'http://127.0.0.1:19727',urls:[]});}),dispose(){}}});const creating=f.element('#room-create').onclick();f.panel.dispose();finish();await creating;assert.equal(f.clients.length,0);assert.equal(f.panel.online,false);
  });
+
+test('a legacy 50 MB import is read once as worker input and a file beyond the bound is never read',async()=>{
+ const restores=[],f=panelFixture({restore:(view,raw)=>restores.push([view,raw])});
+ let reads=0;
+ const file={size:50_221_235,text:async()=>{reads++;return '{"format":"wanxiang-rts"}';}};
+ const target={value:'sample',files:[file]};
+ f.panel.open('saves');
+ await f.element('#save-file').onchange({target});
+ assert.deepEqual(restores,[[null,'{"format":"wanxiang-rts"}']]);assert.equal(reads,1);
+ assert.equal(target.value,'');assert.equal(f.element('#session-dialog').open,false);
+ f.panel.open('saves');file.size=MAX_IMPORT_BYTES+1;
+ await f.element('#save-file').onchange({target});
+ assert.equal(reads,1);assert.equal(f.element('#session-dialog').open,true);
+ assert.match(f.element('#save-feedback').textContent,/160 MB/);
+ f.panel.dispose();
+});
+
+test('a verified slot does not read a legacy body and a failed automatic write leaves the old save available',async()=>{
+ const reads=[],saved=[],key='wanxiang.rts06.save.0',header={time:120,savedAt:1234,mapId:'four-continents'};
+ const slots={headers:async()=>[header,null,null,null],read:async()=>{throw Error('unexpected read');},
+  write:async(id,h,body)=>{if(id==='auto')throw new Error('disk full');saved.push([id,h,body]);}};
+ const f=panelFixture({slots,snapshot:{time:120},getSaveRecord:async()=>({record:'worker body',header})});
+ f.storage.set(key,'old save');
+ f.context.localStorage.getItem=k=>{reads.push(k);return f.storage.get(k);};
+ f.panel.open('saves');await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(reads.includes(key),false);assert.match(f.element('#save-slots').innerHTML,/沧溟四洲/);
+ assert.equal(await f.panel.save('0'),true);assert.deepEqual(saved,[['0',header,'worker body']]);
+ assert.equal(await f.panel.save('auto',true),false);assert.match(f.notices.at(-1),/自动备份失败/);
+ assert.equal(f.storage.get(key),'old save');f.panel.dispose();
+});

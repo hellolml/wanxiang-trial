@@ -101,7 +101,7 @@ enum HostPolicy {
         return name
     }
     static func injection(entry: RuntimeEntry, standalone: Bool = false) -> String {
-        let payload: [String: Any] = ["entry": entry.rawValue, "version": version, "integration": 1, "standalone": standalone]
+        let payload: [String: Any] = ["entry": entry.rawValue, "version": version, "integration": 1, "standalone": standalone, "heroAdventure": false]
         let json = String(data: try! JSONSerialization.data(withJSONObject: payload, options: [.sortedKeys]), encoding: .utf8)!
         return "Object.defineProperty(window,'WanxiangDesktop',{value:Object.freeze(\(json)),writable:false,configurable:false});"
     }
@@ -135,7 +135,6 @@ final class WanxiangHost: NSObject, NSApplicationDelegate, NSWindowDelegate, WKN
     private var downloads: [ObjectIdentifier: WKDownload] = [:]
     private var startedServer = false
     private var presentationID: String?
-    private var heroProcess: Process?
     private var restartingServer = false
 
     init(configuration: HostConfiguration) { self.configuration = configuration; super.init() }
@@ -148,7 +147,6 @@ final class WanxiangHost: NSObject, NSApplicationDelegate, NSWindowDelegate, WKN
         if configuration.standalone { sequence = 1; open(.lobby) } else { poll() }
     }
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        if let heroProcess, heroProcess.isRunning { NSRunningApplication(processIdentifier: heroProcess.processIdentifier)?.activate(options: [.activateIgnoringOtherApps]); return false }
         showWindow(); return false
     }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
@@ -360,10 +358,6 @@ final class WanxiangHost: NSObject, NSApplicationDelegate, NSWindowDelegate, WKN
     func windowShouldClose(_ sender: NSWindow) -> Bool { requestReturn(); return false }
     private func requestReturn() {
         guard !shuttingDown, !returnPending else { return }
-        if let heroProcess, heroProcess.isRunning {
-            NSRunningApplication(processIdentifier: heroProcess.processIdentifier)?.activate(options: [.activateIgnoringOtherApps])
-            return
-        }
         guard let web = webView, pageReady else {
             if configuration.standalone { shutdown() }
             else if state == .starting { failOpen("启动已取消。") } else { publish(.lobby) }
@@ -409,7 +403,7 @@ final class WanxiangHost: NSObject, NSApplicationDelegate, NSWindowDelegate, WKN
             enableLAN(requestID: requestID)
         case "heroAdventure":
             guard pageReady, !returnPending, let requestID = body["requestId"] as? String, !requestID.isEmpty, requestID.count <= 128 else { return }
-            openHeroAdventure(requestID: requestID)
+            nativeResult(requestID, ["ok": false, "reason": "经典英雄冒险已剥离至独立仓库，当前应用为纯万象军团版。"])
         case "route":
             // A route report is diagnostic only; pages stay in the same WKWebView.
             guard configuration.standalone, pageReady, let name = body["entry"] as? String, RuntimeEntry(rawValue: name) != nil else { return }
@@ -419,35 +413,6 @@ final class WanxiangHost: NSObject, NSApplicationDelegate, NSWindowDelegate, WKN
     }
     private func nativeResult(_ requestID: String, _ result: [String: Any]) {
         webView?.callAsyncJavaScript("if(typeof window.wanxiangNativeResult==='function') window.wanxiangNativeResult(requestId,result);", arguments: ["requestId": requestID, "result": result], in: nil, in: .page, completionHandler: nil)
-    }
-    private func openHeroAdventure(requestID: String) {
-        guard configuration.standalone else { nativeResult(requestID, ["ok": false, "reason": "请从万象试炼大厅进入英雄冒险。"]); return }
-        guard heroProcess == nil else { nativeResult(requestID, ["ok": false, "reason": "英雄冒险已经在运行。"]); return }
-        guard let resources = Bundle.main.resourceURL,
-              let adventure = Bundle(url: resources.appendingPathComponent("HeroAdventure/WanxiangHero.app")),
-              let executable = adventure.executableURL, files.isExecutableFile(atPath: executable.path) else {
-            nativeResult(requestID, ["ok": false, "reason": "此安装包缺少英雄冒险组件，请使用完整的万象试炼应用。"]); return
-        }
-        let process = Process(); process.executableURL = executable
-        process.arguments = ["--", "--hero-adventure"]
-        process.currentDirectoryURL = executable.deletingLastPathComponent()
-        process.terminationHandler = { [weak self] process in DispatchQueue.main.async { self?.heroExited(process) } }
-        do {
-            try process.run(); heroProcess = process
-            nativeResult(requestID, ["ok": true])
-            // This is the one explicit legacy mode, never part of RTS navigation.
-            // Retain both the main window and its WebView so returning restores them.
-            window?.orderOut(nil)
-        } catch { nativeResult(requestID, ["ok": false, "reason": "英雄冒险未能启动：\(error.localizedDescription)"]) }
-    }
-    private func heroExited(_ process: Process) {
-        guard heroProcess === process else { return }; heroProcess = nil
-        guard !shuttingDown else { return }
-        showWindow(); publish(.ready)
-        if process.terminationStatus != 0 {
-            let alert = NSAlert(); alert.messageText = "英雄冒险已退出"; alert.informativeText = "已回到万象大厅。英雄冒险意外退出，已有区域存档保持不变。"
-            if let window { alert.beginSheetModal(for: window) }
-        }
     }
     private func enableLAN(requestID: String) {
         guard let origin = serverOrigin, let token = controlToken, let web = webView else { return }

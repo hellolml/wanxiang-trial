@@ -255,6 +255,10 @@ body.rts-side-controls[data-battle-controls-hidden=true] #mobile-touch-help{disp
 body.rts-side-controls #mobile-touch-help{left:50%;right:auto;bottom:calc(var(--touch-bottom) + 53px);transform:translateX(-50%);width:250px;max-width:calc(100vw - 260px);box-sizing:border-box;font-size:11px;padding:8px 11px;background:#0e2a3df2}
 body.rts-side-controls #mobile-touch-help b{color:#f0dbae}
 body.rts-side-controls #mobile-placement{position:fixed;z-index:14;left:50%;bottom:calc(var(--touch-bottom) + 52px);transform:translateX(-50%);padding:5px 7px 5px 11px;display:flex;gap:9px;align-items:center;max-width:calc(100vw - 236px);border:1px solid #99c6aa;background:#133748f5;color:#e0e8d6;font-size:11px}
+body.rts-side-controls #mobile-port-focus:not([hidden]){display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:3px}
+body.rts-side-controls #mobile-port-focus select{font-size:12px;color:#f4eedb;background:#112837;min-height:37px;max-width:100%;padding:4px}
+body.rts-side-controls #mobile-placement #mobile-port-preview,body.rts-side-controls #mobile-placement #mobile-port-next{min-height:37px;padding:4px 8px}
+body.rts-side-controls #mobile-placement #mobile-port-estimate{color:#f2d89c}
 body.rts-side-controls #mobile-placement button{min-height:44px;color:#1b2934;background:#cbb174;border:1px solid #d4ba78;font-size:11px;padding:5px 10px}
 body.rts-side-controls #mobile-placement>span{flex:1;min-width:0;white-space:normal;line-height:1.4}
 body.rts-side-controls #mobile-placement b,body.rts-side-controls #mobile-placement small{display:block}

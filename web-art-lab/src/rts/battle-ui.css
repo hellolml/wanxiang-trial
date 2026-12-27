@@ -65,6 +65,10 @@ body.rts-active .rts-layout .build-card em{position:absolute;right:7px;top:11px;
 body.rts-active .rts-layout .build-card:disabled{opacity:.5;filter:saturate(.65)}
 body.rts-active .rts-layout .build-card:disabled small{color:#c6b08b}
 body.rts-active .rts-layout #blueprint-actions{position:absolute;bottom:calc(100% + 9px);left:0;right:0;padding:12px;background:#132d42f7;border:1px solid #81bbaa;box-shadow:0 5px 17px #0005}
+body.rts-active #port-focus:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;margin:0 0 8px}
+body.rts-active #port-focus button{padding:4px 6px;min-width:0;white-space:nowrap}
+body.rts-active #port-focus select{min-width:0;color:#e2efed;background:#112837;border:1px solid #71988e;padding:4px}
+body.rts-active #port-estimate{grid-column:1/-1;color:#f2d89c;font-size:11px;line-height:1.45}
 body.rts-active .rts-layout #blueprint-actions>div{display:flex;gap:7px}
 body.rts-active .rts-layout #blueprint-actions button{font-size:11px;padding:7px 12px}
 body.rts-active .rts-layout #placement-help{font-size:11px;color:#c9e5de;line-height:1.6;margin:0 0 9px}
@@ -230,3 +234,49 @@ body.rts-active .rts-layout #rts-orders .control-groups small{color:#bdd8e3;font
 #base-hud.observer-hud>div:not(.base-time){display:none}#base-hud.observer-hud{min-width:160px;width:auto}#base-hud.observer-hud .base-time{border:0}
 
 #campaign-objectives{position:absolute;top:145px;left:20px;z-index:11;width:310px;max-width:calc(100vw - 40px);color:#c8dce1;background:#102838ef;border:1px solid #b19864a0;box-shadow:0 8px 25px #03101b55;font-size:12px}#campaign-objectives[hidden]{display:none!important}#campaign-objectives>summary{padding:11px 13px;cursor:pointer;color:#f0d99f;min-height:20px}#campaign-objectives-body{padding:0 13px 12px;max-height:40vh;overflow:auto}#campaign-objectives ul{padding:0;margin:0;list-style:none}#campaign-objectives li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #68829544}#campaign-objectives li.done{color:#93d9b5}#campaign-objectives p{font-size:11px;line-height:1.6}#campaign-objectives small{color:#d5bb82;font-size:10px}body.mobile-client #campaign-objectives{top:94px;left:var(--touch-left);width:280px;font-size:11px}body.mobile-client #campaign-objectives>summary{min-height:22px;padding:10px 12px}body.mobile-client #campaign-objectives-body{max-height:calc(100svh - 235px)}
+
+/* The two compact strips leave the map interactive and do not push the HUD. */
+#strait-actions,#strait-alert{display:none}
+body.rts-active #strait-alert:not([hidden]),body.rts-active.rts-side-controls:not([data-mobile-drawer]) #strait-actions:not([hidden]){
+ display:flex;align-items:center;justify-content:center;gap:5px;position:fixed;left:50%;transform:translateX(-50%);
+ z-index:12;max-width:calc(100vw - 114px);font:600 12px/1.35 "PingFang SC",sans-serif;letter-spacing:.3px;
+}
+body.rts-active #strait-alert:not([hidden]){
+ top:calc(env(safe-area-inset-top,0px) + 59px);padding:6px 13px;
+ color:#d3ece2;background:#0b252cef;border:1px solid #598788;border-radius:4px;
+ pointer-events:none;text-align:center;
+}
+/* Leave the next command reachable even while its confirmation is fading. */
+body.rts-side-controls.rts-active:not([data-mobile-drawer]):has(#strait-actions:not([hidden])) #toast{
+ top:calc(env(safe-area-inset-top,0px) + 104px);bottom:auto;height:max-content;
+}
+body.rts-active #strait-alert[data-warning=true]{border-color:#e5ac63;color:#ffdaa0;background:#351f13f2}
+body.rts-active #strait-actions{
+ bottom:calc(env(safe-area-inset-bottom,0px) + 59px);flex-direction:column;pointer-events:auto;text-align:center;
+}
+body.rts-active #strait-actions button{
+ font:inherit;letter-spacing:inherit;min-height:38px;padding:8px 16px;border:1px solid #69b9b6;
+ border-radius:4px;background:linear-gradient(#204954f5,#0c2831fa);color:#d6f6ec;
+ box-shadow:0 2px 7px #02191f4d;cursor:pointer;white-space:nowrap;
+}
+body.rts-active #strait-actions button:is([data-quick=bridgeCharge],[data-quick=clearPass]){
+ border-color:#c59458;color:#ffda9e;background:linear-gradient(#53402bfa,#2f261bf5);
+}
+body.rts-active #strait-actions button:disabled{color:#adc1c5;border-color:#587380;background:#16323de6;cursor:default}
+body.rts-active #strait-actions small{color:#f4dfb3;font-size:11px;padding:3px 7px;background:#12242aef;border-radius:3px}
+body.rts-active #strait-actions button:enabled:is(:focus-visible,:hover){filter:brightness(1.25)}
+
+
+/* Four Continents. Keep the march controls in the existing scrollable orders panel. */
+#march-controls[hidden],#march-controls [hidden]{display:none!important}
+#march-controls{border-block:1px solid #72939b40;padding:9px 0;margin:0 0 8px}
+#march-controls .march-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin-bottom:7px}
+#march-controls .march-pair select{min-width:0;min-height:32px;padding:4px 7px;background:#142f40;color:#e5e6d6;border:1px solid #678491;border-radius:3px;font-size:12px}
+#march-controls .march-pair label{display:flex;align-items:center;gap:4px;font-size:11px;white-space:nowrap;color:#c9dfe1}
+#march-pace{width:15px;height:15px;accent-color:#71c6bb;margin:0}
+#march-controls .march-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#march-controls button{font-size:11px;padding:5px 1px;min-height:34px;min-width:0}
+#march-controls #march-detour{width:100%;margin-top:6px;color:#97e2ea}
+#march-summary{display:block;color:#9cdbce;font-size:11px;line-height:1.5;margin-top:6px}
+#march-summary:empty{display:none}
+body.mobile-client #march-controls :is(button,select){min-height:40px}

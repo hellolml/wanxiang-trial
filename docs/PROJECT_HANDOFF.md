@@ -1,6 +1,17 @@
 # 万象军团项目交接记录
 
-更新日期：2026 年 11 月 8 日。此文件记录后续开发所需的目标、决定、实现状态及验证边界，不复制旧聊天或图片。项目根目录为 `/Users/mingliaoli/code/wanxiang-trial`。
+更新日期：2026 年 11 月 14 日。此文件记录后续开发所需的目标、决定、实现状态及验证边界，不复制旧聊天或图片。项目根目录为 `/Users/mingliaoli/code/wanxiang-trial`。
+
+## Windows 10/11 x64 军团版（2026-11-14）
+
+- 用户明确要求 Windows 10/11 的 64 位军团版。新增 `desktop/windows/` Electron 外壳，固定 Electron 45.3.2、Packager 20.3.0，军团内容沿用当前 v0.87 优化后的共享源码；不打包 Godot 旧冒险，Windows 大厅隐藏其入口。原 macOS 构建和 Android APK 保留。
+- 已生成免安装包 `builds/windows/WanxiangLegion-v0.87.0-windows-x64.zip`，207,136,940 字节（197.54 MiB），SHA256 `2295f14db07600a7f5e3f564addff68d7a88b78529524cfacb005266aba24015`。完整解压后双击 `WanxiangLegion.exe`，不能只分发 EXE。未签名，尚未做 Windows 真机运行、显卡或流畅度验证，不能宣称已经通过 Windows 验收。
+- 用户存档与设置保存在 `%APPDATA%\WanxiangLegion`，使用固定本地来源 `http://127.0.0.1:19726`；跨平台存档通过现有导入导出，不自动同步。F11 全屏；关闭窗口先走原有保存/离房/释放流程，失败保留窗口。单实例锁用于重复启动聚焦。
+- 房间服务放在独立 UtilityProcess，控制令牌仅经父子通道传递。网页使用 sandbox/contextIsolation，禁用 Node 集成、外部导航/弹窗及 webview；网络权限只给内置页面，支持新版 Chromium 的 local-network/loopback-network 权限。默认不开放局域网监听，游戏内手动开启后使用 19727，程序不改系统防火墙规则。
+- 新增检查 11/11、原桌面桥接/服务与存档网络回归 28/28 通过，生产网页构建通过。真实服务入口以 Node Worker 适配父通道验证；原生窗口与外壳生命周期由 Electron 替身测试，不代表 Windows UtilityProcess 或 GPU 已实际运行。未运行全项目测试套件，不覆盖历史失败。
+- `tools/build_windows.py` 拒绝覆盖发布 ZIP 与暂存 app；构建说明见 `desktop/windows/README.md`。最终构建与校验在 `work/windows-v087-r3/`，`verification.json` 验证 AMD64 PE、ZIP CRC、所有归档文件、279 个共享网页/服务/源码文件与 5 个外壳文件逐字节一致，以及许可证存在。前两次失败/中间包保留在 `work/windows-v087*`，发布目录只留最终 ZIP 与 SHA256。
+- 本轮已能读取 Git：根目录存在 `.git`，当前基础提交 `c24a38f`。未初始化仓库、提交、清理或覆盖旧包；历史记录中“无 Git”是当时状态。检查未发现适用于本轮目录的 AGENTS.md。本轮未操作手机、安装应用或修改系统设置。
+- 后续 Windows 实机重点：初次部署与移动、WebGL2/Worker、窗口关闭后自动存档、手动导入导出、F11、重复启动、服务异常，以及 Windows 与 Android/macOS 的真实局域网互联。跨平台协议复用不等于这些场景已经验收。
 
 ## 游戏目标
 

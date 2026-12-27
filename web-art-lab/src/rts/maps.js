@@ -1,4 +1,5 @@
 import {JADE_VALLEY,createJadeValley,isValleyFord} from './jade-valley.js';
+import {FOUR_CONTINENTS,createFourContinentsWorld} from './four-continents.js';
 import {EXPANDED_MAPS,createExpandedMapWorld} from './expanded-map-layouts.js';
 // One authoritative tile field drives terrain rendering, navigation, placement,
 // minimaps, saves and multiplayer. Dimensions are metres; cell edges are shared.
@@ -7,6 +8,7 @@ const kinds=['land','water','rock','bridge','lava'];
 const palette=(ground,groundAlt,water,rock,road,vegetation,accent,lava='#e77728')=>({ground,groundAlt,water,rock,road,vegetation,accent,lava});
 export const MAPS=Object.freeze([
  JADE_VALLEY,
+ FOUR_CONTINENTS,
  {id:'jade-plains',name:'翡翠平原',subtitle:'草原 · 多路扩张',description:'开阔草原与中央湖区，沿两翼扩张油田，桥头与坡口决定推进路线。',width:256,depth:224,palette:palette('#537449','#6b8d52','#1d666f','#64745e','#a89c74','#355e3c','#cfb064')},
  {id:'red-canyon',name:'赤沙峡谷',subtitle:'沙漠 · 隘口争夺',description:'赭红岩脊将沙原分成多条通道，争夺峡谷出口与高价值中立油田。',width:288,depth:224,palette:palette('#b28b55','#c9a36a','#236779','#884e35','#d7b980','#69704a','#dda957')},
  {id:'frost-frontier',name:'霜原边境',subtitle:'雪原 · 冰湖包抄',description:'蓝灰冻土与冰湖交错，绕过岩峰分兵包抄，空军可越过地面障碍。',width:256,depth:256,palette:palette('#889ea9','#b7c9ca','#24596f','#526e80','#88988e','#476b6b','#d6bd7c')},
@@ -31,9 +33,11 @@ function naturalTerrain(id,x,z){
  if(id==='ember-basin'){const r=Math.hypot(x*1.05,z);if(r>.36&&r<.49)return TERRAIN.LAVA;if(Math.abs(x)>.58&&Math.abs(x)<.69&&Math.abs(z)<.55)return TERRAIN.ROCK;}
  return TERRAIN.LAND;
 }
-export function createMapWorld(mapId=DEFAULT_MAP_ID,playerCount=2){
+export function mapPlayerLimit(mapId,deployment='classic'){return mapId===FOUR_CONTINENTS.id&&deployment==='encounter'?4:getMapDefinition(mapId)?.maxPlayers??32;}
+export function createMapWorld(mapId=DEFAULT_MAP_ID,playerCount=2,deployment='classic'){
  const definition=getMapDefinition(mapId);if(!definition)throw new Error('未知地图');if(!Number.isInteger(playerCount)||playerCount<2||playerCount>32)throw new Error('玩家数量须为 2—32');
  if(mapId==='jade-valley')return createJadeValley(playerCount);
+ if(mapId==='four-continents')return createFourContinentsWorld(playerCount,deployment);
  if(definition.generation===2)return createExpandedMapWorld(definition,playerCount,{buildableGround,terrainNear});
  const width=playerCount>16?512:playerCount>8?448:playerCount>4?Math.max(384,definition.width):definition.width,depth=playerCount>16?384:playerCount>8?352:playerCount>4?Math.max(288,definition.depth):definition.depth;
  const cellSize=4,cols=width/cellSize,rows=depth/cellSize,world={mapId,topologyVersion:1,minX:-width/2,maxX:width/2,minZ:-depth/2,maxZ:depth/2,cellSize,cols,rows,palette:{...definition.palette},terrain:[],spawnLocations:[],roads:[]};
@@ -61,7 +65,7 @@ export function createMapWorld(mapId=DEFAULT_MAP_ID,playerCount=2){
  return world;
 }
 export function terrainAt(world,p){if(!world?.terrain)return p.z<(world?.coastZ??-11.5)?'water':'land';const col=Math.floor((p.x-world.minX)/world.cellSize),row=Math.floor((p.z-world.minZ)/world.cellSize);if(col<0||row<0||col>=world.cols||row>=world.rows)return 'outside';return kinds[world.terrain[row*world.cols+col]]??'rock';}
-const tilePassable=(tile,mobility)=>mobility==='air'||mobility==='flying'||(mobility==='naval'?tile===TERRAIN.WATER||tile===TERRAIN.BRIDGE:mobility==='hover'?tile===TERRAIN.LAND||tile===TERRAIN.WATER||tile===TERRAIN.BRIDGE:tile===TERRAIN.LAND||tile===TERRAIN.BRIDGE);
+export const tilePassable=(tile,mobility)=>mobility==='air'||mobility==='flying'||(mobility==='naval'?tile===TERRAIN.WATER||tile===TERRAIN.BRIDGE:mobility==='hover'?tile===TERRAIN.LAND||tile===TERRAIN.WATER||tile===TERRAIN.BRIDGE:tile===TERRAIN.LAND||tile===TERRAIN.BRIDGE);
 const cellPassable=(world,col,row,mobility)=>{
  const tile=world.terrain[row*world.cols+col];
  if(mobility==='naval'&&tile===TERRAIN.BRIDGE&&isValleyFord(world,world.minZ+(row+.5)*world.cellSize))return false;

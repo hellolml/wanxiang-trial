@@ -2,7 +2,7 @@
 // This keeps coastlines, mountain barriers and crossings identical to pathfinding.
 export function terrainRectangles(world){
  const {cols,rows,cellSize,terrain,minX,minZ}=world,rectangles=[],active=new Map();
- if(!cols||!rows||!cellSize||!Array.isArray(terrain))return rectangles;
+ if(!cols||!rows||!cellSize||!(Array.isArray(terrain)||terrain instanceof Uint8Array))return rectangles;
  for(let row=0;row<rows;row++){
   const next=new Map();
   for(let col=0;col<cols;){const value=terrain[row*cols+col],start=col;while(col<cols&&terrain[row*cols+col]===value)col++;

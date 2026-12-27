@@ -1,11 +1,13 @@
 import * as T from 'three';
 import {terrainAt} from '../rts/maps.js';
 import {unitSurfaceHeight} from '../rts/unit-surface.js';
+import {visibleGround} from '../rts/four-continents-surface.js';
 
 const local=new T.Vector3(),inverse=new T.Matrix4(),up=new T.Vector3(0,1,0),normal=new T.Vector3(),yaw=new T.Quaternion(),slope=new T.Quaternion(),sample={x:0,z:0};
 export const usesGroundContact=definition=>!definition.structure&&definition.mobility==='ground';
 export function cachedGroundPose(world,unit,contact,size,map='frontier',result){
- const cached=result?.surfaceCache,terrain=world?.terrain,heading=unit.heading??0,version=world?.topologyVersion,revision=world?.layoutRevision;
+ // The Blender terrain can finish loading under a stationary unit.
+ const cached=result?.surfaceCache,terrain=visibleGround(world)??world?.terrain,heading=unit.heading??0,version=world?.topologyVersion,revision=world?.layoutRevision;
  if(cached&&cached.world===world&&cached.terrain===terrain&&cached.version===version&&cached.revision===revision&&cached.map===map&&cached.x===unit.x&&cached.z===unit.z&&cached.heading===heading&&cached.size===size&&cached.minY===contact.minY&&cached.left===contact.left&&cached.right===contact.right&&cached.back===contact.back&&cached.front===contact.front)return result;
  const pose=groundPose(world,unit,contact,size,map,result),cache=cached??{};
  cache.world=world;cache.terrain=terrain;cache.version=version;cache.revision=revision;cache.map=map;cache.x=unit.x;cache.z=unit.z;cache.heading=heading;cache.size=size;cache.minY=contact.minY;cache.left=contact.left;cache.right=contact.right;cache.back=contact.back;cache.front=contact.front;pose.surfaceCache=cache;return pose;

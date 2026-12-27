@@ -21,6 +21,7 @@ import {detailValleyDeck} from './valley-bridge-material.js';
 import {createValleyWater,updateValleyWater} from './valley-water.js';
 import {valleyCliffs,featherRoadMaterial} from './valley-surfaces.js';
 import {addJadeValleyArt} from './jade-valley-art.js';
+import {createFourContinentsFrontier} from './four-continents-scene.js';
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {box,cylinder,mesh,consolidate} from '../geometry.js';
@@ -115,8 +116,9 @@ function triangleHeight(triangle,p){const [a,b,c]=triangle,area=(b.x-a.x)*(c.z-a
 function depthLayer(material,layer){material.polygonOffset=true;material.polygonOffsetFactor=-layer;material.polygonOffsetUnits=-layer*2;return material;}
 const segmentDistance=(point,road)=>{const dx=road.x2-road.x1,dz=road.z2-road.z1,len=dx*dx+dz*dz,t=len?Math.max(0,Math.min(1,((point.x-road.x1)*dx+(point.z-road.z1)*dz)/len)):0;return Math.hypot(point.x-road.x1-t*dx,point.z-road.z1-t*dz);};
 
-export function makeFrontier(world){
+export function makeFrontier(world,mobileQuality=null){
  if(!world?.terrain)return makeLegacyFrontier(world);
+ if(world.mapId==='four-continents')return createFourContinentsFrontier(world,mobileQuality);
  const root=new T.Group(),{width,depth}=worldDimensions(world),p=world.palette,snow=world.biome==='snow'||world.mapId==='frost-frontier',desert=world.biome==='desert'||world.mapId==='red-canyon',volcanic=world.biome==='volcanic'||world.mapId==='ember-basin';
  root.name='FrontierTerrain';root.userData.world={mapId:world.mapId,minX:world.minX,maxX:world.maxX,minZ:world.minZ,maxZ:world.maxZ};root.userData.surfaceStyle='wanxiang-biome-terrain';root.userData.topologyVersion=world.topologyVersion;
  const materials={ground:biomeMaterial('Ground',p.ground,{pattern:snow?'snow':desert?'sand':volcanic?'rock':'soil'}),alternate:biomeMaterial('GroundVariation',p.groundAlt,{pattern:'meadow'}),road:biomeMaterial('StoneSupplyRoad',p.road,{pattern:'paving'}),water:biomeMaterial('JadeWater',p.water,{pattern:'water',roughness:.32,metalness:.18}),rock:biomeMaterial('RockBarrier',p.rock,{pattern:'rock'}),lava:biomeMaterial('LavaRift',p.lava??'#ce6127',{pattern:'lava',roughness:.65,emissive:p.lava??'#ce6127'}),metal:new T.MeshStandardMaterial({color:p.accent,roughness:.61,metalness:.35}),dark:new T.MeshStandardMaterial({color:'#223d43',roughness:.78}),leaf:new T.MeshStandardMaterial({color:p.vegetation,roughness:1}),leafTip:new T.MeshStandardMaterial({color:snow?'#8facb7':p.groundAlt,roughness:1}),trunk:new T.MeshStandardMaterial({color:desert?'#675039':'#4c4940',roughness:1})};

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {buildDockMarkup,selectionDockMarkup,battlefieldMarkup,missionGuidance} from '../src/rts/battle-ui.js';
+import {DEFAULT_MAP_ID,getMapDefinition,mapPlayerLimit} from '../src/rts/maps.js';
 import {BaseBattle} from '../src/rts/base-battle.js';
 import {buildDeploymentAllianceIds,resizeDeploymentAlliances} from '../src/rts/alliances.js';
 
@@ -32,10 +33,11 @@ test('construction progress and engineer assignment stay outside the production/
 });
 
 const source=readFileSync(new URL('../src/rts/controller.js',import.meta.url),'utf8');
-const startSource=source.slice(source.indexOf('async function start(options='),source.indexOf('async function restartLocal('));
+const startSource=source.slice(source.indexOf('function setOpponentLimit('),source.indexOf('async function install('))
+ +source.slice(source.indexOf('async function start(options='),source.indexOf('async function restartLocal('));
 function startFixture({sim=null,saved=true,pending=false,online=false}={}){
- const calls=[],elements=new Map([['#base-opponent',{value:'1'}]]);
- const context={buildDeploymentAllianceIds,resizeDeploymentAlliances,sim,disposed:false,running:false,workerBusy:pending,pendingInitialization:null,$:id=>elements.get(id),toast:text=>calls.push(['toast',text]),render(){},session:{online,open(tab){calls.push(['open',tab]);},async save(id,quiet){calls.push(['save',id,quiet]);return saved;}},worker:{async setRunning(value){calls.push(['run',value]);}},async pauseLocal(){context.running=false;calls.push(['pause']);},async reset(){const count=Number(elements.get('#base-opponent').value);context.sim={time:0,ai:count>0,aiTeams:Array.from({length:count},(_,i)=>i+1)};context.workerBusy=false;calls.push(['reset',count]);return true;}};
+ const calls=[],elements=new Map([['#base-opponent',{value:'1',options:Array.from({length:32},(_,value)=>({value}))}]]);
+ const context={getMapDefinition,mapPlayerLimit,nextMapId:DEFAULT_MAP_ID,nextDeployment:'classic',buildDeploymentAllianceIds,resizeDeploymentAlliances,sim,disposed:false,running:false,workerBusy:pending,pendingInitialization:null,$:id=>elements.get(id),toast:text=>calls.push(['toast',text]),render(){},session:{online,open(tab){calls.push(['open',tab]);},async save(id,quiet){calls.push(['save',id,quiet]);return saved;}},worker:{async setRunning(value){calls.push(['run',value]);}},async pauseLocal(){context.running=false;calls.push(['pause']);},async reset(){const count=Number(elements.get('#base-opponent').value);context.sim={time:0,ai:count>0,aiTeams:Array.from({length:count},(_,i)=>i+1)};context.workerBusy=false;calls.push(['reset',count]);return true;}};
  vm.createContext(context);vm.runInContext(startSource,context);
  return{context,calls,elements,start:options=>context.start(options)};
 }

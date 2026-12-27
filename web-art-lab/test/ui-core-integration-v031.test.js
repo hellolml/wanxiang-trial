@@ -6,7 +6,7 @@ import {SimulationWorkerRuntime} from '../src/rts/simulation-worker-runtime.js';
 import {WorkerViewDecoder} from '../src/rts/worker-view.js';
 import {groupMembers,ORDER_NAMES} from '../src/rts/command-intent.js';
 import {CAMPAIGNS} from '../src/rts/campaign.js';
-import {DEFAULT_MAP_ID,getMapDefinition} from '../src/rts/maps.js';
+import {DEFAULT_MAP_ID,getMapDefinition,mapPlayerLimit} from '../src/rts/maps.js';
 import {serializeBattle} from '../src/rts/serialization.js';
 import {missionGuidance} from '../src/rts/battle-ui.js';
 import {minimapToWorld} from '../src/rts/minimap-terrain.js';
@@ -33,8 +33,8 @@ test('real worker snapshots expose allied control, queued orders and groups, and
 
 const controller=readFileSync(new URL('../src/rts/controller.js',import.meta.url),'utf8');
 function startupHarness(){
- const h=workerHarness(),elements=new Map([['#base-opponent',{value:'1'}],['#base-opening',{value:'outpost'}]]),calls=[];
- const context={CAMPAIGNS,DEFAULT_MAP_ID,getMapDefinition,serializeBattle,buildDeploymentAllianceIds,resizeDeploymentAlliances,sim:null,disposed:false,localEpoch:0,localTeam:0,running:false,workerBusy:false,workerNeedsReset:false,pendingEvents:[],workerMetrics:null,nextMapId:DEFAULT_MAP_ID,nextFogEnabled:true,nextCampaignId:null,nextDifficulty:'normal',nextTeamMode:'ffa',nextAllianceIds:null,pendingInitialization:null,cancel(){},render(){},toast:message=>calls.push(['toast',message]),$:id=>elements.get(id),session:{online:false,async save(){calls.push(['save']);return true;}}};
+ const h=workerHarness(),elements=new Map([['#base-opponent',{value:'1',options:Array.from({length:32},(_,value)=>({value}))}],['#base-opening',{value:'outpost'}]]),calls=[];
+ const context={CAMPAIGNS,DEFAULT_MAP_ID,getMapDefinition,mapPlayerLimit,nextDeployment:'classic',serializeBattle,buildDeploymentAllianceIds,resizeDeploymentAlliances,sim:null,disposed:false,localEpoch:0,localTeam:0,running:false,workerBusy:false,workerNeedsReset:false,pendingEvents:[],workerMetrics:null,nextMapId:DEFAULT_MAP_ID,nextFogEnabled:true,nextCampaignId:null,nextDifficulty:'normal',nextTeamMode:'ffa',nextAllianceIds:null,pendingInitialization:null,cancel(){},render(){},toast:message=>calls.push(['toast',message]),$:id=>elements.get(id),session:{online:false,async save(){calls.push(['save']);return true;}}};
  const client={async reset(options){calls.push(['reset',structuredClone(options)]);h.send('reset',{options});context.sim=h.view;},async load(save){h.send('load',{save});context.sim=h.view;},async setRunning(value){calls.push(['run',value]);h.send('run',{running:value});context.sim=h.view;}};
  context.worker=client;context.ensureWorker=()=>client;vm.createContext(context);vm.runInContext(controller.slice(controller.indexOf('async function replaceLocal('),controller.indexOf('function all(){')),context);
  return{h,context,elements,calls};
@@ -49,7 +49,7 @@ test('actual fresh-start controller passes difficulty, team rules and campaign s
 });
 
 test('spectator controller blocks commands before contacting either network or local authority',async()=>{
- let contacted=false;const context={session:{online:true,playing:true,async command(){contacted=true;}},localTeam:null,workerBusy:false,worker:{async command(){contacted=true;}},toast(){},audio:{play(){}},controls:{target:{}},render(){},uiKey:''};vm.createContext(context);vm.runInContext(controller.slice(controller.indexOf('async function issue('),controller.indexOf('function cancel(){')),context);
+ let contacted=false;const context={disposed:false,localEpoch:0,session:{online:true,playing:true,async command(){contacted=true;}},localTeam:null,workerBusy:false,worker:{async command(){contacted=true;}},toast(){},audio:{play(){}},controls:{target:{}},render(){},uiKey:''};vm.createContext(context);vm.runInContext(controller.slice(controller.indexOf('async function issue('),controller.indexOf('function cancel(){')),context);
  assert.equal((await context.issue('move',{ids:[1],point:{x:0,z:0}})).ok,false);assert.equal(contacted,false);
 });
 
@@ -70,6 +70,24 @@ test('all 32 deployment seats and eight alliances reach world-map simulation wit
  assert.equal(f.h.runtime.sim.mapId,'world-frontiers');assert.equal(f.h.runtime.sim.fogEnabled,false);
 });
 
+test('island deployments preserve the selected layout through worker reset, save and restart',async()=>{
+ const f=startupHarness(),mapId='four-continents',selection=f.elements.get('#base-opponent');
+ for(const [deployment,limit] of [['encounter',4],['classic',16]]){
+  assert.equal(await f.context.start({fresh:true,mapId,deployment,opponents:limit-1}),true);
+  const initial=f.h.runtime.sim;
+  assert.equal(initial.world.deployment,deployment);
+  assert.equal(selection.options[limit].disabled,true);assert.equal(selection.options[limit-1].disabled,false);
+  await assert.rejects(f.context.start({fresh:true,mapId,deployment,opponents:limit}),/最多支持/);
+  assert.equal(f.h.runtime.sim,initial);
+  await f.context.install(initial,f.h.send('save').save);
+  assert.equal(await f.context.restartLocal(),true);
+  assert.equal(f.h.runtime.sim.playerCount,limit);
+  assert.deepEqual(f.h.runtime.sim.spawnLocations,initial.spawnLocations);
+ }
+ assert.equal(await f.context.start({fresh:true,mapId:'world-frontiers',opponents:31}),true);
+ assert.equal(selection.options[31].disabled,false);
+});
+
 test('invalid deployment counts or one-alliance matches cannot replace the current battle',async()=>{
  const f=startupHarness();await f.context.start({fresh:true,opponents:1,mapId:'jade-plains'});const original=f.h.runtime.sim;
  for(const opponents of [-1,32,1.5])await assert.rejects(f.context.start({fresh:true,opponents}),/0—31/);
@@ -77,12 +95,12 @@ test('invalid deployment counts or one-alliance matches cannot replace the curre
  assert.equal(f.h.runtime.sim,original);assert.equal(f.calls.filter(c=>c[0]==='save').length,0);
 });
 
-test('Shift target orders from the actual minimap handler append instead of replacing the existing route',()=>{
+test('Shift target orders from the actual minimap handler append instead of replacing the existing route',async()=>{
  const h=workerHarness();h.send('reset',{options:{ai:false,mapId:'legacy-frontier',fogEnabled:false}});const unit=h.runtime.sim.units.find(u=>u.team===0&&u.kind==='scout');h.send('command',{commandType:'move',payload:{ids:[unit.id],point:{x:-10,z:0}}});
  const canvas={getBoundingClientRect:()=>({left:0,top:0,width:100,height:100}),addEventListener(){}};
  const context={minimapToWorld,$:()=>canvas,touchBattleActive:()=>true,world:()=>h.runtime.sim.world,queueOrders:false,targetOrder:{type:'attackMove',payload:{ids:[unit.id]}},selected:new Set([unit.id]),ORDER_NAMES,cancel(){context.targetOrder=null;},panTo(){},clampRTSCamera(){},createRTSTouchInput:()=>({}),issue:(type,payload)=>h.send('command',{commandType:type,payload}),minimapInput:null};vm.createContext(context);vm.runInContext(controller.slice(controller.indexOf("const minimapCanvas=$("),controller.indexOf('function hitAt(')),context);
- canvas.onclick({clientX:50,clientY:50,shiftKey:true,pointerType:'mouse'});assert.deepEqual(h.runtime.sim.units.find(u=>u.id===unit.id).orderQueue.map(o=>o.type),['move','attackMove']);assert.ok(context.targetOrder,'Shift keeps target mode available for additional waypoints');
- canvas.onclick({clientX:60,clientY:55,shiftKey:false,pointerType:'mouse'});assert.deepEqual(h.runtime.sim.units.find(u=>u.id===unit.id).orderQueue.map(o=>o.type),['attackMove']);assert.equal(context.targetOrder,null);
+ await canvas.onclick({clientX:50,clientY:50,shiftKey:true,pointerType:'mouse'});assert.deepEqual(h.runtime.sim.units.find(u=>u.id===unit.id).orderQueue.map(o=>o.type),['move','attackMove']);assert.ok(context.targetOrder,'Shift keeps target mode available for additional waypoints');
+ await canvas.onclick({clientX:60,clientY:55,shiftKey:false,pointerType:'mouse'});assert.deepEqual(h.runtime.sim.units.find(u=>u.id===unit.id).orderQueue.map(o=>o.type),['attackMove']);assert.equal(context.targetOrder,null);
 });
 
 test('worker-backed practice guidance remains distinct from a live AI skirmish',()=>{

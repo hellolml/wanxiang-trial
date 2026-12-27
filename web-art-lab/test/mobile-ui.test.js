@@ -14,6 +14,27 @@ function fixture({mobile=true,battle=true}={}){
  const context={hudIcon,document,setTimeout:()=>1,clearTimeout(){},MutationObserver:class{constructor(fn){this.fn=fn;observer=this;}observe(){}disconnect(){this.disconnected=true;}}};vm.createContext(context);vm.runInContext(source,context);const ui=context.createMobileUI();
  return{ui,root,classes,element,buttons,emit:(type,detail)=>listeners.get(type)?.({detail}),changed:()=>observer.fn(),get observer(){return observer;},get insertions(){return insertions;},set modal(value){modal=value;},listeners};
 }
+test('mobile port choices and previews only forward selection until a build is confirmed',()=>{
+ const f=fixture(),button=f.element('#mobile-port-next'),select=f.element('#mobile-port-objective');
+ const send=(count,pending=false)=>f.emit('wanxiang:mobile-selection',{mode:'build',buildName:'船坞',buildFeedback:{pending,port:{preference:'best',count,estimate:'约 40 秒出艇 · 1/'+count}}});
+ f.element('#port-objective').onchange=()=>{};
+ send(3);
+ assert.equal(f.element('#mobile-port-focus').hidden,false);
+ assert.equal(f.element('#mobile-port-estimate').textContent,'约 40 秒出艇 · 1/3');
+ assert.equal(select.value,'best');
+ select.onchange({target:{value:'south'}});
+ assert.equal(f.element('#port-objective').value,'south');
+ assert.equal(button.disabled,false);
+ button.click();
+ assert.equal(f.element('#port-next').clicks,1);
+ assert.equal(f.element('#build-suggested').clicks,0);
+ send(1);
+ assert.equal(button.disabled,true);
+ send(4,true);
+ assert.ok(select.disabled&&button.disabled&&f.element('#mobile-port-preview').disabled);
+ f.emit('wanxiang:mobile-selection',{mode:'build',buildName:'兵营'});
+ assert.equal(f.element('#mobile-port-focus').hidden,true);
+});
 test('desktop shares optional side panels and reveals factory commands only when selection changes',()=>{const f=fixture({mobile:false});assert.equal(f.insertions,1);assert.ok(f.classes.has('rts-side-controls'));f.emit('wanxiang:mobile-selection',{id:2,structure:true,count:1,name:'陆军工厂'});assert.equal(f.root.dataset.mobileDrawer,'command');f.element('command').click();assert.equal(f.root.dataset.mobileDrawer,undefined);f.emit('wanxiang:mobile-selection',{id:2,structure:true,count:1,name:'陆军工厂'});assert.equal(f.root.dataset.mobileDrawer,undefined,'background refresh does not reopen a dismissed drawer');f.emit('wanxiang:mobile-selection',{id:3,structure:false,count:1,name:'轻型坦克',prompt:'点地面移动 · 点敌军追击'});assert.equal(f.element('#mobile-selection-hint').textContent,'右键移动 · 右键攻击');f.ui.dispose();assert.equal(f.classes.has('rts-side-controls'),false);assert.equal(f.listeners.size,0);});
 test('mobile drawers are mutually exclusive and structure selection reveals real command panel',()=>{
  const f=fixture();f.element('build').click();assert.equal(f.root.dataset.mobileDrawer,'build');assert.equal(f.element('build').attrs['aria-expanded'],'true');

@@ -51,8 +51,16 @@ function dustBed(parent,material,rx,rz){
  const m=new T.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:1});const bed=mesh(parent,g,m);bed.castShadow=false;
 }
 
+// Instanced battle views need only a transform and resource identity per site.
+export function oilAnchor(point){
+ const root=new T.Group();
+ root.name=`OilPad_${point.id}`;root.userData.resourceId=point.id;root.userData.artRevision=15;
+ root.position.set(point.x,0,point.z);
+ return root;
+}
+
 export function makeOilPad(point,world=null){
- const root=new T.Group(),ground=new T.Group(),hardware=new T.Group();root.name=`OilPad_${point.id}`;root.userData.resourceId=point.id;root.userData.artRevision=15;root.position.set(point.x,0,point.z);
+ const root=oilAnchor(point),ground=new T.Group(),hardware=new T.Group();
  const concrete=paint('#807e69'),dirt=paint(resourceSoil(world)),stone=paint(resourceStone(world,'#737764')),steel=paint('#526252'),dark=paint('#293a34'),warning=paint('#bf7834'),rust=paint('#855b38');
  dustBed(ground,dirt,1.42,1.28);
  box(ground,[1.40,.09,1.20],concrete,[0,.05,0],.06);
@@ -73,13 +81,28 @@ export function makeOilPad(point,world=null){
  for(const m of [concrete,dirt,stone,steel,dark,warning,rust])m.dispose();return root;
 }
 
+export function crystalAnchor(node,world=null){
+ const root=new T.Group(),ore=new T.Group();
+ root.name=`Crystal_${node.id??`${node.x}_${node.z}`}`;
+ root.position.set(node.x,0,node.z);root.rotation.y=hash(node.x,0,node.z)*Math.PI*2;
+ root.scale.setScalar(world?.mapId==='four-continents'?1.32:.82);
+ root.userData.artRevision=15;
+ ore.name='RemainingCrystal';
+ root.userData.ore=ore;
+ return root;
+}
+
 export function makeCrystalDeposit(node,world=null){
- const root=new T.Group(),bed=new T.Group(),ore=new T.Group();root.name=`Crystal_${node.id??`${node.x}_${node.z}`}`;root.position.set(node.x,0,node.z);root.rotation.y=hash(node.x,0,node.z)*Math.PI*2;root.scale.setScalar(.82);root.userData.artRevision=15;
+ const root=crystalAnchor(node,world),bed=new T.Group(),ore=root.userData.ore;
  const earth=paint(resourceSoil(world)),stone=paint(resourceStone(world,'#687367')),darkStone=paint(resourceStone(world,'#515c51').clone().multiplyScalar(.81)),mineral=paint('#579c84'),mineralLight=paint('#8dc4ae');
+ const large=world?.mapId==='four-continents';
+ if(large){
+  mineral.color.set('#25b5ae');
+  mineralLight.color.set('#95efe2');
+ }
  dustBed(bed,earth,1.45,1.18);
  for(let i=0;i<6;i++){const a=i*2.399;boulder(bed,i%2?stone:darkStone,[Math.sin(a)*(.37+i*.09),.16+(i%2)*.11,Math.cos(a)*(.34+i*.08)],[.45+(i%3)*.11,.30+(i%2)*.33,.42+(i%2)*.17],i+9);}
  for(let i=0;i<11;i++){const a=i*2.399;boulder(bed,stone,[Math.sin(a)*1.11,.04,Math.cos(a)*.89],[.10,.10,.14],i+20);}
- ore.name='RemainingCrystal';
  for(let i=0;i<7;i++){
   const a=i*2.399,r=.27+(i%3)*.11,h=.42+(i%3)*.18,vertices=[],indices=[],sides=6;
   // Irregular hexagonal crystal with a short pointed termination and darker base.
@@ -88,9 +111,14 @@ export function makeCrystalDeposit(node,world=null){
   for(let j=1;j<5;j++)indices.push(12,12+j+1,12+j);
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));g.setIndex(indices);g.computeVertexNormals();
   const shard=mesh(ore,g,i%3===0?mineralLight:mineral,[Math.sin(a)*r,.34,Math.cos(a)*r],[Math.cos(a)*.22,a,Math.sin(a)*.26]);shard.scale.setScalar(.88+(i%2)*.18);
+  if(large){
+   shard.scale.multiply(new T.Vector3(1.36,1.55+(i%3)*.27,1.36));
+   shard.rotation.x*=1.55;shard.rotation.z*=-1.55;
+  }
  }
  // Exposed veins climb the host stone instead of floating luminous blocks.
  for(let i=0;i<4;i++){const a=i*1.7;box(ore,[.055,.026,.44],mineral,[Math.sin(a)*.49,.58+(i%2)*.14,Math.cos(a)*.36],.009,[.35,a,.18]);}
- bakeSurface(bed,'OreHostRock',{roughness:.98});bakeSurface(ore,'MineralVeins',{metalness:.20,roughness:.48});root.add(...[...bed.children],ore);root.userData.ore=ore;
+ bakeSurface(bed,'OreHostRock',{roughness:.98});bakeSurface(ore,'MineralVeins',{metalness:.20,roughness:.48});root.add(...[...bed.children],ore);
+ if(large)ore.children[0].material.emissive.set('#145058');
  for(const m of [earth,stone,darkStone,mineral,mineralLight])m.dispose();return root;
 }

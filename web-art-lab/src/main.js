@@ -1,14 +1,10 @@
 import {BattleMusic} from './rts/battle-music.js';
 import {installAudioVisibility} from './rts/audio-lifecycle.js';
 import {createFrameLimiter} from './rts/frame-limiter.js';
-import {battleFrameLimit,createShadowCadence} from './rts/battle-render-budget.js';
+import {battleFrameLimit,battleModelQuality,createShadowCadence} from './rts/battle-render-budget.js';
 import {createAdaptiveResolution} from './rts/adaptive-resolution.js';
 import {PerformanceDiagnostics} from './rts/performance-diagnostics.js';
 import {exportPerformanceReport} from './rts/performance-report.js';
-import './style.css';
-import {installDialogDismiss} from './rts/dialog-dismiss.js';
-import './legion-shell.css';
-import {createCommandLobby} from './rts/command-lobby.js';
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -17,7 +13,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import {createSceneTarget,createEdgePass,resizeEdgePass,sceneTextureType} from './rts/render-quality.js';
+import {createSceneTarget,createEdgePass,resizeEdgePass,sceneTextureType,createMobileOutput,selectBattleOutput} from './rts/render-quality.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { V,mesh } from './geometry.js';
@@ -35,23 +31,13 @@ import {REFITS,statsFor} from './rts/definitions.js';
 import {createArsenalMode} from './rts/arsenal-ui.js';
 import {createLegionSettings,loadSettings,saveSettings,applyRenderSettings,renderProfile,MOBILE_GRAPHICS_PROFILES} from './rts/legion-settings.js';
 import {createDownloadURLs} from './rts/download-urls.js';
-import {createDesktopBridge,desktopContext,desktopInitialMode} from './rts/desktop-bridge.js';
-import {isAndroidClient,isMobileClient,configureViewportSafeArea} from './rts/mobile-platform.js';
-import './rts/viewport-safe-area.css';
-import {createAndroidBridge} from './rts/android-bridge.js';
+import {desktopInitialMode} from './rts/desktop-bridge.js';
 import {createMobileUI} from './rts/mobile-ui.js';
-import './command-refinement.css';
-import './mobile-refinement.css';
-import './command-glass.css';
-import './tactical-command.css';
-import './rts/reference-hud.css';
-import './rts/command-design-v2.css';
-import './rts/room-lobby.css';
-document.body.dataset.uiTheme='tactical';
+
+export function createGameRuntime({commandLobby,desktopBridge,desktop,mobile,android,toast}){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const mobile=isMobileClient(window),android=isAndroidClient(window);document.body.classList.toggle('mobile-client',mobile);configureViewportSafeArea(document,window);
-const desktop=desktopContext(window),downloadURLs=createDownloadURLs({desktop:!!desktop});let desktopBridge=null,graphicsDisposed=false,commandLobby=null,androidBridge=null,mobileUI=null;
-document.body.append($('#toast'));
+const downloadURLs=createDownloadURLs({desktop:!!desktop});
+let graphicsDisposed=false,mobileUI=null;
 const view=$('#viewport'),status=$('#render-status');let legionSettings=loadSettings();try{saveSettings(legionSettings);}catch{}
 let renderer;
 try {renderer=new T.WebGLRenderer({antialias:!mobile,alpha:false,powerPreference:mobile?'low-power':'high-performance'});}
@@ -68,11 +54,22 @@ const rim=new T.DirectionalLight('#eaffee',1.5);rim.position.set(5,5,-6);scene.a
 const hdrSupported=sceneTextureType(renderer)===T.HalfFloatType;let env=null;
 if(hdrSupported){const pmrem=new T.PMREMGenerator(renderer),room=new RoomEnvironment();env=pmrem.fromScene(room,.05);scene.environment=env.texture;room.dispose();pmrem.dispose();}scene.environmentIntensity=.38;
 const floor=mesh(scene,new T.PlaneGeometry(200,200),new T.MeshStandardMaterial({color:'#233842',roughness:1}),[0,-.75,0],[-Math.PI/2,0,0]);floor.castShadow=false;
-const yard=makeCourtyard(),dock=makeHarbor({gallery:true});dock.root.visible=false;scene.add(yard.root,dock.root);
+let yard=null,dock=null;
+function galleryBackdrop(active,kind){
+ const naval=active==='gallery'&&BY_ID[kind].category==='naval';
+ const ground=active==='arsenal'||active==='gallery'&&!naval;
+ if(ground&&!yard){yard=makeCourtyard();scene.add(yard.root);}
+ if(naval&&!dock){dock=makeHarbor({gallery:true});scene.add(dock.root);}
+ if(yard)yard.root.visible=ground;
+ if(dock)dock.root.visible=naval;
+}
 const composer=new EffectComposer(renderer,createSceneTarget(renderer,{samples:mobile?0:4}));composer.addPass(new RenderPass(scene,camera));
 const ao=new GTAOPass(scene,camera,800,600);ao.output=GTAOPass.OUTPUT.Default;ao.blendIntensity=.65;ao.updateGtaoMaterial({radius:.28,distanceExponent:1.7,thickness:1,scale:1});composer.addPass(ao);
-const bloom=new UnrealBloomPass(new T.Vector2(800,600),.17,.25,1.4);bloom.enabled=false;composer.addPass(bloom);composer.addPass(new OutputPass());const edgePass=createEdgePass();composer.addPass(edgePass);
-let litMap=null,lastShadowExtent=0;
+const bloom=new UnrealBloomPass(new T.Vector2(800,600),.17,.25,1.4);bloom.enabled=false;composer.addPass(bloom);
+const outputPass=new OutputPass(),edgePass=createEdgePass(),mobileOutput=mobile?createMobileOutput(edgePass):null;
+composer.addPass(outputPass);composer.addPass(edgePass);if(mobileOutput)composer.addPass(mobileOutput);
+let litMap=null,lastShadowExtent=0,pendingRenderScale=false;
+let qualityApplied=null;
 let mode='gallery',unitId='tank',unitLevel=1,category='all',family='all',tier='all',paint='jade',night=false,model='new',old=null,loadingOld=null,moving=false,phase=0,recoil=0,lastFire=-10,shots=0,selectionEpoch=0,abilityUntil=0;
 const frameLimiter=createFrameLimiter(),shadowCadence=createShadowCadence(),adaptiveResolution=createAdaptiveResolution(),diagnostics=new PerformanceDiagnostics({getContext:()=>renderer.getContext()});let last=performance.now(),lastRenderInteraction=0;
 function markRenderInteraction(){lastRenderInteraction=performance.now();}
@@ -84,9 +81,28 @@ const modelCache=new Map();let unitModel,labMode,arsenalMode,settingsPanel;
 const flash=new T.PointLight('#baffde',0,5);scene.add(flash);
 const galleryPreview=new GalleryPreview(scene,(start)=>{recoil=1;abilityUntil=Math.max(abilityUntil,phase+1);flash.position.copy(start);flash.intensity=8;});
 const colors={jade:['#287b73','青玉'],sand:['#ae8c54','沙金'],ink:['#41657e','墨蓝'],red:['#ae5847','朱砂']};
-let toastTimer;
-function toast(text){$('#toast').textContent=text;$('#toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),2500);}
-function resize(){const {width,height}=view.getBoundingClientRect();if(!width||!height)return;const profile=renderProfile(legionSettings,devicePixelRatio,mobile,{width,height},{mode,renderScale:adaptiveResolution.scale});if(renderer.getPixelRatio()!==profile.pixelRatio){renderer.setPixelRatio(profile.pixelRatio);composer.setPixelRatio(profile.pixelRatio);}camera.userData.viewportHeight=height;renderer.setSize(width,height);composer.setSize(width,height);resizeEdgePass(renderer,edgePass);camera.aspect=width/height;camera.updateProjectionMatrix();}
+let sizedWidth=0,sizedHeight=0;
+function resize(){
+ const {width,height}=view.getBoundingClientRect();
+ if(!width||!height)return;
+ const profile=renderProfile(legionSettings,devicePixelRatio,mobile,{width,height},{mode,renderScale:adaptiveResolution.scale});
+ if(renderer.getPixelRatio()!==profile.pixelRatio){
+  renderer.setPixelRatio(profile.pixelRatio);
+  composer.setPixelRatio(profile.pixelRatio);
+ }
+ // setPixelRatio already resized both buffers. A second canvas reset at
+ // the same CSS size discards WebView's freshly allocated drawing surface.
+ if(width!==sizedWidth||height!==sizedHeight){
+  renderer.setSize(width,height);
+  composer.setSize(width,height);
+  sizedWidth=width;sizedHeight=height;
+ }
+ camera.userData.viewportHeight=height;
+ camera.userData.renderHeight=renderer.domElement.height;
+ resizeEdgePass(renderer,edgePass);
+ camera.aspect=width/height;
+ camera.updateProjectionMatrix();
+}
 const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(view);resize();
 const icons={naval:'m3 16 4 9h19l4-9zM8 16V9h14v7M13 9V4h4v5M2 27q4-3 8 0t8 0t8 0',ground:'M3 20h25M5 16h22l-2-7H10l-4 4H3v5m13-9V5h9m-18 16a3 3 0 1 0 0 .1m16-.1a3 3 0 1 0 0 .1',support:'M3 20h25M5 16h22l-2-7H10l-4 4H3v5m12-8V2m-4 4h8m-12 15a3 3 0 1 0 0 .1m16-.1a3 3 0 1 0 0 .1',air:'m16 2 3 9 11 7-1 3-10-3-1 5h-4l-1-5-10 3-1-3 11-7z',mech:'m9 8 7-4 7 4v8l-7 4-7-4zm0 3L3 8v13m20-10 6-3v13M12 18 9 25m11-7 3 7'};
 function icon(u){return `<svg viewBox="0 0 32 28" aria-hidden="true"><path d="${icons[u.category]}"/></svg>`;}
@@ -97,7 +113,7 @@ $$('[data-category]').forEach(b=>b.onclick=()=>{category=b.dataset.category;fami
 $('#family-filter').onchange=e=>{family=e.target.value;renderRoster();};$('#tier-filter').onchange=e=>{tier=e.target.value;renderRoster();};renderFamilyFilter();
 function showUnitInfo(){const d=statsFor({kind:unitId,level:unitLevel});$('#unit-eyebrow').textContent=`${CATEGORIES[d.category]} · T${d.tier}${d.tier===3?' 实验型':''}`;$('#unit-name').innerHTML=`${d.name}<span>${d.subtitle}</span>`;$('#unit-desc').textContent=d.desc;$('#stat-cost').textContent=d.cost;$('#stat-hp').textContent=d.hp;$('#stat-range').textContent=d.minRange?`${d.minRange}–${d.range}`:d.range;$('#unit-family').textContent=`${FAMILIES[d.family]} · ${d.mobility==='hover'?'水陆通行':DOMAIN_NAMES[domain(d.id)]}`;$('#unit-role').textContent=d.role;$('#unit-targets').textContent=d.targets.map(x=>DOMAIN_NAMES[x]).join(' / ')||(d.repair?'受损友军':d.builder?'建筑工地':'晶矿');$('#unit-strong').textContent=d.strong;$('#unit-weak').textContent=d.weak;$('#unit-combo').textContent=d.combo;$('#detail-list').innerHTML=[...d.details,...(d.shield?[`能量盾 ${d.shield} · 脱战每秒恢复 ${d.shieldRegen}`]:[]),...(d.charge?[`蓄能 ${d.charge} 秒`]:[]),...(d.burst?[`每次齐射 ${d.burst} 发`]:[])].map(s=>`<li>${s}</li>`).join('');$('#comparison').hidden=unitId!=='tank'||unitLevel!==1;$('#mark-controls').hidden=!REFITS[unitId];$$('[data-mark]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.mark)===unitLevel));$('#mark-description').textContent=unitLevel===1?'出厂装备；工厂科技与个体改装分别计算。':REFITS[unitId]?.notes[unitLevel-2]??'';$('#add-unit').textContent=`加入 ${d.name} · ${d.cost}`;$('#fire').innerHTML=`${d.carrier?'航空整备演示':d.transportSlots?'装卸演示':d.repair?'维修演示':d.builder?'施工动作':d.mineRate?'采集动作':'武器试射'} <kbd>Space</kbd>`;}
 function selectUnit(id,level=1){$('.inspector').scrollTop=0;unitId=id;unitLevel=level;selectionEpoch++;model='new';moving=false;recoil=0;abilityUntil=0;clearFX();if(old)old.visible=false;if(unitModel)unitModel.root.visible=false;
- const cacheKey=`${id}:${level}`;if(!modelCache.has(cacheKey)){const m=makeUnitModel(id,{level});m.root.rotation.y=-.2;scene.add(m.root);modelCache.set(cacheKey,m);}unitModel=modelCache.get(cacheKey);modelCache.delete(cacheKey);modelCache.set(cacheKey,unitModel);while(modelCache.size>8){const [staleKey,stale]=modelCache.entries().next().value;stale.root.removeFromParent();stale.dispose();modelCache.delete(staleKey);}unitModel.root.visible=mode==='gallery';yard.root.visible=mode==='gallery'&&BY_ID[id].category!=='naval';dock.root.visible=mode==='gallery'&&BY_ID[id].category==='naval';setLight(night);unitModel.palette.teal.color.set(colors[paint][0]);
+ const cacheKey=`${id}:${level}`;if(!modelCache.has(cacheKey)){const m=makeUnitModel(id,{level});m.root.rotation.y=-.2;scene.add(m.root);modelCache.set(cacheKey,m);}unitModel=modelCache.get(cacheKey);modelCache.delete(cacheKey);modelCache.set(cacheKey,unitModel);while(modelCache.size>8){const [staleKey,stale]=modelCache.entries().next().value;stale.root.removeFromParent();stale.dispose();modelCache.delete(staleKey);}unitModel.root.visible=mode==='gallery';galleryBackdrop(mode,id);setLight(night);unitModel.palette.teal.color.set(colors[paint][0]);
  $('#move').setAttribute('aria-pressed','false');$('#move').textContent='行动预览';$$('[data-model]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.model==='new'));$('#fire').disabled=false;$('#move').disabled=false;$('#export').disabled=false;$('#model-note').textContent='独立造型与动作 · 可导出 GLB 模型';status.textContent=`${BY_ID[id].name} · Mk ${['I','II','III'][level-1]} · 实时三维模型`;showUnitInfo();renderRoster();if(mode==='lab')labMode?.select(id,level);}
 $$('[data-mark]').forEach(b=>b.onclick=()=>selectUnit(unitId,Number(b.dataset.mark)));
 function resetCamera(){if(mode==='rts'){baseMode.home();return;}if(mode==='battle'||mode==='lab'){camera.position.set(mode==='lab'?20:34,mode==='lab'?25:40,mode==='lab'?28:40);controls.target.set(0,0,0);controls.minDistance=16;controls.maxDistance=72;}else {camera.position.set(10.7,8.1,13.6);controls.target.set(0,.5,0);controls.minDistance=6;controls.maxDistance=24;}controls.update();$('#closeup').setAttribute('aria-pressed','false');$('#closeup').textContent='模型特写 ↗';}
@@ -113,7 +129,7 @@ function applyRTSSceneryLighting(world){
  scene.environmentIntensity=valley?.20:.16;renderer.toneMappingExposure=valley?1.05:.97;
  if(valley)fill.groundColor.set('#655d46');
 }
-function setLight(value){night=value;$('#day').setAttribute('aria-pressed',!value);$('#night').setAttribute('aria-pressed',value);const dark=value&&['gallery','arsenal'].includes(mode);scene.background.set(mode==='rts'?'#152c35':dark?'#283f44':'#233842');floor.visible=mode!=='rts';scene.fog.color.copy(scene.background);floor.material.color.copy(scene.background);sun.color.set(dark?'#a1c7e0':'#fff4dd');sun.intensity=mode==='rts'?2.25:dark?1.35:2.2;fill.intensity=mode==='rts'?.48:dark?.7:.85;fill.groundColor.set(dark?'#384848':'#566756');rim.intensity=mode==='rts'?.24:dark?.85:.65;scene.environmentIntensity=mode==='rts'?.16:dark?.24:.38;renderer.toneMappingExposure=mode==='rts'?.97:dark?1.05:1.03;if(mode==='rts')applyRTSSceneryLighting(baseMode.world);bloom.enabled=dark;yard.lamps.forEach(l=>l.intensity=dark?3:0);$('#scene-name').textContent=mode==='lab'?'武器实验场':mode==='battle'?(sim?.map==='harbor'?'澄江滨海演练场':'澄江演练场'):BY_ID[unitId].category==='naval'?'澄江船坞':dark?'暮色前庭':'澄江前庭';$('#scene-number').textContent=mode==='lab'?'LAB':mode==='battle'?'RTS':dark?'02':'01';$('.stage').classList.toggle('night',dark);applyGraphicsSettings();}
+function setLight(value){night=value;$('#day').setAttribute('aria-pressed',!value);$('#night').setAttribute('aria-pressed',value);const dark=value&&['gallery','arsenal'].includes(mode);scene.background.set(mode==='rts'?'#152c35':dark?'#283f44':'#233842');floor.visible=mode!=='rts';scene.fog.color.copy(scene.background);floor.material.color.copy(scene.background);sun.color.set(dark?'#a1c7e0':'#fff4dd');sun.intensity=mode==='rts'?2.25:dark?1.35:2.2;fill.intensity=mode==='rts'?.48:dark?.7:.85;fill.groundColor.set(dark?'#384848':'#566756');rim.intensity=mode==='rts'?.24:dark?.85:.65;scene.environmentIntensity=mode==='rts'?.16:dark?.24:.38;renderer.toneMappingExposure=mode==='rts'?.97:dark?1.05:1.03;if(mode==='rts')applyRTSSceneryLighting(baseMode.world);bloom.enabled=dark;yard?.lamps.forEach(l=>l.intensity=dark?3:0);$('#scene-name').textContent=mode==='lab'?'武器实验场':mode==='battle'?(sim?.map==='harbor'?'澄江滨海演练场':'澄江演练场'):BY_ID[unitId].category==='naval'?'澄江船坞':dark?'暮色前庭':'澄江前庭';$('#scene-number').textContent=mode==='lab'?'LAB':mode==='battle'?'RTS':dark?'02':'01';$('.stage').classList.toggle('night',dark);applyGraphicsSettings();}
 $('#day').onclick=()=>setLight(false);$('#night').onclick=()=>setLight(true);
 function setPaint(key){paint=key;unitModel.palette.teal.color.set(colors[key][0]);$('#paint-name').textContent=colors[key][1];$$('[data-color]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.color===key));if(old)old.traverse(o=>{if(o.isMesh&&o.material.name.includes('Team_'))o.material.color.set(colors[key][0]);});}
 $$('[data-color]').forEach(b=>b.onclick=()=>setPaint(b.dataset.color));
@@ -140,15 +156,39 @@ $('#add-unit').onclick=()=>{if(startedBattle)return;if(playerArmy.length>=MAX_UN
 $('#start-battle').onclick=toggleBattle;$('#reset-battle').onclick=()=>resetBattle();
 function selectAll(){if(!sim)return;selected=new Set(sim.units.filter(u=>u.team===0&&u.hp>0).map(u=>u.id));updateBattleHUD();}
 $('#select-all').onclick=selectAll;$('#attack-order').onclick=()=>{sim.resume([...selected]);toast('所选单位恢复自动交战');};$('#stop-order').onclick=()=>{sim.stop([...selected]);toast('所选单位停止移动，就地还击');};
-function setMode(next){if(mode==='rts'&&next!=='rts')diagnostics.stop();resetFrameTime();mobileUI?.closeDrawers();camera.near=next==='rts'?1:.1;camera.updateProjectionMatrix();litMap=null;lastShadowExtent=0;controls.minAzimuthAngle=-Infinity;controls.maxAzimuthAngle=Infinity;controls.minPolarAngle=.2;controls.maxPolarAngle=Math.PI*.46;commandLobby?.show(next==='lobby');document.body.dataset.mode=next;desktopBridge?.reportRoute(next);settingsPanel?.close();$('#session-dialog')?.close();$('.training-menu').open=false;if(next==='battle'&&unitLevel!==1)selectUnit(unitId,1);$('.inspector').scrollTop=0;mode=next;arsenalMode?.activate(mode==='arsenal');$('.roster-layout').classList.toggle('arsenal-layout',mode==='arsenal');$('#mode-arsenal').setAttribute('aria-pressed',mode==='arsenal');for(const id of ['header-saves','header-rooms','header-settings'])$('#'+id).setAttribute('aria-pressed','false');labMode?.activate(mode==='lab',unitId,unitLevel);$('#mode-lab').setAttribute('aria-pressed',mode==='lab');$('.roster-layout').classList.toggle('lab-layout',mode==='lab');selectionEpoch++;running=false;clearFX();controls.autoRotate=false;$('#auto').setAttribute('aria-pressed','false');controls.enableRotate=['gallery','arsenal'].includes(mode);controls.enablePan=!['gallery','arsenal'].includes(mode);controls.screenSpacePanning=false;controls.mouseButtons.MIDDLE=mode!=='gallery'?T.MOUSE.PAN:T.MOUSE.DOLLY;controls.mouseButtons.RIGHT=null;$('.roster-layout').classList.toggle('battle-layout',mode==='battle');unitModel.root.visible=mode==='gallery'&&model==='new';if(old)old.visible=mode==='gallery'&&model==='old';yard.root.visible=mode==='arsenal'||mode==='gallery'&&BY_ID[unitId].category!=='naval';dock.root.visible=mode==='gallery'&&BY_ID[unitId].category==='naval';if(mode==='battle'&&!sim)resetBattle(false);if(battleView)battleView.group.visible=mode==='battle';$('#gallery-tools').hidden=mode!=='gallery';$('#combat-tools').hidden=mode!=='battle';$('#battle-banner').hidden=mode!=='battle';$('#mode-gallery').setAttribute('aria-pressed',mode==='gallery');$('#mode-battle').setAttribute('aria-pressed',mode==='battle');$('.stage').classList.toggle('battle-mode',!['gallery','arsenal'].includes(mode));$('#scene-help').textContent=mode==='battle'?'框选 · 右键移动 · 中键平移 · 滚轮缩放':'拖动旋转 · 滚轮缩放';$('#stage-caption').textContent=mode==='battle'?'战术训练 / 编队对抗':'军团档案 / 兵种检阅';$('#footer-mode').textContent=mode==='battle'?'1800 晶矿预算 · 每方最多 12 支':`${UNITS.length} 种兵种 · 实时 3D`;scene.fog.near=mode==='battle'?90:22;scene.fog.far=mode==='battle'?145:55;const shadowSize=mode==='battle'?25:7;sun.shadow.camera.left=-shadowSize;sun.shadow.camera.right=shadowSize;sun.shadow.camera.top=shadowSize;sun.shadow.camera.bottom=-shadowSize;sun.shadow.camera.far=mode==='battle'?80:25;sun.shadow.camera.updateProjectionMatrix();sun.target.position.set(0,0,0);sun.target.updateMatrixWorld();sun.position.set(mode==='battle'?-14:-4,mode==='battle'?30:9,mode==='battle'?15:5);ao.enabled=['gallery','arsenal'].includes(mode);setLight(night);$('.roster-layout').classList.toggle('rts-layout',mode==='rts');$('#mode-rts').setAttribute('aria-pressed',mode==='rts');baseMode.activate(mode==='rts');if(mode==='rts'){scene.fog.near=145;scene.fog.far=260;sun.position.set(-25,48,-22);sun.shadow.camera.left=-55;sun.shadow.camera.right=55;sun.shadow.camera.top=55;sun.shadow.camera.bottom=-55;sun.shadow.camera.far=180;sun.shadow.camera.updateProjectionMatrix();$('#scene-help').textContent=mobile?'双指框选 · 单指巡视 · 滑杆缩放':'点选 / 框选 · 右键下令 · 中键平移';$('#stage-caption').textContent=(getMapDefinition(baseMode.mapId)?.name??'澄江油田')+' / 基地对战';$('#scene-name').textContent=getMapDefinition(baseMode.mapId)?.name??'澄江油田';$('#scene-number').textContent='RTS';$('#footer-mode').textContent='占油井 → 建工厂 → 造部队 → 摧毁总部';}if(mode==='lab'){scene.fog.near=90;scene.fog.far=145;$('#scene-number').textContent='LAB';$('#scene-name').textContent='武器实验场';$('#scene-help').textContent='真实弹道 · 移动靶 · 护盾靶';$('#stage-caption').textContent='武器实验 / 实际战斗规则';$('#footer-mode').textContent='50 种兵种 × 三级装备 · 实际伤害与能力测试';}if(mode==='arsenal'){arsenalMode?.activate(true);$('#scene-help').textContent='拖动旋转 · 查看升级形态';$('#stage-caption').textContent='基地科技 / 设施档案';$('#footer-mode').textContent='经济 → 生产 → 科技 → 防御 · 21 类基地设施';}resetCamera();applyGraphicsSettings();if(sim)renderArmy();}
-const baseMode=createBaseMode({scene,camera,controls,view,toast,isActive:()=>mode==='rts',onEnter:()=>setMode('rts'),onLobby:()=>setMode('lobby'),desktop,enableLAN:()=>desktopBridge.enableLAN(),mobile,getQuality:()=>legionSettings.quality});
+function setMode(next){if(mode==='rts'&&next!=='rts')diagnostics.stop();resetFrameTime();mobileUI?.closeDrawers();camera.near=next==='rts'?1:.1;camera.updateProjectionMatrix();litMap=null;lastShadowExtent=0;controls.minAzimuthAngle=-Infinity;controls.maxAzimuthAngle=Infinity;controls.minPolarAngle=.2;controls.maxPolarAngle=Math.PI*.46;commandLobby?.show(next==='lobby');document.body.dataset.mode=next;desktopBridge?.reportRoute(next);settingsPanel?.close();$('#session-dialog')?.close();$('.training-menu').open=false;if(!unitModel&&['gallery','battle','lab'].includes(next)||next==='battle'&&unitLevel!==1)selectUnit(unitId,1);$('.inspector').scrollTop=0;mode=next;arsenalMode?.activate(mode==='arsenal');$('.roster-layout').classList.toggle('arsenal-layout',mode==='arsenal');$('#mode-arsenal').setAttribute('aria-pressed',mode==='arsenal');for(const id of ['header-saves','header-rooms','header-settings'])$('#'+id).setAttribute('aria-pressed','false');labMode?.activate(mode==='lab',unitId,unitLevel);$('#mode-lab').setAttribute('aria-pressed',mode==='lab');$('.roster-layout').classList.toggle('lab-layout',mode==='lab');selectionEpoch++;running=false;clearFX();controls.autoRotate=false;$('#auto').setAttribute('aria-pressed','false');controls.enableRotate=['gallery','arsenal'].includes(mode);controls.enablePan=!['gallery','arsenal'].includes(mode);controls.screenSpacePanning=false;controls.mouseButtons.MIDDLE=mode!=='gallery'?T.MOUSE.PAN:T.MOUSE.DOLLY;controls.mouseButtons.RIGHT=null;$('.roster-layout').classList.toggle('battle-layout',mode==='battle');if(unitModel)unitModel.root.visible=mode==='gallery'&&model==='new';if(old)old.visible=mode==='gallery'&&model==='old';galleryBackdrop(mode,unitId);if(mode==='battle'&&!sim)resetBattle(false);if(battleView)battleView.group.visible=mode==='battle';$('#gallery-tools').hidden=mode!=='gallery';$('#combat-tools').hidden=mode!=='battle';$('#battle-banner').hidden=mode!=='battle';$('#mode-gallery').setAttribute('aria-pressed',mode==='gallery');$('#mode-battle').setAttribute('aria-pressed',mode==='battle');$('.stage').classList.toggle('battle-mode',!['gallery','arsenal'].includes(mode));$('#scene-help').textContent=mode==='battle'?'框选 · 右键移动 · 中键平移 · 滚轮缩放':'拖动旋转 · 滚轮缩放';$('#stage-caption').textContent=mode==='battle'?'战术训练 / 编队对抗':'军团档案 / 兵种检阅';$('#footer-mode').textContent=mode==='battle'?'1800 晶矿预算 · 每方最多 12 支':`${UNITS.length} 种兵种 · 实时 3D`;scene.fog.near=mode==='battle'?90:22;scene.fog.far=mode==='battle'?145:55;const shadowSize=mode==='battle'?25:7;sun.shadow.camera.left=-shadowSize;sun.shadow.camera.right=shadowSize;sun.shadow.camera.top=shadowSize;sun.shadow.camera.bottom=-shadowSize;sun.shadow.camera.far=mode==='battle'?80:25;sun.shadow.camera.updateProjectionMatrix();sun.target.position.set(0,0,0);sun.target.updateMatrixWorld();sun.position.set(mode==='battle'?-14:-4,mode==='battle'?30:9,mode==='battle'?15:5);ao.enabled=['gallery','arsenal'].includes(mode);setLight(night);$('.roster-layout').classList.toggle('rts-layout',mode==='rts');$('#mode-rts').setAttribute('aria-pressed',mode==='rts');baseMode.activate(mode==='rts');if(mode==='rts'){scene.fog.near=145;scene.fog.far=260;sun.position.set(-25,48,-22);sun.shadow.camera.left=-55;sun.shadow.camera.right=55;sun.shadow.camera.top=55;sun.shadow.camera.bottom=-55;sun.shadow.camera.far=180;sun.shadow.camera.updateProjectionMatrix();$('#scene-help').textContent=mobile?'双指框选 · 单指巡视 · 滑杆缩放':'点选 / 框选 · 右键下令 · 中键平移';$('#stage-caption').textContent=(getMapDefinition(baseMode.mapId)?.name??'澄江油田')+' / 基地对战';$('#scene-name').textContent=getMapDefinition(baseMode.mapId)?.name??'澄江油田';$('#scene-number').textContent='RTS';$('#footer-mode').textContent='占油井 → 建工厂 → 造部队 → 摧毁总部';}if(mode==='lab'){scene.fog.near=90;scene.fog.far=145;$('#scene-number').textContent='LAB';$('#scene-name').textContent='武器实验场';$('#scene-help').textContent='真实弹道 · 移动靶 · 护盾靶';$('#stage-caption').textContent='武器实验 / 实际战斗规则';$('#footer-mode').textContent='50 种兵种 × 三级装备 · 实际伤害与能力测试';}if(mode==='arsenal'){arsenalMode?.activate(true);$('#scene-help').textContent='拖动旋转 · 查看升级形态';$('#stage-caption').textContent='基地科技 / 设施档案';$('#footer-mode').textContent='经济 → 生产 → 科技 → 防御 · 21 类基地设施';}resetCamera();applyGraphicsSettings();if(sim)renderArmy();}
+const baseMode=createBaseMode({scene,camera,controls,view,toast,isActive:()=>mode==='rts',onEnter:()=>setMode('rts'),onLobby:()=>setMode('lobby'),desktop,enableLAN:()=>desktopBridge.enableLAN(),mobile,getQuality:()=>mobile?battleModelQuality(legionSettings.quality,adaptiveResolution.scale):legionSettings.quality});
 labMode=createWeaponLab({scene,camera,onLevel:level=>selectUnit(unitId,level),toast});
 arsenalMode=createArsenalMode({scene,onSelect:d=>{$('#scene-name').textContent=d.base.name;$('#scene-number').textContent='T'+d.level;status.textContent=d.base.name+' · T'+d.level;},onUnit:id=>{selectUnit(id);setMode('gallery');}});
-function applyGraphicsSettings(preserveScale=false){if(!preserveScale)adaptiveResolution.reset();applyRenderSettings(legionSettings,{renderer,composer,sun,ao,bloom,edgePass,mode,renderScale:adaptiveResolution.scale,night,deviceRatio:devicePixelRatio,mobile,hdrSupported,viewport:view.getBoundingClientRect(),onResize:resize,metrics:$('#metrics')});renderer.shadowMap.autoUpdate=!mobile||mode!=='rts';shadowCadence.reset();if($('#battle-metrics'))$('#battle-metrics').hidden=!legionSettings.metrics;}
+function applyGraphicsSettings(preserveScale=false){
+ pendingRenderScale=false;
+ if(!preserveScale)adaptiveResolution.reset();
+ applyRenderSettings(legionSettings,{renderer,composer,sun,ao,bloom,edgePass,mode,renderScale:adaptiveResolution.scale,night,deviceRatio:devicePixelRatio,mobile,hdrSupported,viewport:view.getBoundingClientRect(),onResize:resize,metrics:$('#metrics')});
+ selectBattleOutput(outputPass,edgePass,mobileOutput,mode,legionSettings.quality,composer.renderTarget1.samples);
+ renderer.shadowMap.autoUpdate=!mobile||mode!=='rts';
+ shadowCadence.reset();
+ if($('#battle-metrics'))$('#battle-metrics').hidden=!legionSettings.metrics;
+ qualityApplied?.();
+ qualityApplied=null;
+}
+async function changeSettings(value){
+ await applyAudioSettings(value,true);
+ const changed=legionSettings.quality!==value.quality;
+ legionSettings=value;
+ if(changed&&mobile&&mode==='rts'&&!document.hidden){
+  // The settings dialog serializes edits. Commit its resize with a draw,
+  // then let the panel read the actual buffer size for its status text.
+  adaptiveResolution.reset();
+  pendingRenderScale=true;
+  frameLimiter.reset();
+  await new Promise(resolve=>{qualityApplied=resolve;});
+ }else applyGraphicsSettings(!changed);
+ saveSettings(value);
+}
 const battleMusic=new BattleMusic();
 const disposeAudioVisibility=installAudioVisibility(document,[baseMode,labMode,battleMusic]);
 async function applyAudioSettings(value,activate=false){const options={enabled:value.audio,volume:value.volume,activate};await Promise.all([baseMode.configureAudio(options),labMode.configureAudio(options),battleMusic.configure({enabled:value.music,volume:value.musicVolume,activate})]);}
-settingsPanel=createLegionSettings({mobile,getDiagnosticsState:()=>diagnostics.state,onStartDiagnostics:()=>{if(mode!=='rts'||!baseMode.hasMatch)throw new Error('请先进入战场，再开始性能采样');diagnostics.start();},onExportDiagnostics:async()=>{diagnostics.stop();const gl=renderer.getContext(),report=diagnostics.report({build:import.meta.env.VITE_WANXIANG_VERSION??(import.meta.env.DEV?'development':'unversioned-web'),userAgent:navigator.userAgent,webglVersion:gl.getParameter(gl.VERSION),devicePixelRatio,...baseMode.diagnosticInfo});return exportPerformanceReport(report,{nativeRequired:android,downloadURLs});},getSettings:()=>legionSettings,getRenderInfo:()=>({method:composer.renderTarget1.samples>=2?`MSAA ${composer.renderTarget1.samples}×`:'FXAA',ratio:renderer.getPixelRatio(),width:renderer.domElement.width,height:renderer.domElement.height}),getAudioInfo:()=>baseMode.audioInfo,onPreviewAudio:profile=>baseMode.previewAudio(profile),onPreviewMusic:()=>battleMusic.preview(),onChange:async value=>{await applyAudioSettings(value,true);legionSettings=value;applyGraphicsSettings();saveSettings(value);},toast});
+settingsPanel=createLegionSettings({mobile,getDiagnosticsState:()=>diagnostics.state,onStartDiagnostics:()=>{if(mode!=='rts'||!baseMode.hasMatch)throw new Error('请先进入战场，再开始性能采样');diagnostics.start();},onExportDiagnostics:async()=>{diagnostics.stop();const gl=renderer.getContext(),report=diagnostics.report({build:import.meta.env.VITE_WANXIANG_VERSION??(import.meta.env.DEV?'development':'unversioned-web'),userAgent:navigator.userAgent,webglVersion:gl.getParameter(gl.VERSION),devicePixelRatio,...baseMode.diagnosticInfo});return exportPerformanceReport(report,{nativeRequired:android,downloadURLs});},getSettings:()=>legionSettings,getRenderInfo:()=>({method:composer.renderTarget1.samples>=2?`MSAA ${composer.renderTarget1.samples}×`:mobileOutput?.enabled?'边缘抗锯齿':'FXAA',ratio:renderer.getPixelRatio(),width:renderer.domElement.width,height:renderer.domElement.height}),getAudioInfo:()=>baseMode.audioInfo,onPreviewAudio:profile=>baseMode.previewAudio(profile),onPreviewMusic:()=>battleMusic.preview(),onChange:changeSettings,toast});
 applyAudioSettings(legionSettings).catch(()=>{});function unlockUserAudio(){if(!document.hidden&&legionSettings.audio&&(baseMode.audioInfo?.state!=='running'||labMode.audioInfo?.state!=='running'))applyAudioSettings(legionSettings,true).catch(error=>toast(error.message));}window.addEventListener('pointerdown',unlockUserAudio,{passive:true});window.addEventListener('keydown',unlockUserAudio);
 function unlockBattleMusic(){if(!document.hidden&&legionSettings.music&&(battleMusic.info.state==='locked'||battleMusic.info.state==='suspended'))void battleMusic.unlock();}
 window.addEventListener('pointerdown',unlockBattleMusic,{passive:true});window.addEventListener('keydown',unlockBattleMusic);
@@ -158,24 +198,14 @@ $('#header-saves').onclick=()=>openSession('saves');$('#header-rooms').onclick=(
 for(const id of ['base-audio','lab-audio']){$('#'+id).onclick=openSettings;$('#'+id).textContent='音效设置';}
 $('#session-dialog').addEventListener('close',()=>{for(const id of ['header-saves','header-rooms'])$('#'+id).setAttribute('aria-pressed','false');});$('#legion-settings').addEventListener('close',()=>$('#header-settings').setAttribute('aria-pressed','false'));
 
-desktopBridge=createDesktopBridge({prepareReturn:()=>baseMode.prepareReturn(),dispose:disposeRuntime,onError:error=>toast(error.message),onReturning:busy=>{document.body.inert=busy;}});
-document.title='万象试炼 · 万象军团';$('.brand-sub').textContent='军团指挥中心';$('.brand').setAttribute('aria-label','返回万象大厅');
+$('.brand-sub').textContent='军团指挥中心';$('.brand').setAttribute('aria-label','返回万象大厅');
 async function routeToLobby(){await baseMode.prepareReturn();setMode('lobby');}
 async function routeFromLobby(next,intent){if(next==='lobby')return routeToLobby();if(['saves','rooms','settings'].includes(next)){if(next==='settings')await openSettings();else {await openSession(next);if(next==='rooms'&&intent){if(intent==='create')document.getElementById('room-new')?.click();const target=document.getElementById(intent==='create'?'room-name':'room-code');target?.scrollIntoView({block:'center'});target?.focus({preventScroll:true});}}return;}await baseMode.prepareReturn();setMode(next);}
 async function startFromLobby(options={}){if(options.opponents!==undefined)$('#base-opponent').value=String(options.opponents);const ok=await baseMode.start(options);if(ok){commandLobby?.close();setMode('rts');view.focus({preventScroll:true});}else throw new Error('战局暂未能开始，请检查已有对局或重试。');return ok;}
 $('.brand').onclick=e=>{e.preventDefault();routeToLobby().catch(error=>toast(error.message));};
 $('.header').insertAdjacentHTML('beforeend','<button id="desktop-return">返回大厅</button>');$('#desktop-return').onclick=()=>routeToLobby().catch(error=>toast(error.message));
-commandLobby=createCommandLobby({onRoute:routeFromLobby,onStart:startFromLobby,onResume:()=>startFromLobby({fresh:false}),canResume:()=>baseMode.canResume,getCampaign:()=>baseMode.campaign,onHero:async()=>{if(!desktopBridge){toast('经典英雄冒险需要桌面完整版。');return;}await routeToLobby();await desktopBridge.heroAdventure();},onQuit:()=>androidBridge?androidBridge.exit():desktopBridge?.prepareReturn(),native:!!desktopBridge||android,android,toast});
 $('.prototype-note').textContent='50 种部队 · 21 类设施 · 最多 32 人自由对抗';
-if(android){$('#lobby-hero').hidden=true;document.title='万象军团 · Android';}
-const disposeDialogDismiss=installDialogDismiss(document);
 mobileUI=createMobileUI();
-androidBridge=createAndroidBridge({getMode:()=>mode,closeDrawers:()=>{const open=!!document.body.dataset.mobileDrawer;mobileUI.closeDrawers();return open;},cancelInput:()=>baseMode.cancelMobileInput(),
- pauseAudio:async()=>{running=false;if(sim)renderArmy();await applyAudioSettings({...legionSettings,audio:false,music:false});},resumeAudio:()=>applyAudioSettings(legionSettings,true),
- prepareReturn:options=>baseMode.prepareReturn(options),routeToLobby,dispose:disposeRuntime,
- onBusy:busy=>{document.body.inert=busy;},onError:error=>toast(error.message),
- onFileResult:result=>{const message=result.ok?'存档已导出到所选位置':result.cancelled?'已取消导出':result.error||'存档导出失败';if($('#session-dialog')?.open)$('#save-feedback').textContent=message;toast(message);}
-});
 
 $('#mode-lab').onclick=()=>setMode('lab');
 $('#mode-rts').onclick=()=>routeToLobby().catch(error=>toast(error.message));
@@ -194,24 +224,39 @@ view.addEventListener('pointercancel',()=>{drag=null;$('#selection-box').hidden=
 window.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;if(mode==='battle'){if(e.code==='F2'){e.preventDefault();selectAll();}if(e.code==='KeyA')sim.resume([...selected]);if(e.code==='KeyS')sim.stop([...selected]);if(e.code==='Space'&&!e.repeat&&document.activeElement?.tagName!=='BUTTON'){e.preventDefault();toggleBattle();}}else if(mode==='gallery'&&e.code==='Space'&&!e.repeat&&!['BUTTON','SUMMARY'].includes(document.activeElement?.tagName)){e.preventDefault();shoot();}});
 renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();status.textContent='渲染已中断，请刷新页面';});
 if(desktop?.entry==='practice')$('#base-opponent').value='0';
-selectUnit('tank');setMode(desktopInitialMode(desktop));
+setMode(desktopInitialMode(desktop));
 const entryReady=desktopBridge?baseMode.ready().then(()=>{if(desktop.entry==='rts'||desktop.entry==='practice')return startFromLobby({practice:desktop.entry==='practice',fresh:false});if(desktop.entry==='rooms'||desktop.entry==='saves')return openSession(desktop.entry);if(desktop.entry==='settings')return openSettings();}):Promise.resolve();
-let firstFrameReady;const firstFrame=new Promise(resolve=>{firstFrameReady=resolve;});if(desktopBridge||androidBridge)Promise.all([entryReady,firstFrame]).then(()=>{desktopBridge?.ready();androidBridge?.ready();}).catch(error=>toast(error.message));
+let firstFrameReady;const firstFrame=new Promise(resolve=>{firstFrameReady=resolve;});
 let frames=0,frameWindow=0,started=false;renderer.info.autoReset=false;
 function visibleTriangles(){let n=0;scene.traverseVisible(o=>{if(o.isMesh)n+=(o.geometry.index?.count??o.geometry.getAttribute('position').count)/3*(o.isInstancedMesh?o.count:1);});return n;}
-renderer.setAnimationLoop(now=>{if(document.hidden){last=now;frameLimiter.reset();return;}battleMusic.setBattle(mode==='rts'&&baseMode.musicActive||mode==='battle'&&running&&!sim?.result);if(mode==='lobby'&&started){last=now;frameLimiter.reset();return;}const battleActive=baseMode.running||baseMode.online,fps=battleFrameLimit(MOBILE_GRAPHICS_PROFILES[legionSettings.quality].maxFPS,mobile,mode,{active:battleActive,interactive:now-lastRenderInteraction<1200});if(!frameLimiter.shouldRender(now,fps))return;const frameStart=performance.now(),elapsed=(now-last)/1000,dt=Math.min(elapsed,.05);last=now;phase+=dt;const diagnosticInfo=diagnostics.recording&&mode==='rts'?baseMode.diagnosticInfo:null,diagnosticFrame=diagnosticInfo?diagnostics.beginFrame(now,{platform:android?'Android':mobile?'mobile-preview':'desktop',mapId:diagnosticInfo.mapId,sessionGeneration:diagnosticInfo.sessionGeneration,online:diagnosticInfo.online,active:battleActive,quality:legionSettings.quality,width:renderer.domElement.width,height:renderer.domElement.height,pixelRatio:renderer.getPixelRatio(),renderScale:adaptiveResolution.scale,samples:composer.renderTarget1.samples,shadowSize:sun.shadow.mapSize.x,shadows:renderer.shadowMap.enabled,frameCap:fps},frameStart):null;
+renderer.setAnimationLoop(now=>{if(document.hidden){last=now;frameLimiter.reset();return;}battleMusic.setBattle(mode==='rts'&&baseMode.musicActive||mode==='battle'&&running&&!sim?.result);if(mode==='lobby'&&started){last=now;frameLimiter.reset();return;}const battleActive=baseMode.running||baseMode.online,fps=battleFrameLimit(MOBILE_GRAPHICS_PROFILES[legionSettings.quality].maxFPS,mobile,mode,{active:battleActive,interactive:now-lastRenderInteraction<1200});if(!frameLimiter.shouldRender(now,fps))return;const frameStart=performance.now(),elapsed=(now-last)/1000,dt=Math.min(elapsed,.05);last=now;phase+=dt;
+ // Resetting the canvas erases the frame awaiting presentation. Resize
+ // before the next draw, never after submitting a finished frame.
+ if(pendingRenderScale)applyGraphicsSettings(true);
+ const diagnosticInfo=diagnostics.recording&&mode==='rts'?baseMode.diagnosticInfo:null,diagnosticFrame=diagnosticInfo?diagnostics.beginFrame(now,{platform:android?'Android':mobile?'mobile-preview':'desktop',mapId:diagnosticInfo.mapId,sessionGeneration:diagnosticInfo.sessionGeneration,online:diagnosticInfo.online,active:battleActive,quality:legionSettings.quality,width:renderer.domElement.width,height:renderer.domElement.height,pixelRatio:renderer.getPixelRatio(),renderScale:adaptiveResolution.scale,samples:composer.renderTarget1.samples,shadowSize:sun.shadow.mapSize.x,shadows:renderer.shadowMap.enabled,frameCap:fps},frameStart):null;
  if(mode==='gallery'){unitModel.update(phase,moving||phase<abilityUntil,recoil,{charging:galleryPreview.charging,aviationPreview:!!BY_ID[unitId].carrier&&phase<abilityUntil,unloading:!!BY_ID[unitId].transportSlots&&phase<abilityUntil});recoil=Math.max(0,recoil-dt*4);}
  else if(mode==='arsenal'){arsenalMode.update(phase);}
- else if(mode==='rts'){baseMode.update(dt,elapsed,diagnosticFrame?diagnostics:null);const target=controls.target,map=baseMode.world;if(map?.mapId&&litMap!==map.mapId){litMap=map.mapId;scene.background.set(map.palette.water).multiplyScalar(.4);scene.fog.color.copy(scene.background);fill.groundColor.set(map.palette.ground).multiplyScalar(.65);sun.color.set(map.mapId==='frost-frontier'?'#e7f3ff':'#fff1d7');applyRTSSceneryLighting(map);}const shadowExtent=Math.max(22,Math.min(52,camera.position.distanceTo(target)*.56));if(Math.abs(shadowExtent-lastShadowExtent)>.6){lastShadowExtent=shadowExtent;sun.shadow.camera.left=-shadowExtent;sun.shadow.camera.right=shadowExtent;sun.shadow.camera.top=shadowExtent;sun.shadow.camera.bottom=-shadowExtent;sun.shadow.camera.updateProjectionMatrix();}sun.position.set(target.x-25,48,target.z-22);sun.target.position.set(target.x,0,target.z);sun.target.updateMatrixWorld();scene.fog.near=Math.max(145,camera.position.distanceTo(target)*1.7);scene.fog.far=scene.fog.near*1.9;}
+ else if(mode==='rts'){baseMode.update(dt,elapsed,diagnosticFrame?diagnostics:null);const target=controls.target,map=baseMode.world;if(map?.mapId&&litMap!==map.mapId){litMap=map.mapId;scene.background.set(map.palette.water).multiplyScalar(.4);scene.fog.color.copy(scene.background);fill.groundColor.set(map.palette.ground).multiplyScalar(.65);sun.color.set(map.mapId==='frost-frontier'?'#e7f3ff':'#fff1d7');applyRTSSceneryLighting(map);}const shadowExtent=Math.max(22,Math.min(52,camera.position.distanceTo(target)*.56));if(Math.abs(shadowExtent-lastShadowExtent)>.6){lastShadowExtent=shadowExtent;sun.shadow.camera.left=-shadowExtent;sun.shadow.camera.right=shadowExtent;sun.shadow.camera.top=shadowExtent;sun.shadow.camera.bottom=-shadowExtent;sun.shadow.camera.updateProjectionMatrix();}sun.position.set(target.x-25,target.y+48,target.z-22);sun.target.position.copy(target);sun.target.updateMatrixWorld();scene.fog.near=Math.max(145,camera.position.distanceTo(target)*1.7);scene.fog.far=scene.fog.near*1.9;}
  else if(mode==='lab'){labMode.update(dt);}
  else if(sim){if(running){accumulator+=dt;while(accumulator>=1/30){sim.tick(1/30);sim.events.forEach(e=>battleView.event(e));accumulator-=1/30;if(sim.result){running=false;renderArmy();break;}}}selected=new Set([...selected].filter(id=>sim.units.some(u=>u.id===id&&u.hp>0)));battleView.update(sim,dt,selected,camera);}
  flash.intensity=Math.max(0,flash.intensity-dt*85);
  galleryPreview.update(dt);
  controls.update();if(mobile&&mode==='rts')renderer.shadowMap.needsUpdate=shadowCadence.shouldUpdate(now,{mobile,mode,enabled:renderer.shadowMap.enabled});if(diagnosticFrame)diagnostics.markPhase('sceneMs');renderer.info.reset();const submitStart=diagnosticFrame?performance.now():0;if(diagnosticFrame)diagnostics.beginGpu(diagnosticFrame);try{composer.render();}finally{if(diagnosticFrame)diagnostics.endGpu();}const submitMs=diagnosticFrame?performance.now()-submitStart:0;if(!started){started=true;$('#loader').classList.add('done');$('#loader').setAttribute('aria-hidden','true');document.documentElement.dataset.ready='true';firstFrameReady();}
- if(adaptiveResolution.sample(now,{enabled:mobile&&mode==='rts'&&battleActive,elapsedMs:elapsed*1000,costMs:performance.now()-frameStart}))applyGraphicsSettings(true);
+ pendingRenderScale=adaptiveResolution.sample(now,{
+  enabled:mobile&&mode==='rts'&&battleActive,elapsedMs:elapsed*1000,costMs:performance.now()-frameStart,
+ });
  if(diagnosticFrame)diagnostics.endFrame(diagnosticFrame,{cpuMs:performance.now()-frameStart,submitMs,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,worker:baseMode.workerMetrics,entities:diagnosticInfo.totalEntities,visibleEntities:diagnosticInfo.visibleEntities,fullActors:diagnosticInfo.fullActors,tacticalActors:diagnosticInfo.tacticalActors,tacticalTriangles:diagnosticInfo.tacticalTriangles,projectiles:diagnosticInfo.projectileCount});
  frames++;frameWindow+=elapsed;if(frameWindow>1){$('#metrics').textContent=`${Math.round(frames/frameWindow)} FPS`;if($('#battle-metrics'))$('#battle-metrics').textContent=$('#metrics').textContent;frames=0;frameWindow=0;if(mode==='battle')updateBattleHUD();}
 });
-function cleanupGraphics(){if(mobile)for(const type of renderInteractionEvents)window.removeEventListener(type,markRenderInteraction);if(graphicsDisposed)return;graphicsDisposed=true;diagnostics.dispose();disposeDialogDismiss();disposeAudioVisibility();battleMusic.dispose();window.removeEventListener('pointerdown',unlockBattleMusic);window.removeEventListener('keydown',unlockBattleMusic);window.removeEventListener('pointerdown',unlockUserAudio);window.removeEventListener('keydown',unlockUserAudio);document.removeEventListener('visibilitychange',resetFrameTime);downloadURLs.dispose();clearFX();clearTimeout(toastTimer);renderer.setAnimationLoop(null);resizeObserver.disconnect();controls.dispose();for(const pass of composer.passes)pass.dispose?.();composer.dispose();env?.dispose();renderer.dispose();}
-async function disposeRuntime(){mobileUI?.dispose();androidBridge?.dispose();running=false;renderer.setAnimationLoop(null);await baseMode.dispose();await labMode.dispose();arsenalMode.dispose();settingsPanel.dispose();battleView?.dispose();battleView=null;for(const cached of modelCache.values()){cached.root.removeFromParent();cached.dispose();}modelCache.clear();cleanupGraphics();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(object=>{if(object.geometry)geometries.add(object.geometry);for(const material of Array.isArray(object.material)?object.material:object.material?[object.material]:[]){materials.add(material);for(const value of Object.values(material))if(value?.isTexture)textures.add(value);}});for(const geometry of geometries)geometry.dispose();for(const material of materials)material.dispose();for(const texture of textures)texture.dispose();scene.clear();}
+function cleanupGraphics(){qualityApplied?.();qualityApplied=null;if(mobile)for(const type of renderInteractionEvents)window.removeEventListener(type,markRenderInteraction);if(graphicsDisposed)return;graphicsDisposed=true;diagnostics.dispose();disposeAudioVisibility();battleMusic.dispose();window.removeEventListener('pointerdown',unlockBattleMusic);window.removeEventListener('keydown',unlockBattleMusic);window.removeEventListener('pointerdown',unlockUserAudio);window.removeEventListener('keydown',unlockUserAudio);document.removeEventListener('visibilitychange',resetFrameTime);downloadURLs.dispose();clearFX();renderer.setAnimationLoop(null);resizeObserver.disconnect();controls.dispose();for(const pass of composer.passes)pass.dispose?.();composer.dispose();env?.dispose();renderer.dispose();}
+async function disposeRuntime(){mobileUI?.dispose();running=false;renderer.setAnimationLoop(null);await baseMode.dispose();await labMode.dispose();arsenalMode.dispose();settingsPanel.dispose();battleView?.dispose();battleView=null;for(const cached of modelCache.values()){cached.root.removeFromParent();cached.dispose();}modelCache.clear();cleanupGraphics();const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(object=>{if(object.geometry)geometries.add(object.geometry);for(const material of Array.isArray(object.material)?object.material:object.material?[object.material]:[]){materials.add(material);for(const value of Object.values(material))if(value?.isTexture)textures.add(value);}});for(const geometry of geometries)geometry.dispose();for(const material of materials)material.dispose();for(const texture of textures)texture.dispose();scene.clear();}
 window.addEventListener('pagehide',cleanupGraphics);
+return {
+ baseMode,routeFromLobby,startFromLobby,routeToLobby,
+ ready:Promise.all([entryReady,firstFrame]),dispose:disposeRuntime,
+ get mode(){return mode;},
+ closeDrawers(){const open=!!document.body.dataset.mobileDrawer;mobileUI.closeDrawers();return open;},
+ async pauseAudio(){running=false;if(sim)renderArmy();await applyAudioSettings({...legionSettings,audio:false,music:false});},
+ resumeAudio:()=>applyAudioSettings(legionSettings,true)
+};
+}

@@ -1,7 +1,9 @@
+import {salvageAt} from './strait-ui.js';
+import {canSalvage} from './reef-harbors.js';
 import {areAllied,canControl} from './alliances.js';
 import {ENTITIES,isFactory,statsFor} from './definitions.js';
 
-export const ORDER_NAMES={rally:'集结点',move:'移动',attack:'追击',attackMove:'攻击移动',patrol:'巡逻',repair:'维修',guard:'护卫',follow:'跟随'};
+export const ORDER_NAMES={seaLift:'自动海运',reclaim:'打捞',rally:'集结点',move:'移动',attack:'追击',attackMove:'攻击移动',patrol:'巡逻',repair:'维修',guard:'护卫',follow:'跟随'};
 
 // Pointer/touch input share this decision: a hostile click carries its identity,
 // while a factory click sets a rally and never accidentally starts an attack.
@@ -13,6 +15,10 @@ export function contextCommand(sim,team,ids,point,target=null,{append=false}={})
  if(target?.hp>0&&!areAllied(sim,team,target.team))return{type:'attack',payload:{...payload,targetId:target.id},kind:'attack'};
  if(target?.hp>0&&areAllied(sim,team,target.team)&&!ids.includes(target.id)&&units.every(u=>statsFor(u).repair))return{type:'repair',payload:{...payload,targetId:target.id},kind:'repair'};
  if(target?.hp>0&&areAllied(sim,team,target.team)&&!ids.includes(target.id))return{type:'guard',payload:{...payload,targetId:target.id},kind:'guard'};
+ if(!append&&!target&&units.length===1&&units[0].team===team&&canSalvage(units[0])){
+  const wreck=salvageAt(sim,team,point);
+  if(wreck)return {type:'reclaim',payload:{id:units[0].id,wreckId:wreck.id},kind:'reclaim'};
+ }
  return{type:'move',payload:{...payload,point},kind:'move'};
 }
 

@@ -82,6 +82,7 @@ export class TrainingBattle {
   if(d.spinUp){if(state.spinTarget!==b.id){state.spinTarget=b.id;state.spinReadyAt=this.time+d.spinUp;return false;}if(state.spinReadyAt>this.time||a.overheated)return false;if((a.weaponHeat??0)+(d.heatPerShot??0)>(d.heatCapacity??100)){a.overheated=true;return false;}}
   if(d.charge){if(a.moving)return false;if(state.chargeTarget!==b.id){state.chargeTarget=b.id;state.chargeReadyAt=this.time+d.charge/(a.slowUntil>this.time?a.slowFactor:1);a.charging=true;return false;}if(state.chargeReadyAt>this.time)return false;}
   if(d.energyCost&&!spendEnergy(a,d.energyCost,base))return false;if(d.ammoCapacity&&!d.strategic&&!(a.ammo>0))return false;if(d.ammoCapacity&&!d.strategic)a.ammo--;
+  if(this.mapId==='four-continents'&&base.category==='naval')a.lastGunfire=this.time;
   a.charging=false;state.chargeTarget=null;state.cooldown=d.period/this.hasteFactor(a);state.heading=Math.atan2(b.x-a.x,b.z-a.z);state.targetId=b.id;a.heading=state.heading;if(d.heatPerShot){a.weaponHeat=(a.weaponHeat??0)+d.heatPerShot;a.lastFiredAt=this.time;}
   const rootAttackId=this.nextAttackId++,profile=freezeWeapon({...d,fx:a.kind==='frigate'&&domain(b.kind)==='submerged'?'torpedo':d.fx,rootAttackId}),source=freezeSource(a,d),from=point(a,this.world),to=point(b,this.world);
   if(profile.fx==='arc'&&((areAllied(this,b.radarMarkedBy,a.team)&&b.radarMarkedUntil>this.time)||(this.radarContacts?.[a.team]?.[b.id]?.until>this.time))){const lead=Math.min(1.1,distance/(d.projectileSpeed??13));to.x+=(b.velocityX??0)*lead;to.z+=(b.velocityZ??0)*lead;}
@@ -102,7 +103,13 @@ export class TrainingBattle {
   return true;
  }
  tickProjectiles(dt){
-  if(!Number.isFinite(dt)||dt<=0)return;rebuildSpatial(this);this.maxCollisionRadius=this.units.reduce((n,u)=>u.hp>0?Math.max(n,statsFor(u).radius??.65):n,.65);this.interceptors=this.units.filter(u=>{const d=statsFor(u);return u.hp>0&&(d.interceptRange||d.strategicInterceptRange);});
+  if(!Number.isFinite(dt)||dt<=0)return;
+  rebuildSpatial(this);this.maxCollisionRadius=.65;this.interceptors=[];
+  for(const u of this.units)if(u.hp>0){
+   const d=statsFor(u);
+   this.maxCollisionRadius=Math.max(this.maxCollisionRadius,d.radius??.65);
+   if(d.interceptRange||d.strategicInterceptRange)this.interceptors.push(u);
+  }
   // Substeps and swept collision keep fast rounds from tunnelling at low frame rates.
   for(let remaining=dt;remaining>1e-8;){const step=Math.min(remaining,1/30);remaining-=step;
    interceptProjectiles(this,step);for(const p of this.projectiles){
@@ -142,7 +149,7 @@ export class TrainingBattle {
    if(d.shield&&this.time-(u.lastHitAt??-100)>=(d.shieldDelay??3)&&!(u.shieldDisabledUntil>this.time))u.shield=Math.min(d.shield,(u.shield??0)+d.shieldRegen*dt);
    if(d.selfRepair)u.hp=Math.min(d.hp,u.hp+d.selfRepair*dt);
    if(u.burnUntil>this.time){this.damage({team:u.burnBy},u,(u.burnDamage??6)*dt,{mark:false});if(u.hp<=0)continue;}
-   if(handleTacticalTask(this,u,dt)||this.handleTask?.(u,dt,d))continue;if(u.upgrade)continue;
+   if(handleTacticalTask(this,u,dt,d)||this.handleTask?.(u,dt,d))continue;if(u.upgrade)continue;
    if(u.goal){if(this.move(u,u.goal,dt))u.goal=null;continue;}
    if(d.mineRate){if(u.hold)continue;const target=u.cargo>=d.capacity?this.bases[u.team]:this.nodes[u.team];if(dist(u,target)>1.001)this.move(u,target,dt,1);else if(u.cargo>=d.capacity){this.banked[u.team]+=u.cargo;u.cargo=0;this.events.push({type:'deposit',source:u.id});}else{u.cargo=Math.min(d.capacity,u.cargo+d.mineRate*dt);u.mining=true;}continue;}
    if(d.repair){
@@ -160,7 +167,7 @@ export class TrainingBattle {
   }
   rebuildSpatial(this);for(const a of this.units)for(const b of a.hp>0&&!a.embarkedIn?nearby(this,a,statsFor(a).radius+(this.maxCollisionRadius??3),undefined,a.id):[]){
    if(a.id>=b.id||a.hp<=0||b.hp<=0||domain(a.kind)!==domain(b.kind)||(BY_ID[a.kind].structure&&BY_ID[b.kind].structure))continue;const r=(statsFor(a).radius+statsFor(b).radius)*.7,l=dist(a,b);if(l>=r)continue;const dx=l>.001?(a.x-b.x)/l:1,dz=l>.001?(a.z-b.z)/l:0,amount=(r-l)*.35;
-   for(const [u,s]of [[a,1],[b,-1]])if(!BY_ID[u.kind].structure){const next={x:u.x+s*dx*amount,z:u.z+s*dz*amount};if(this.world?.terrain){if(this.isAccessible(u.kind,next))Object.assign(u,next);}else Object.assign(u,this.project(u.kind,next));}
+   for(const [u,s]of [[a,1],[b,-1]])if(!BY_ID[u.kind].structure){const next={x:u.x+s*dx*amount,z:u.z+s*dz*amount};if(this.world?.terrain){if(this.canSeparate?.(u,next)??this.isAccessible(u.kind,next))Object.assign(u,next);}else Object.assign(u,this.project(u.kind,next));}
   }
   this.tickProjectiles(dt);this.checkResult();
  }

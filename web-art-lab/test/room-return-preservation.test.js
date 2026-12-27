@@ -1,7 +1,7 @@
 import {mapSummary} from '../src/rts/map-picker.js';
 import {AI_DIFFICULTIES} from '../src/rts/strategic-ai.js';
 import {createCompletionFeedback} from '../src/rts/completion-feedback.js';
-import {MAPS,DEFAULT_MAP_ID,getMapDefinition} from '../src/rts/maps.js';
+import {MAPS,DEFAULT_MAP_ID,getMapDefinition,mapPlayerLimit} from '../src/rts/maps.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -14,14 +14,15 @@ import {buildDeploymentAllianceIds,resizeDeploymentAlliances,allianceColor,allia
 // teardown together: a mock transport is enough to reproduce the overwrite.
 const controller=readFileSync(new URL('../src/rts/controller.js',import.meta.url),'utf8');
 const lifecycleSource=controller.slice(controller.indexOf('function clearNetworkMatch('),controller.indexOf('async function dispose('));
-const startSource=controller.slice(controller.indexOf('async function start(options='),controller.indexOf('async function restartLocal('));
+const startSource=controller.slice(controller.indexOf('function setOpponentLimit('),controller.indexOf('async function install('))
+ +controller.slice(controller.indexOf('async function start(options='),controller.indexOf('async function restartLocal('));
 const panelSource=readFileSync(new URL('../src/rts/session-panel.js',import.meta.url),'utf8').replace(/^import .*;\n/gm,'').replace('export function createSessionPanel','function createSessionPanel');
 
 function fixture({runningRoom=true,serverFails=false,deferredConnection=false}={}){
  const elements=new Map(),storage=new Map(),calls=[];let client,resolveConnection,connectionStarted;
  const pendingConnection=new Promise(resolve=>{connectionStarted=resolve;});
  const localStorage={getItem:key=>storage.get(key)??null,setItem:(key,value)=>{storage.set(key,value);calls.push(key==='wanxiang.rts.session'?'write-session':'write-save');},removeItem:key=>storage.delete(key)};
- const element=id=>{if(!elements.has(id))elements.set(id,{value:id==='#room-capacity'?'2':id==='#room-ai'?'0':id==='#base-opponent'?'1':'',dataset:{},open:false,hidden:false,insertAdjacentHTML(){},showModal(){this.open=true;},close(){this.open=false;},textContent:'',innerHTML:''});return elements.get(id);};
+ const element=id=>{if(!elements.has(id))elements.set(id,{value:id==='#room-capacity'?'2':id==='#room-ai'?'0':id==='#base-opponent'?'1':'',dataset:{},options:[],open:false,hidden:false,insertAdjacentHTML(){},showModal(){this.open=true;},close(){this.open=false;},textContent:'',innerHTML:''});return elements.get(id);};
  class Client {
   constructor(options){this.options=options;this.baseUrl='';client=this;}
   async create(){this.roomId='test-room';this.options.onState({room:{id:this.roomId,status:'lobby',players:[{id:'me',name:'Commander',team:0,connected:true,ready:false}],hostId:'me',maxPlayers:2,aiCount:1},playerTeam:0});}
@@ -39,7 +40,7 @@ function fixture({runningRoom=true,serverFails=false,deferredConnection=false}={
   }});client=this;}
  }
  const makeWorker=()=>({dispose(){calls.push('dispose-worker');},async setRunning(value){calls.push(['running',value]);}});
- const context={mapSummary,AI_DIFFICULTIES,completionFeedback:createCompletionFeedback(),isAndroidClient:()=>false,MAPS,DEFAULT_MAP_ID,getMapDefinition,nextMapId:DEFAULT_MAP_ID,nextFogEnabled:true,sim:{time:314,marker:'single-player-A',ai:true,aiTeams:[1]},running:false,disposed:false,networkStarted:false,netTime:0,localEpoch:0,selected:new Set([1]),pendingSelect:1,pendingEvents:[{}],pendingInitialization:null,workerNeedsReset:false,workerMetrics:{},saveTimer:44,uiKey:'old',workerBusy:false,worker:makeWorker(),battle:{group:{visible:true}},cancel(){calls.push('cancel');},async onLobby(){calls.push('lobby');},render(){},toast:text=>calls.push(['notice',text]),async pauseLocal(){context.running=false;},async reset(){calls.push('reset');context.sim={time:0,marker:'single-player-B',ai:true,aiTeams:[1]};context.worker=makeWorker();return true;},document:{body:{insertAdjacentHTML(){}},querySelector:element,querySelectorAll:()=>[]},localStorage,NetworkClient:deferredConnection?DelayedClient:Client,normalizeServerOrigin,createDownloadURLs,serializeBattle:sim=>({state:sim}),deserializeBattle:snapshot=>snapshot.state??snapshot};
+ const context={mapSummary,AI_DIFFICULTIES,completionFeedback:createCompletionFeedback(),isAndroidClient:()=>false,MAPS,DEFAULT_MAP_ID,getMapDefinition,mapPlayerLimit,nextDeployment:'classic',nextMapId:DEFAULT_MAP_ID,nextFogEnabled:true,sim:{time:314,marker:'single-player-A',ai:true,aiTeams:[1]},running:false,disposed:false,networkStarted:false,netTime:0,localEpoch:0,selected:new Set([1]),pendingSelect:1,pendingEvents:[{}],pendingInitialization:null,workerNeedsReset:false,workerMetrics:{},saveTimer:44,uiKey:'old',workerBusy:false,worker:makeWorker(),battle:{group:{visible:true}},cancel(){calls.push('cancel');},async onLobby(){calls.push('lobby');},render(){},toast:text=>calls.push(['notice',text]),async pauseLocal(){context.running=false;},async reset(){calls.push('reset');context.sim={time:0,marker:'single-player-B',ai:true,aiTeams:[1]};context.worker=makeWorker();return true;},document:{body:{insertAdjacentHTML(){}},querySelector:element,querySelectorAll:()=>[]},localStorage,NetworkClient:deferredConnection?DelayedClient:Client,normalizeServerOrigin,createDownloadURLs,serializeBattle:sim=>({state:sim}),deserializeBattle:snapshot=>snapshot.state??snapshot};
  Object.assign(context,{buildDeploymentAllianceIds,resizeDeploymentAlliances,allianceColor,allianceLabel});vm.createContext(context);vm.runInContext(panelSource+'\n'+lifecycleSource+'\n'+startSource,context);
  context.session=context.createSessionPanel({getSim:()=>context.sim,getSave:async()=>({state:context.sim}),restore(){},onNetwork:loaded=>{context.sim=loaded;context.networkStarted=true;context.worker?.dispose();context.worker=null;},onLeave:context.leaveNetworkToLobby,toast:context.toast});
  return{context,element,calls,storage,pendingConnection,resolveConnection:()=>resolveConnection(),disconnect:()=>client?.disconnect?.(),async join(){await element('#room-create').onclick();if(runningRoom)client.options.onState({room:{id:client.roomId,status:'running',players:[{id:'me',name:'Commander',team:0,connected:true,ready:true}],hostId:'me',maxPlayers:2,aiCount:1},playerTeam:0,snapshot:{state:{time:42,marker:'filtered-network-snapshot'}}});},saved:()=>storage.get('wanxiang.rts06.save.auto')};

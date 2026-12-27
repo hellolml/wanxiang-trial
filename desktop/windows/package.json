@@ -1,0 +1,14 @@
+{
+  "name": "wanxiang-legion-windows-build",
+  "version": "0.87.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "package": "node package.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.0"
+  },
+  "engines": { "node": ">=22.12.0" }
+}

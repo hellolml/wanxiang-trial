@@ -2,6 +2,8 @@ import {terrainAt} from './maps.js';
 import {terrainSurfaceElevation} from './terrain-elevation.js';
 import {basePavingRects,pavingPolygon} from './base-paving.js';
 import {isValleyFord} from './jade-valley.js';
+import {bridgeSurface} from './four-continents.js';
+import {visibleGround,platformSurface} from './four-continents-surface.js';
 
 const surfaces=new WeakMap();
 function surfaceData(world){
@@ -19,6 +21,14 @@ function insidePolygon(point,polygon){
  }return inside;
 }
 export function terrainMeshElevation(world,point){
+ if(world.mapId==='four-continents'){
+  const ground=visibleGround(world);
+  if(!ground)return terrainSurfaceElevation(world,point);
+  const tile=terrainAt(world,point);
+  if(tile==='water')return 0;
+  const deck=bridgeSurface(point.x,point.z,tile==='bridge'?6.5:0);
+  return deck??Math.max(platformSurface(point.x,point.z),ground(point.x,point.z));
+ }
  const data=surfaceData(world),x=Math.max(0,Math.min(data.cols-1e-6,(point.x-world.minX)/2)),z=Math.max(0,Math.min(data.rows-1e-6,(point.z-world.minZ)/2));
  const col=Math.floor(x),row=Math.floor(z),along=x-col,across=z-row,index=row*(data.cols+1)+col,heights=data.heights;
  for(let corner=0;corner<4;corner++){const next=index+(corner%2)+(corner>1?data.cols+1:0);if(Number.isNaN(heights[next]))heights[next]=terrainSurfaceElevation(world,{x:world.minX+(col+corner%2)*2,z:world.minZ+(row+(corner>1?1:0))*2});}
@@ -29,6 +39,8 @@ export function unitSurfaceHeight(world,point,map='frontier'){
  if(map==='field')return Math.abs(point.z)<=4?.025:-.04;
  if(map==='harbor')return point.z>=6.5&&point.z<=8.3?.14:.10;
  if(!world?.terrain)return Math.abs(point.z-5)<=3.2?-.005:-.08;
+ // This map's land mesh has no legacy -8 cm rendering offset.
+ if(world.mapId==='four-continents')return terrainMeshElevation(world,point);
  const terrain=terrainAt(world,point),height=terrainMeshElevation(world,point),smooth=world.mapId==='jade-valley'&&world.layoutRevision>=7,data=surfaceData(world),key=Math.floor((point.z-world.minZ)/world.cellSize)*world.cols+Math.floor((point.x-world.minX)/world.cellSize);
  let offset=terrain==='bridge'?-.06:!smooth&&height>0?-.071:-.08;
  for(const road of data.roadCells.get(key)??[]){

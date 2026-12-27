@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {battleFrameLimit} from '../src/rts/battle-render-budget.js';
+import {createFrameLimiter} from '../src/rts/frame-limiter.js';
+import {MOBILE_GRAPHICS_PROFILES} from '../src/rts/legion-settings.js';
 
 const source=readFileSync(new URL('../src/rts/controller.js',import.meta.url),'utf8');
 function clock(){
@@ -26,8 +29,8 @@ test('one delayed frame requests at most one save, keeps fractional time, and re
 
 test('the render loop forwards real elapsed time, and visibility/mode transitions discard idle time',()=>{
  const main=readFileSync(new URL('../src/main.js',import.meta.url),'utf8'),handlers=new Map(),frames=[];let now=0,frame;
- const context={performance:{now:()=>now},document:{hidden:false,addEventListener:(type,callback)=>handlers.set(type,callback)},mode:'rts',started:true,mobile:false,phase:0,mobileUI:{closeDrawers(){}},battleMusic:{setBattle(){}},baseMode:{musicActive:true,update:(dt,elapsed)=>frames.push({dt,elapsed})},renderer:{setAnimationLoop:callback=>{frame=callback;}}};vm.createContext(context);
- vm.runInContext(main.slice(main.indexOf('let last=performance.now();'),main.indexOf('const modelCache=')),context);
+ const context={frameLimiter:createFrameLimiter(),battleFrameLimit,MOBILE_GRAPHICS_PROFILES,legionSettings:{quality:'balanced'},diagnostics:{suspend(){},stop(){}},diagnosticFrame:null,performance:{now:()=>now},document:{hidden:false,addEventListener:(type,callback)=>handlers.set(type,callback)},mode:'rts',started:true,mobile:false,phase:0,mobileUI:{closeDrawers(){}},battleMusic:{setBattle(){}},baseMode:{musicActive:true,update:(dt,elapsed)=>frames.push({dt,elapsed})},renderer:{setAnimationLoop:callback=>{frame=callback;}}};vm.createContext(context);
+ vm.runInContext(main.slice(main.indexOf('let last=performance.now()'),main.indexOf('const modelCache=')),context);
  const start=main.indexOf('renderer.setAnimationLoop(now=>{if(document.hidden)'),end=main.indexOf('phase+=dt;',start)+'phase+=dt;'.length;
  const controllerCall=main.match(/else if\(mode==='rts'\)\{(baseMode\.update\([^;]+;)/)[1];vm.runInContext(main.slice(start,end)+controllerCall+'});',context);
  const modeStart=main.indexOf('function setMode(next){'),modeEnd=main.indexOf('camera.near=',modeStart);vm.runInContext(main.slice(modeStart,modeEnd)+'mode=next;}',context);
